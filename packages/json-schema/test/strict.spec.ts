@@ -1,6 +1,7 @@
 import { expect } from 'chai';
 import {
   assertSchemaStrict,
+  checkSchema,
   checkSchemaStrict,
   strictFormats,
   StrictModeError,
@@ -25,7 +26,70 @@ const cases = fixtures.cases as {
   name: string;
   schema: unknown;
   expected: Verdict[];
+  expectedNonStrict: Verdict[];
 }[];
+
+const NON_STRICT_KINDS = ['schema', 'ref', 'compile'];
+
+describe('checkSchema', () => {
+  // The expected verdicts come from Ajv without strict mode: see
+  // ./strict/generate-fixtures.mjs.
+  describe(`fixtures of ajv ${fixtures.ajv}`, () => {
+    variants.forEach(({ name: variant, options }, index) => {
+      describe(variant, () => {
+        for (const { name, schema, expectedNonStrict } of cases) {
+          const { valid, message } = expectedNonStrict[index]!;
+          it(name, () => {
+            const error = checkSchema(schema, options);
+            if (valid) {
+              expect(error).to.equal(null);
+              return;
+            }
+            expect(error).not.to.equal(null);
+            expect(NON_STRICT_KINDS).to.include(error!.kind);
+            if (message!.startsWith('schema is invalid: ')) {
+              // Ajv lists every meta-schema error; only the first is reported.
+              expect(error!.kind).to.equal('schema');
+              expect(`${message},`.startsWith(`${error!.message},`)).to.equal(
+                true,
+                `"${error!.message}" does not start "${message}"`
+              );
+            } else {
+              expect(error!.message).to.equal(message);
+            }
+          });
+        }
+      });
+    });
+  });
+
+  it('reports the kind of each error and where it is', () => {
+    const unknown = { type: 'object', tpye: 'string', required: ['z'] };
+    const errors: [unknown, string, string][] = [
+      [
+        { ...unknown, properties: { a: { $ref: '#/missing' } } },
+        'ref',
+        '#/properties/a/$ref'
+      ],
+      [
+        { ...unknown, properties: { a: { type: 'string', pattern: '(' } } },
+        'compile',
+        '#/properties/a/pattern'
+      ],
+      [
+        { ...unknown, properties: { a: { type: 'nope' } } },
+        'schema',
+        '#/properties/a/type'
+      ]
+    ];
+    for (const [schema, kind, path] of errors) {
+      const error = checkSchema(schema);
+      expect(error?.kind).to.equal(kind);
+      expect(error?.path).to.equal(path);
+    }
+    expect(checkSchema(unknown)).to.equal(null);
+  });
+});
 
 describe('checkSchemaStrict', () => {
   // The expected verdicts come from Ajv: see ./strict/generate-fixtures.mjs.
