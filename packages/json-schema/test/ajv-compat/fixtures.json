@@ -1,0 +1,1023 @@
+{
+  "ajv": "8.20.0",
+  "instances": [
+    null,
+    1,
+    1.5,
+    "a",
+    true,
+    [],
+    {},
+    { "a": null },
+    { "a": "x" },
+    { "a": 1 },
+    { "child": {} },
+    { "child": "a" },
+    { "child": 1 },
+    { "child": { "child": {} } },
+    { "child": { "child": "a" } },
+    { "children": [{}] },
+    { "children": [{ "extra": 1 }] },
+    { "children": ["a"] },
+    [null],
+    [{}],
+    ["a"]
+  ],
+  "cases": [
+    {
+      "name": "nullable string",
+      "schema": { "type": "string", "nullable": true },
+      "expected": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "nullable: false",
+      "schema": { "type": "string", "nullable": false },
+      "expected": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "nullable integer",
+      "schema": { "type": "integer", "nullable": true },
+      "expected": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "nullable with a list of types",
+      "schema": { "type": ["string", "number"], "nullable": true },
+      "expected": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "nullable with an enum that has null",
+      "schema": { "type": "string", "nullable": true, "enum": ["a", null] },
+      "expected": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "nullable with an enum that has no null",
+      "schema": { "type": "string", "nullable": true, "enum": ["a"] },
+      "expected": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "nullable with a const",
+      "schema": { "type": "string", "nullable": true, "const": "a" },
+      "expected": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "nullable with a keyword of the type",
+      "schema": { "type": "string", "nullable": true, "minLength": 2 },
+      "expected": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "nullable object",
+      "schema": {
+        "type": "object",
+        "nullable": true,
+        "properties": { "a": { "type": "number" } },
+        "required": ["a"]
+      },
+      "expected": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "nullable property",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "type": "string", "nullable": true } }
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "nullable items",
+      "schema": {
+        "type": "array",
+        "items": { "type": "object", "nullable": true }
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "name": "nullable behind a $ref",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/$defs/name" } },
+        "$defs": { "name": { "type": "string", "nullable": true } }
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "nullable in anyOf",
+      "schema": {
+        "anyOf": [
+          { "type": "number", "nullable": true },
+          { "type": "object", "required": ["a"] }
+        ]
+      },
+      "expected": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "nullable under not",
+      "schema": { "not": { "type": "string", "nullable": true } },
+      "expected": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "$dynamicRef with no anchor of that name",
+      "schema": {
+        "type": "object",
+        "properties": { "child": { "$dynamicRef": "#node" } }
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "$dynamicRef with no anchor, at the root of a typed schema",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "child": { "$dynamicRef": "#node" },
+          "a": { "type": "string" }
+        },
+        "additionalProperties": false
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "$dynamicRef to a name that only an $anchor has",
+      "schema": {
+        "type": "object",
+        "properties": { "child": { "$dynamicRef": "#node" } },
+        "$defs": { "node": { "$anchor": "node", "type": "string" } }
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "$dynamicRef to a $dynamicAnchor that is only under $defs",
+      "schema": {
+        "type": "object",
+        "properties": { "child": { "$dynamicRef": "#node" } },
+        "$defs": { "node": { "$dynamicAnchor": "node", "type": "string" } }
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "$dynamicRef to a $dynamicAnchor in another schema resource",
+      "schema": {
+        "type": "object",
+        "properties": { "child": { "$dynamicRef": "#node" } },
+        "$defs": {
+          "other": {
+            "$id": "https://example.com/other",
+            "$dynamicAnchor": "node",
+            "type": "string"
+          }
+        }
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "$dynamicRef with no anchor inside a nested $id",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "inner": {
+            "$id": "urn:inner",
+            "type": "array",
+            "items": { "$dynamicRef": "#node" }
+          }
+        }
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "$dynamicRef to the $dynamicAnchor of the root",
+      "schema": {
+        "$dynamicAnchor": "node",
+        "type": "object",
+        "properties": { "child": { "$dynamicRef": "#node" } }
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "$dynamicRef to a $dynamicAnchor reached through $ref",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "child": { "$ref": "#/$defs/node" },
+          "children": { "type": "array", "items": { "$dynamicRef": "#node" } }
+        },
+        "$defs": { "node": { "$dynamicAnchor": "node", "type": "string" } }
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "$dynamicRef after its $dynamicAnchor in allOf",
+      "schema": {
+        "allOf": [
+          { "$ref": "#/$defs/node" },
+          { "properties": { "child": { "$dynamicRef": "#node" } } }
+        ],
+        "$defs": {
+          "node": {
+            "$dynamicAnchor": "node",
+            "type": "object",
+            "properties": { "a": { "type": "string" } }
+          }
+        }
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "$dynamicRef before its $dynamicAnchor in allOf",
+      "schema": {
+        "allOf": [
+          { "properties": { "child": { "$dynamicRef": "#node" } } },
+          { "$ref": "#/$defs/node" }
+        ],
+        "$defs": {
+          "node": {
+            "$dynamicAnchor": "node",
+            "type": "object",
+            "properties": { "a": { "type": "string" } }
+          }
+        }
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "$dynamicRef inside the target of a $ref",
+      "schema": {
+        "type": "object",
+        "properties": { "child": { "$ref": "#/$defs/list" } },
+        "$defs": {
+          "list": {
+            "type": "object",
+            "properties": {
+              "children": {
+                "type": "array",
+                "items": { "$dynamicRef": "#node" }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "a $dynamicAnchor that a nested schema resource declares again",
+      "schema": {
+        "$id": "https://example.com/strict-tree",
+        "$dynamicAnchor": "node",
+        "$ref": "https://example.com/tree",
+        "unevaluatedProperties": false,
+        "$defs": {
+          "tree": {
+            "$id": "https://example.com/tree",
+            "$dynamicAnchor": "node",
+            "type": "object",
+            "properties": {
+              "children": {
+                "type": "array",
+                "items": { "$dynamicRef": "#node" }
+              }
+            }
+          }
+        }
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "a $dynamicAnchor in a schema whose type fails",
+      "schema": {
+        "anyOf": [
+          { "type": "string", "$dynamicAnchor": "node" },
+          {
+            "type": "object",
+            "properties": { "child": { "$dynamicRef": "#node" } }
+          }
+        ]
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "a $dynamicAnchor in a schema whose type fails after its keywords",
+      "schema": {
+        "anyOf": [
+          { "type": "string", "minLength": 1, "$dynamicAnchor": "node" },
+          {
+            "type": "object",
+            "properties": { "child": { "$dynamicRef": "#node" } }
+          }
+        ]
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "$dynamicRef in an if without then and else",
+      "schema": {
+        "type": "object",
+        "if": { "$dynamicRef": "#node" },
+        "properties": { "a": { "type": "string" } }
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "$dynamicRef in an if with then",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "child": {
+            "if": { "type": "object" },
+            "then": { "$dynamicRef": "#node" },
+            "else": { "type": "string" }
+          }
+        }
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "$dynamicRef together with nullable",
+      "schema": {
+        "type": "object",
+        "nullable": true,
+        "properties": { "child": { "$dynamicRef": "#node" } }
+      },
+      "expected": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    }
+  ]
+}

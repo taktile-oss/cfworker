@@ -1,6 +1,11 @@
 import { dereference } from './dereference.js';
-import { Schema, SchemaDraft, ValidationResult } from './types.js';
-import { validate } from './validate.js';
+import {
+  Schema,
+  SchemaDraft,
+  ValidationResult,
+  ValidatorOptions
+} from './types.js';
+import { validateWithOptions } from './validate.js';
 
 export class Validator {
   private readonly lookup: ReturnType<typeof dereference>;
@@ -8,18 +13,20 @@ export class Validator {
   constructor(
     private readonly schema: Schema | boolean,
     private readonly draft: SchemaDraft = '2019-09',
-    private readonly shortCircuit = true
+    private readonly shortCircuit = true,
+    private readonly options: ValidatorOptions = {}
   ) {
     this.lookup = dereference(schema);
   }
 
   public validate(instance: any): ValidationResult {
-    return validate(
+    return validateWithOptions(
       instance,
       this.schema,
       this.draft,
       this.lookup,
-      this.shortCircuit
+      this.shortCircuit,
+      this.options
     );
   }
 

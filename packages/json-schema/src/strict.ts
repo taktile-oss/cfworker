@@ -1,7 +1,7 @@
 import { dereference } from './dereference.js';
 import { metaSchema2020 } from './meta-schema-2020-12.js';
 import { encodePointer } from './pointer.js';
-import type { OutputUnit, Schema } from './types.js';
+import type { OutputUnit, Schema, ValidatorOptions } from './types.js';
 import { validate } from './validate.js';
 import { Validator } from './validator.js';
 
@@ -1554,9 +1554,10 @@ export class StrictValidator extends Validator {
   constructor(
     schema: Schema | boolean,
     options: StrictOptions = {},
-    shortCircuit = true
+    shortCircuit = true,
+    validatorOptions: ValidatorOptions = {}
   ) {
     assertSchemaStrict(schema, options);
-    super(schema, '2020-12', shortCircuit);
+    super(schema, '2020-12', shortCircuit, validatorOptions);
   }
 }
