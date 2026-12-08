@@ -49,7 +49,8 @@
     "typecheck": "tsc --project tsconfig.json",
     "clean": "tsc --build tsconfig.build.json --clean",
     "pretest": "node --experimental-import-meta-resolve suite-gen.mjs && esbuild test/test.ts --target=esnext --bundle --format=esm --conditions=worker,browser --outdir=dist-test --ignore-annotations",
-    "test": "node ../../test.mjs"
+    "test": "node ../../test.mjs",
+    "differential:generate": "tshy && node test/differential/generate.mjs"
   },
   "devDependencies": {
     "@types/chai": "^5.2.3",
@@ -58,6 +59,7 @@
     "ajv-formats": "3.0.1",
     "chai": "^6.3.0",
     "esbuild": "^0.28.2",
+    "fast-check": "4.11.0",
     "json-schema-test-suite": "git+https://github.com/json-schema-org/JSON-Schema-Test-Suite.git#89e83a7",
     "mocha": "^12.0.3",
     "tshy": "^4.1.4",
