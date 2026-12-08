@@ -77,6 +77,32 @@ export interface Schema {
   [key: string]: any;
 }
 
+/** Options of a {@link Validator}. All are off by default. */
+export interface ValidatorOptions {
+  /**
+   * Evaluate the `nullable` keyword of OpenAPI 3.0 as Ajv does: a schema with
+   * `nullable: true` and a `type` also accepts `null`. The other keywords of
+   * the schema, such as `enum` and `const`, still apply to the `null`.
+   * Default `false`: `nullable` is an unknown keyword and has no effect.
+   */
+  nullable?: boolean;
+  /**
+   * How a draft 2020-12 `$dynamicRef` is resolved.
+   *
+   * - `'2020-12'` (default): as the specification says.
+   * - `'ajv'`: as Ajv 8 does. The reference goes to the first schema with
+   *   that `$dynamicAnchor` that the evaluation has entered so far. When there
+   *   is none, it goes to the root of the schema being evaluated: the
+   *   document root, or the target of the innermost `$ref`. A static
+   *   `$anchor`, or a `$dynamicAnchor` that the evaluation has not entered,
+   *   is not used, and a reference with no anchor is not an error. Like Ajv
+   *   without `allErrors`, the evaluation stops at the first failing keyword
+   *   of a schema, whatever `shortCircuit` says, and `if` without `then` and
+   *   `else` is not evaluated: what has been entered depends on both.
+   */
+  dynamicRef?: '2020-12' | 'ajv';
+}
+
 export interface OutputUnit {
   keyword: string;
   keywordLocation: string;

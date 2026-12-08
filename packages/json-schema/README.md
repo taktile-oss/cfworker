@@ -74,6 +74,37 @@ const result = validator.validate({
 });
 ```
 
+## Options
+
+`Validator` takes options as its fourth argument. Both are off by default.
+
+```js
+const validator = new Validator(schema, '2020-12', true, {
+  nullable: true,
+  dynamicRef: 'ajv'
+});
+```
+
+- `nullable: true` evaluates the `nullable` keyword of OpenAPI 3.0 as [Ajv](https://ajv.js.org/json-schema.html#nullable) does: a schema with `nullable: true` and a `type` also accepts `null`. The other keywords of the schema, such as `enum`, still apply to the `null`. Without the option, `nullable` is an unknown keyword and has no effect.
+- `dynamicRef: 'ajv'` resolves a draft 2020-12 `$dynamicRef` as Ajv 8 does, which is not what the specification says. Use it only where a schema must keep the verdicts it had under Ajv. The reference goes to the first schema with that `$dynamicAnchor` that the evaluation has entered so far. When there is none, it goes to the root of the schema being evaluated: the document root, or the target of the innermost `$ref`. A static `$anchor`, or a `$dynamicAnchor` that the evaluation has not entered (one that is only under `$defs`, for example), is not used, and a reference with no anchor is not an error. As in Ajv without `allErrors`, a schema stops at its first failing keyword, whatever `shortCircuit` says, and `if` without `then` and `else` is not evaluated. The default, `'2020-12'`, follows the specification.
+
+  ```js
+  const schema = {
+    type: 'object',
+    properties: { child: { $dynamicRef: '#node' } },
+    $defs: { node: { $dynamicAnchor: 'node', type: 'string' } }
+  };
+
+  new Validator(schema, '2020-12').validate({ child: 'a' }).valid; // true
+  new Validator(schema, '2020-12').validate({ child: {} }).valid; // false
+
+  const ajvLike = new Validator(schema, '2020-12', true, { dynamicRef: 'ajv' });
+  ajvLike.validate({ child: 'a' }).valid; // false: checked against the root
+  ajvLike.validate({ child: {} }).valid; // true
+  ```
+
+`StrictValidator` takes the same options as its fourth argument, after its strict mode options and `shortCircuit`.
+
 ## Strict mode
 
 By default a schema is taken as it is: an unknown keyword, an unknown format or a `$ref` that leads nowhere is ignored, and the mistake goes unnoticed. Strict mode reports such a schema before any value is validated. It follows [Ajv's strict mode](https://ajv.js.org/strict-mode.html) (Ajv 8 with `strict: true`, the draft 2020-12 vocabularies and [ajv-formats](https://github.com/ajv-validator/ajv-formats)) and uses its error messages, without generating code.
@@ -155,5 +186,6 @@ It takes the same options. A keyword from `keywords` that has a type must still 
 The known keywords and formats are exported as `strictKeywords` and `strictFormats`. They are the ones Ajv knows, which differ from the ones this library evaluates:
 
 - `$anchor` is not known. Add it with `keywords: { $anchor: true }`; references to the anchor are then resolved.
-- `nullable`, `formatMinimum`, `formatMaximum`, `formatExclusiveMinimum`, `formatExclusiveMaximum` and the formats `int32`, `int64`, `float`, `double`, `byte`, `binary`, `password`, `iso-time` and `iso-date-time` pass strict mode, but `validate` does not evaluate them.
+- `nullable` passes strict mode, but `validate` evaluates it only with the [`nullable` option](#options).
+- `formatMinimum`, `formatMaximum`, `formatExclusiveMinimum`, `formatExclusiveMaximum` and the formats `int32`, `int64`, `float`, `double`, `byte`, `binary`, `password`, `iso-time` and `iso-date-time` pass strict mode, but `validate` does not evaluate them.
 - A schema added later with `addSchema` is not seen: a `$ref` to it is reported.

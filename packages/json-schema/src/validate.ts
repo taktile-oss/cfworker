@@ -7,7 +7,8 @@ import {
   OutputUnit,
   Schema,
   SchemaDraft,
-  ValidationResult
+  ValidationResult,
+  ValidatorOptions
 } from './types.js';
 import { ucs2length } from './ucs2-length.js';
 
@@ -61,6 +62,148 @@ function isMultipleOf(instance: number, divisor: number): boolean {
  * https://json-schema.org/draft/2020-12/json-schema-core#section-7.1
  */
 const dynamicScope: string[] = [];
+
+/** Whether `nullable: true` lets a typed schema accept `null`. */
+let nullableKeyword = false;
+
+/**
+ * State of Ajv's `$dynamicRef` resolution, `null` when the specification's
+ * resolution is used. Ajv keeps one table of dynamic anchors for a whole
+ * validation, fills it as schemas with a `$dynamicAnchor` are evaluated, and
+ * never replaces or removes an entry. A `$dynamicRef` with no entry calls the
+ * validation function it was compiled in, which belongs to the document root
+ * or to the target of a `$ref`.
+ */
+let ajvDynamic: {
+  anchors: Record<string, Schema>;
+  root: Schema | boolean;
+  /**
+   * Whether the schema is evaluated for `not`, `anyOf`, `oneOf`, `if`,
+   * `contains` or `propertyNames` without a `$ref` in between. There Ajv
+   * records a failing `type` and goes on, where elsewhere it returns.
+   */
+  composite: boolean;
+} | null = null;
+
+// Keywords that make Ajv check `type` together with the keywords of that
+// type, after the keywords that apply to every type.
+const ajvTypeKeywords: Record<string, readonly string[]> = {
+  number: [
+    'maximum',
+    'minimum',
+    'exclusiveMaximum',
+    'exclusiveMinimum',
+    'multipleOf',
+    'format'
+  ],
+  string: ['maxLength', 'minLength', 'pattern', 'format'],
+  array: [
+    'maxItems',
+    'minItems',
+    'items',
+    'prefixItems',
+    'contains',
+    'uniqueItems',
+    'unevaluatedItems'
+  ],
+  object: [
+    'maxProperties',
+    'minProperties',
+    'required',
+    'dependentRequired',
+    'dependencies',
+    'propertyNames',
+    'additionalProperties',
+    'properties',
+    'patternProperties',
+    'dependentSchemas',
+    'unevaluatedProperties'
+  ]
+};
+
+/**
+ * Whether Ajv evaluates the keywords of a schema for this instance. When
+ * `type` fails, it stops before them, unless `type` names one type and the
+ * schema has a keyword for that type: then it reports the type after the
+ * keywords that apply to every type.
+ */
+function ajvEntersSchema(
+  schema: Schema,
+  instanceType: string,
+  instance: any
+): boolean {
+  const type = schema.type;
+  if (type === undefined) {
+    return true;
+  }
+  const types = Array.isArray(type) ? type : [type];
+  const nullable = nullableKeyword && schema['nullable'] === true;
+  if (
+    types.includes(instanceType as InstanceType) ||
+    (instanceType === 'number' &&
+      types.includes('integer') &&
+      instance % 1 === 0) ||
+    (instanceType === 'null' && nullable)
+  ) {
+    return true;
+  }
+  if (types.length !== 1 || nullable) {
+    return false;
+  }
+  const group = types[0] === 'integer' ? 'number' : types[0]!;
+  const keywords = ajvTypeKeywords[group];
+  return (
+    keywords !== undefined && keywords.some(key => schema[key] !== undefined)
+  );
+}
+
+/**
+ * Like {@link validate}, with the options of a `Validator`. Options are read
+ * for the draft they belong to and ignored for the others.
+ */
+export function validateWithOptions(
+  instance: any,
+  schema: Schema | boolean,
+  draft: SchemaDraft,
+  lookup: Record<string, Schema | boolean>,
+  shortCircuit: boolean,
+  options: ValidatorOptions
+): ValidationResult {
+  const previousNullable = nullableKeyword;
+  const previousDynamic = ajvDynamic;
+  nullableKeyword = options.nullable === true;
+  ajvDynamic =
+    options.dynamicRef === 'ajv' && draft === '2020-12'
+      ? { anchors: Object.create(null), root: schema, composite: false }
+      : null;
+  try {
+    // Ajv's resolution depends on where the evaluation stops, so every
+    // keyword stops at its first error.
+    return validate(
+      instance,
+      schema,
+      draft,
+      lookup,
+      shortCircuit || ajvDynamic !== null
+    );
+  } finally {
+    nullableKeyword = previousNullable;
+    ajvDynamic = previousDynamic;
+  }
+}
+
+const validateComposite: typeof validate = (...args) => {
+  const scope = ajvDynamic;
+  if (scope === null || scope.composite) {
+    return validate(...args);
+  }
+  scope.composite = true;
+  try {
+    return validate(...args);
+  } finally {
+    scope.composite = false;
+  }
+};
 
 export function validate(
   instance: any,
@@ -256,7 +399,82 @@ function validateSchema(
     }
   }
 
-  if ($dynamicRef !== undefined && draft === '2020-12') {
+  // Ajv stops at the first failing keyword. The order matters to its
+  // $dynamicRef: a schema that is not reached does not record its
+  // $dynamicAnchor, and does not follow its references.
+  const failFast = ajvDynamic !== null;
+  if (ajvDynamic !== null) {
+    if (
+      !ajvDynamic.composite &&
+      !ajvEntersSchema(schema, instanceType, instance)
+    ) {
+      return {
+        valid: false,
+        errors: [
+          {
+            instanceLocation,
+            keyword: 'type',
+            keywordLocation: `${schemaLocation}/type`,
+            error: `Instance type "${instanceType}" is invalid. Expected "${
+              Array.isArray($type) ? $type.join('", "') : $type
+            }".`
+          }
+        ]
+      };
+    }
+    if (
+      typeof schema.$dynamicAnchor === 'string' &&
+      ajvDynamic.anchors[schema.$dynamicAnchor] === undefined
+    ) {
+      ajvDynamic.anchors[schema.$dynamicAnchor] = schema;
+    }
+  }
+
+  if (
+    $dynamicRef !== undefined &&
+    ajvDynamic !== null &&
+    $dynamicRef[0] === '#'
+  ) {
+    // Ajv calls a validation function here: the one of the anchor, or the
+    // one this schema is part of.
+    const scope = ajvDynamic;
+    const previousRoot = scope.root;
+    const previousComposite = scope.composite;
+    const anchored = scope.anchors[$dynamicRef.slice(1)];
+    if (anchored !== undefined) {
+      scope.root = anchored;
+    }
+    scope.composite = false;
+    const keywordLocation = `${schemaLocation}/$dynamicRef`;
+    let result: ValidationResult;
+    try {
+      result = validate(
+        instance,
+        scope.root,
+        draft,
+        lookup,
+        shortCircuit,
+        recursiveAnchor,
+        instanceLocation,
+        keywordLocation,
+        evaluated
+      );
+    } finally {
+      scope.root = previousRoot;
+      scope.composite = previousComposite;
+    }
+    if (!result.valid) {
+      errors.push(
+        {
+          instanceLocation,
+          keyword: '$dynamicRef',
+          keywordLocation,
+          error: 'A subschema had errors.'
+        },
+        ...result.errors
+      );
+    }
+  } else if ($dynamicRef !== undefined && draft === '2020-12') {
     const uri = __absolute_dynamic_ref__ || $dynamicRef;
     let refSchema = lookup[uri];
     if (refSchema === undefined) {
@@ -317,6 +535,10 @@ function validateSchema(
     }
   }
 
+  if (failFast && errors.length > 0) {
+    return { valid: false, errors };
+  }
+
   if ($ref !== undefined) {
     const uri = __absolute_ref__ || $ref;
     const refSchema = lookup[uri];
@@ -329,17 +551,33 @@ function validateSchema(
       throw new Error(message);
     }
     const keywordLocation = `${schemaLocation}/$ref`;
-    const result = validate(
-      instance,
-      refSchema,
-      draft,
-      lookup,
-      shortCircuit,
-      recursiveAnchor,
-      instanceLocation,
-      keywordLocation,
-      evaluated
-    );
+    // Ajv compiles the target of a $ref as a validation function of its own.
+    const scope = ajvDynamic;
+    const previousRoot = scope === null ? undefined : scope.root;
+    const previousComposite = scope !== null && scope.composite;
+    if (scope !== null && typeof refSchema === 'object') {
+      scope.root = refSchema;
+      scope.composite = false;
+    }
+    let result: ValidationResult;
+    try {
+      result = validate(
+        instance,
+        refSchema,
+        draft,
+        lookup,
+        shortCircuit,
+        recursiveAnchor,
+        instanceLocation,
+        keywordLocation,
+        evaluated
+      );
+    } finally {
+      if (scope !== null) {
+        scope.root = previousRoot!;
+        scope.composite = previousComposite;
+      }
+    }
     if (!result.valid) {
       errors.push(
         {
@@ -356,6 +594,16 @@ function validateSchema(
     }
   }
 
+  if (failFast && errors.length > 0) {
+    return { valid: false, errors };
+  }
+
+  const nullAllowed =
+    nullableKeyword &&
+    instanceType === 'null' &&
+    $type !== undefined &&
+    schema['nullable'] === true;
+
   if (Array.isArray($type)) {
     let length = $type.length;
     let valid = false;
@@ -371,7 +619,7 @@ function validateSchema(
         break;
       }
     }
-    if (!valid) {
+    if (!valid && !nullAllowed) {
       errors.push({
         instanceLocation,
         keyword: 'type',
@@ -381,6 +629,8 @@ function validateSchema(
         )}".`
       });
     }
+  } else if (nullAllowed) {
+    // `nullable: true` adds "null" to the types.
   } else if ($type === 'integer') {
     if (instanceType !== 'number' || instance % 1 || instance !== instance) {
       errors.push({
@@ -398,6 +648,9 @@ function validateSchema(
       error: `Instance type "${instanceType}" is invalid. Expected "${$type}".`
     });
   }
+
+  // A type error that Ajv reports after the keywords for every type.
+  const typeErrors = errors.length;
 
   if ($const !== undefined) {
     if (instanceType === 'object' || instanceType === 'array') {
@@ -439,9 +692,13 @@ function validateSchema(
     }
   }
 
+  if (failFast && errors.length > typeErrors) {
+    return { valid: false, errors };
+  }
+
   if ($not !== undefined) {
     const keywordLocation = `${schemaLocation}/not`;
-    const result = validate(
+    const result = validateComposite(
       instance,
       $not,
       draft,
@@ -462,6 +719,10 @@ function validateSchema(
     }
   }
 
+  if (failFast && errors.length > typeErrors) {
+    return { valid: false, errors };
+  }
+
   let subEvaluateds: Array<Evaluated> = [];
 
   if ($anyOf !== undefined) {
@@ -470,7 +731,7 @@ function validateSchema(
     let anyValid = false;
     for (const [i, subSchema] of $anyOf.entries()) {
       const subEvaluated: Evaluated = Object.create(evaluated);
-      const result = validate(
+      const result = validateComposite(
         instance,
         subSchema,
         draft,
@@ -499,6 +760,10 @@ function validateSchema(
     }
   }
 
+  if (failFast && errors.length > typeErrors) {
+    return { valid: false, errors };
+  }
+
   if ($allOf !== undefined) {
     const keywordLocation = `${schemaLocation}/allOf`;
     const errorsLength = errors.length;
@@ -520,6 +785,8 @@ function validateSchema(
       allValid = allValid && result.valid;
       if (result.valid) {
         subEvaluateds.push(subEvaluated);
+      } else if (failFast) {
+        break;
       }
     }
     if (allValid) {
@@ -534,12 +801,21 @@ function validateSchema(
     }
   }
 
+  if (failFast && errors.length > typeErrors) {
+    return { valid: false, errors };
+  }
+
   if ($oneOf !== undefined) {
     const keywordLocation = `${schemaLocation}/oneOf`;
     const errorsLength = errors.length;
+    let oneOfMatches = 0;
     const matches = $oneOf.filter((subSchema, i) => {
+      // Ajv does not evaluate the subschemas after a second match.
+      if (failFast && oneOfMatches > 1) {
+        return false;
+      }
       const subEvaluated: Evaluated = Object.create(evaluated);
-      const result = validate(
+      const result = validateComposite(
         instance,
         subSchema,
         draft,
@@ -553,6 +829,7 @@ function validateSchema(
       errors.push(...result.errors);
       if (result.valid) {
         subEvaluateds.push(subEvaluated);
+        oneOfMatches++;
       }
       return result.valid;
     }).length;
@@ -568,14 +845,22 @@ function validateSchema(
     }
   }
 
+  if (failFast && errors.length > typeErrors) {
+    return { valid: false, errors };
+  }
+
   if (instanceType === 'object' || instanceType === 'array') {
     Object.assign(evaluated, ...subEvaluateds);
   }
 
-  if ($if !== undefined) {
+  // Ajv ignores `if` without `then` and `else`.
+  if (
+    $if !== undefined &&
+    !(failFast && $then === undefined && $else === undefined)
+  ) {
     const keywordLocation = `${schemaLocation}/if`;
     const ifEvaluated: Evaluated = Object.create(null);
-    const conditionResult = validate(
+    const conditionResult = validateComposite(
       instance,
       $if,
       draft,
@@ -638,6 +923,10 @@ function validateSchema(
     }
   }
 
+  if (failFast && errors.length > 0) {
+    return { valid: false, errors };
+  }
+
   if (instanceType === 'object') {
     if ($required !== undefined) {
       for (const key of $required) {
@@ -676,7 +965,7 @@ function validateSchema(
       const keywordLocation = `${schemaLocation}/propertyNames`;
       for (const key in instance) {
         const subInstancePointer = `${instanceLocation}/${encodePointer(key)}`;
-        const result = validate(
+        const result = validateComposite(
           key,
           $propertyNames,
           draft,
@@ -1103,7 +1392,7 @@ function validateSchema(
         const errorsLength = errors.length;
         let contained = 0;
         for (let j = 0; j < length; j++) {
-          const result = validate(
+          const result = validateComposite(
             instance[j],
             $contains,
             draft,
