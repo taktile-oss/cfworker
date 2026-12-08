@@ -1,4 +1,5 @@
-// Records what ajv's strict mode says about every schema in `cases.mjs`.
+// Records what ajv says about every schema in `cases.mjs`, with and without
+// strict mode.
 // Run from the package directory: `node test/strict/generate-fixtures.mjs`.
 
 import addFormats from 'ajv-formats';
@@ -12,9 +13,12 @@ import { cases, variants } from './cases.mjs';
 const require = createRequire(import.meta.url);
 const target = fileURLToPath(new URL('./fixtures.json', import.meta.url));
 
-function createAjv({ allowUnionTypes = false, keywords = {}, formats = [] }) {
+function createAjv(
+  { allowUnionTypes = false, keywords = {}, formats = [] },
+  strict = true
+) {
   const ajv = new Ajv2020.default({
-    strict: true,
+    strict,
     allowUnionTypes,
     logger: false
   });
@@ -32,10 +36,10 @@ function createAjv({ allowUnionTypes = false, keywords = {}, formats = [] }) {
   return ajv;
 }
 
-function verdict(schema, options) {
+function verdict(schema, options, strict) {
   try {
     // A new instance per schema: ajv remembers every `$id` it has compiled.
-    createAjv(options).compile(schema);
+    createAjv(options, strict).compile(schema);
     return { valid: true };
   } catch (err) {
     return { valid: false, message: err.message };
@@ -54,7 +58,11 @@ const fixtures = {
   cases: Object.entries(cases).map(([name, schema]) => ({
     name,
     schema,
-    expected: variants.map(({ options }) => verdict(schema, options))
+    expected: variants.map(({ options }) => verdict(schema, options, true)),
+    // The same without strict mode.
+    expectedNonStrict: variants.map(({ options }) =>
+      verdict(schema, options, false)
+    )
   }))
 };
 

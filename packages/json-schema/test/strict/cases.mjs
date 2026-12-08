@@ -1,5 +1,5 @@
 // Schemas replayed by `generate-fixtures.mjs` through ajv and by
-// `../strict.spec.ts` through `checkSchemaStrict`.
+// `../strict.spec.ts` through `checkSchemaStrict` and `checkSchema`.
 
 const string = { type: 'string' };
 const object = extra => ({ type: 'object', ...extra });
@@ -1333,6 +1333,144 @@ const order = {
     })
 };
 
+// A strict mode restriction beside a mistake that a compile without strict
+// mode also reports.
+const missing = { $ref: '#/missing' };
+const badPattern = { type: 'string', pattern: '(' };
+const beside = {
+  'keyword from the options beside an unresolved $ref': object({
+    label: false,
+    required: ['b'],
+    properties: { b: string, a: missing }
+  }),
+  'unknown keyword beside an unresolved $ref': object({
+    invalidKw: 1,
+    required: ['b'],
+    properties: { b: string, a: missing }
+  }),
+  'undefined required property beside an unresolved $ref': object({
+    required: ['b', 'c'],
+    properties: { b: string, a: missing }
+  }),
+  'properties without type beside an unresolved $ref': {
+    required: ['b'],
+    properties: { b: string, a: missing }
+  },
+  'unknown keyword beside an invalid pattern': object({
+    invalidKw: 1,
+    required: ['b'],
+    properties: { b: string, a: badPattern }
+  }),
+  'keyword from the options, alone': object({
+    label: false,
+    required: ['b'],
+    properties: { b: string }
+  }),
+  'unknown keyword, alone': object({
+    invalidKw: 1,
+    required: ['b'],
+    properties: { b: string }
+  }),
+  'undefined required property, alone': object({
+    required: ['b', 'c'],
+    properties: { b: string }
+  }),
+  'properties without type, alone': {
+    required: ['b'],
+    properties: { b: string }
+  },
+  'unknown keyword beside a $ref that resolves': object({
+    invalidKw: 1,
+    properties: { a: { $ref: '#/$defs/a' } },
+    $defs: { a: string }
+  }),
+  'unknown format beside an unresolved $ref': object({
+    properties: { b: { type: 'string', format: 'nope' }, a: missing }
+  }),
+  'union type beside an unresolved $ref': object({
+    properties: { b: { type: ['string', 'number'] }, a: missing }
+  }),
+  'open tuple beside an unresolved $ref': object({
+    properties: {
+      b: { type: 'array', prefixItems: [string] },
+      a: missing
+    }
+  }),
+  'if without then beside an unresolved $ref': object({
+    if: { required: ['b'] },
+    properties: { a: missing }
+  }),
+  'minContains without contains beside an invalid pattern': object({
+    properties: { b: { type: 'array', minContains: 1 }, a: badPattern }
+  }),
+  'property matching a pattern beside an unresolved $ref': object({
+    properties: { ab: string, a: missing },
+    patternProperties: { '^a': string }
+  }),
+  'unknown keyword above a nested unresolved $ref': object({
+    invalidKw: 1,
+    properties: {
+      b: object({
+        properties: { c: { type: 'array', items: { $ref: '#/$defs/none' } } }
+      })
+    }
+  }),
+  'unknown keyword in a nested schema above an unresolved $ref': object({
+    properties: {
+      b: object({ invalidKw: 1, properties: { c: missing } })
+    }
+  }),
+  'unknown keyword beside an unresolved $ref inside a referenced $defs schema':
+    object({
+      properties: { a: { $ref: '#/$defs/a' } },
+      $defs: { a: object({ invalidKw: 1, properties: { c: missing } }) }
+    }),
+  'unknown keyword beside an invalid pattern inside a referenced $defs schema':
+    object({
+      properties: { a: { $ref: '#/$defs/a' } },
+      $defs: { a: object({ invalidKw: 1, properties: { c: badPattern } }) }
+    }),
+  'unresolved $ref inside a $defs schema that nothing references': object({
+    invalidKw: 1,
+    $defs: { a: object({ properties: { c: missing } }) }
+  }),
+  'invalid pattern inside a $defs schema that nothing references': object({
+    invalidKw: 1,
+    $defs: { a: badPattern }
+  }),
+  'unknown keyword beside an invalid patternProperties pattern': object({
+    invalidKw: 1,
+    patternProperties: { '(': string }
+  }),
+  'unknown keyword beside an unresolved $ref in a combinator': object({
+    invalidKw: 1,
+    anyOf: [object({ properties: { a: missing } })],
+    allOf: [{ invalidKw: 2 }]
+  }),
+  'strictTypes error beside an unresolved $ref': {
+    type: 'string',
+    minimum: 1,
+    allOf: [missing]
+  },
+  'unknown keyword beside a meta-schema error': object({
+    invalidKw: 1,
+    properties: { a: { type: 'nope' } }
+  }),
+  'unknown keyword beside an unresolved anchor': object({
+    invalidKw: 1,
+    properties: { a: { $ref: '#none' } }
+  }),
+  'unknown keyword beside a $ref to another document': object({
+    invalidKw: 1,
+    properties: { a: { $ref: 'https://example.com/other' } }
+  }),
+  'schema with only an unknown keyword': { invalidKw: 1 },
+  'unresolved $ref beside only an unknown keyword': {
+    invalidKw: 1,
+    $ref: '#/missing'
+  }
+};
+
 export const cases = {
   ...annotations,
   ...keywords,
@@ -1343,6 +1481,7 @@ export const cases = {
   ...traversal,
   ...precedence,
   ...order,
+  ...beside,
   'order form': orderForm,
   'order form with a mistyped extra keyword': { ...orderForm, hidden: 'true' },
   'order form with a missing definition': {

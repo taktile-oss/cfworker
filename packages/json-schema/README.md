@@ -133,6 +133,25 @@ const options = {
 };
 ```
 
+### Checking a schema without strict mode
+
+`checkSchema` reads the whole schema like `checkSchemaStrict`, but reports only what Ajv reports when it compiles a schema with `strict: false`: a schema that is not valid against the meta-schema (`'schema'`), a `$ref` that does not resolve within the schema (`'ref'`), and a keyword that cannot be evaluated, such as a `pattern` that is not a regular expression (`'compile'`). The strict mode restrictions are accepted and do not hide such an error:
+
+```js
+import { checkSchema } from '@cfworker/json-schema';
+
+checkSchema({ tpye: 'number' }); // null
+
+checkSchema({ tpye: 'number', properties: { a: { $ref: '#/missing' } } });
+// {
+//   kind: 'ref',
+//   message: "can't resolve reference #/missing from id #",
+//   path: '#/properties/a/$ref'
+// }
+```
+
+It takes the same options. A keyword from `keywords` that has a type must still have a value of that type.
+
 The known keywords and formats are exported as `strictKeywords` and `strictFormats`. They are the ones Ajv knows, which differ from the ones this library evaluates:
 
 - `$anchor` is not known. Add it with `keywords: { $anchor: true }`; references to the anchor are then resolved.

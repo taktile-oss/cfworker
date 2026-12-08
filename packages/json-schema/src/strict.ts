@@ -84,6 +84,8 @@ interface ResourceScope {
 interface WalkContext extends ResourceScope {
   root: SchemaObject;
   rootId: string;
+  /** Whether the restrictions of strict mode are checked. */
+  strict: boolean;
   allowUnionTypes: boolean;
   /** Keywords from the options; a keyword that accepts any value has no types. */
   keywords: KeywordTypes;
@@ -635,6 +637,9 @@ function checkUnknownKeywords(
   pointer: string,
   context: WalkContext
 ): void {
+  if (!context.strict) {
+    return;
+  }
   for (const keyword in schema) {
     if (!strictKeywordSet.has(keyword) && !(keyword in context.keywords)) {
       throw new Failure(
@@ -734,7 +739,7 @@ function checkRef(
       ? ref
       : `${location.pointer}/$ref`);
   if (Array.isArray(target)) {
-    if (target.length > 0) {
+    if (target.length > 0 && context.strict) {
       throw new Failure(
         'unknownKeyword',
         'strict mode: unknown keyword: "0"',
@@ -869,7 +874,11 @@ function checkUntypedKeywords(
     }
   }
   if (schema['if'] !== undefined) {
-    if (schema['then'] === undefined && schema['else'] === undefined) {
+    if (
+      context.strict &&
+      schema['then'] === undefined &&
+      schema['else'] === undefined
+    ) {
       throw new Failure(
         'ignoredKeyword',
         'strict mode: "if" without "then" and "else" is ignored',
@@ -887,7 +896,7 @@ function checkUntypedKeywords(
         walkSchema(schema[keyword], child(location, keyword), context);
       }
     }
-  } else {
+  } else if (context.strict) {
     for (const keyword of ['then', 'else']) {
       if (schema[keyword] !== undefined) {
         throw new Failure(
@@ -920,7 +929,11 @@ function checkFormat(
   context: WalkContext
 ): void {
   const format = schema['format'];
-  if (typeof format === 'string' && !context.formats.has(format)) {
+  if (
+    context.strict &&
+    typeof format === 'string' &&
+    !context.formats.has(format)
+  ) {
     throw new Failure(
       'unknownFormat',
       `unknown format "${format}" ignored in schema at path "${location.path}"`,
@@ -977,7 +990,7 @@ function checkArrayKeywords(
     const isFullTuple =
       length === schema['minItems'] &&
       (length === schema['maxItems'] || items === false);
-    if (!isFullTuple) {
+    if (context.strict && !isFullTuple) {
       throw new Failure(
         'strictTuples',
         `strict mode: "prefixItems" is ${length}-tuple, but minItems or maxItems/items are not specified or different at path "${location.path}"`,
@@ -999,22 +1012,28 @@ function checkArrayKeywords(
     const maxContains = schema['maxContains'];
     const minContains =
       typeof schema['minContains'] === 'number' ? schema['minContains'] : 1;
-    if (maxContains === undefined && minContains === 0) {
+    // In both cases `contains` is not evaluated.
+    const ignored = maxContains === undefined && minContains === 0;
+    const impossible =
+      typeof maxContains === 'number' && minContains > maxContains;
+    if (context.strict && ignored) {
       throw new Failure(
         'ignoredKeyword',
         'strict mode: "minContains" == 0 without "maxContains": "contains" keyword ignored',
         `${location.pointer}/contains`
       );
     }
-    if (typeof maxContains === 'number' && minContains > maxContains) {
+    if (context.strict && impossible) {
       throw new Failure(
         'strictSchema',
         'strict mode: "minContains" > "maxContains" is always invalid',
         `${location.pointer}/minContains`
       );
     }
-    walkUnlessAlwaysValid(contains, childData(location, 'contains'), context);
-  } else {
+    if (!ignored && !impossible) {
+      walkUnlessAlwaysValid(contains, childData(location, 'contains'), context);
+    }
+  } else if (context.strict) {
     for (const keyword of ['maxContains', 'minContains']) {
       if (schema[keyword] !== undefined) {
         throw new Failure(
@@ -1050,7 +1069,7 @@ function checkObjectKeywords(
   const patterns = ownKeys(patternProperties);
   const additionalProperties = schema['additionalProperties'];
 
-  if (Array.isArray(schema['required'])) {
+  if (context.strict && Array.isArray(schema['required'])) {
     for (const key of schema['required']) {
       if (
         typeof key === 'string' &&
@@ -1133,7 +1152,7 @@ function checkObjectKeywords(
   if (checkedPatterns.length > 0 || additionalProperties === undefined) {
     for (const pattern of patterns) {
       const patternLocation = childData(location, 'patternProperties', pattern);
-      if (propertyKeys.length > 0) {
+      if (context.strict && propertyKeys.length > 0) {
         const matcher = compilePattern(pattern, '', patternLocation.pointer);
         const matching = propertyKeys.find(key => matcher.test(key));
         if (matching !== undefined) {
@@ -1215,7 +1234,9 @@ function walkResource(
   }
   const here: Location = {
     ...location,
-    dataTypes: checkStrictTypes(schema, types, location, context)
+    dataTypes: context.strict
+      ? checkStrictTypes(schema, types, location, context)
+      : location.dataTypes
   };
   checkUntypedKeywords(schema, here, context);
   checkFormat(schema, here, context);
@@ -1391,7 +1412,7 @@ function checkMetaSchema(schema: unknown): Failure | null {
   );
 }
 
-function check(schema: unknown, options: StrictOptions): void {
+function check(schema: unknown, options: StrictOptions, strict: boolean): void {
   if (typeof schema === 'boolean') {
     return;
   }
@@ -1410,6 +1431,7 @@ function check(schema: unknown, options: StrictOptions): void {
     root,
     rootId,
     resourceId: rootId,
+    strict,
     allowUnionTypes: options.allowUnionTypes === true,
     keywords,
     formats: new Set([...strictFormats, ...(options.formats ?? [])]),
@@ -1457,6 +1479,23 @@ function check(schema: unknown, options: StrictOptions): void {
   );
 }
 
+function run(
+  schema: unknown,
+  options: StrictOptions,
+  strict: boolean
+): StrictError | null {
+  try {
+    check(schema, options, strict);
+    return null;
+  } catch (error) {
+    if (error instanceof Failure) {
+      const { kind, message, path } = error;
+      return { kind, message, path };
+    }
+    throw error;
+  }
+}
+
 /**
  * Checks that a draft 2020-12 schema follows the restrictions of Ajv's strict
  * mode, so that a mistake in the schema is reported instead of being ignored.
@@ -1471,16 +1510,29 @@ export function checkSchemaStrict(
   schema: unknown,
   options: StrictOptions = {}
 ): StrictError | null {
-  try {
-    check(schema, options);
-    return null;
-  } catch (error) {
-    if (error instanceof Failure) {
-      const { kind, message, path } = error;
-      return { kind, message, path };
-    }
-    throw error;
-  }
+  return run(schema, options, true);
+}
+
+/**
+ * Checks that a draft 2020-12 schema can be evaluated, as Ajv does when it
+ * compiles a schema without strict mode. Returns the first error, or `null`.
+ *
+ * The whole schema is read, and only three kinds of error are reported:
+ * `schema` for a schema that is not valid against the meta-schema, `ref` for a
+ * reference that does not resolve within the schema, and `compile` for a
+ * keyword that cannot be evaluated, such as a `pattern` that is not a regular
+ * expression. What strict mode restricts besides (unknown keywords and
+ * formats, keywords without their `type`, undefined required properties, open
+ * tuples, ignored keywords) is accepted, and does not hide such an error.
+ *
+ * Of the options, `keywords` still matters: a keyword with a type must have a
+ * value of that type.
+ */
+export function checkSchema(
+  schema: unknown,
+  options: StrictOptions = {}
+): StrictError | null {
+  return run(schema, options, false);
 }
 
 /** Like {@link checkSchemaStrict}, but throws the error. */
