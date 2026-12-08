@@ -1,2 +1,4 @@
 dist
 packages/json-schema/test/json-schema-test-suite.ts
+packages/json-schema/test/differential/fixtures.json
+packages/json-schema/test/differential/disagreements.json
