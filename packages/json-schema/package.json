@@ -54,6 +54,8 @@
   "devDependencies": {
     "@types/chai": "^5.2.3",
     "@types/mocha": "^10.0.10",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
     "chai": "^6.3.0",
     "esbuild": "^0.28.2",
     "json-schema-test-suite": "git+https://github.com/json-schema-org/JSON-Schema-Test-Suite.git#89e83a7",

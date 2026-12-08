@@ -1,0 +1,6031 @@
+{
+  "ajv": "8.20.0",
+  "ajvFormats": "3.0.1",
+  "keywords": [
+    "$async",
+    "$comment",
+    "$defs",
+    "$dynamicAnchor",
+    "$dynamicRef",
+    "$id",
+    "$recursiveAnchor",
+    "$recursiveRef",
+    "$ref",
+    "$schema",
+    "$vocabulary",
+    "additionalProperties",
+    "allOf",
+    "anyOf",
+    "const",
+    "contains",
+    "contentEncoding",
+    "contentMediaType",
+    "contentSchema",
+    "default",
+    "definitions",
+    "dependencies",
+    "dependentRequired",
+    "dependentSchemas",
+    "deprecated",
+    "description",
+    "else",
+    "enum",
+    "examples",
+    "exclusiveMaximum",
+    "exclusiveMinimum",
+    "format",
+    "formatExclusiveMaximum",
+    "formatExclusiveMinimum",
+    "formatMaximum",
+    "formatMinimum",
+    "id",
+    "if",
+    "items",
+    "maxContains",
+    "maxItems",
+    "maxLength",
+    "maxProperties",
+    "maximum",
+    "minContains",
+    "minItems",
+    "minLength",
+    "minProperties",
+    "minimum",
+    "multipleOf",
+    "not",
+    "nullable",
+    "oneOf",
+    "pattern",
+    "patternProperties",
+    "prefixItems",
+    "properties",
+    "propertyNames",
+    "readOnly",
+    "required",
+    "then",
+    "title",
+    "type",
+    "unevaluatedItems",
+    "unevaluatedProperties",
+    "uniqueItems",
+    "writeOnly"
+  ],
+  "formats": [
+    "binary",
+    "byte",
+    "date",
+    "date-time",
+    "double",
+    "duration",
+    "email",
+    "float",
+    "hostname",
+    "int32",
+    "int64",
+    "ipv4",
+    "ipv6",
+    "iso-date-time",
+    "iso-time",
+    "json-pointer",
+    "json-pointer-uri-fragment",
+    "password",
+    "regex",
+    "relative-json-pointer",
+    "time",
+    "uri",
+    "uri-reference",
+    "uri-template",
+    "url",
+    "uuid"
+  ],
+  "variants": [
+    { "name": "defaults", "options": {} },
+    { "name": "allowUnionTypes", "options": { "allowUnionTypes": true } },
+    {
+      "name": "allowUnionTypes, extra keywords and formats",
+      "options": {
+        "allowUnionTypes": true,
+        "keywords": {
+          "label": true,
+          "hints": true,
+          "sample": true,
+          "hidden": "boolean",
+          "unit": "string",
+          "layout": "object",
+          "aliases": "array",
+          "weight": ["number", "boolean"]
+        },
+        "formats": ["ticket-id"]
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "$defs",
+      "schema": { "type": "object", "$defs": { "a": { "type": "string" } } },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$id",
+      "schema": { "type": "object", "$id": "https://example.com/schema" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$schema 2020-12",
+      "schema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$schema draft-07",
+      "schema": {
+        "type": "object",
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "no schema with key or ref \"http://json-schema.org/draft-07/schema#\""
+        },
+        {
+          "valid": false,
+          "message": "no schema with key or ref \"http://json-schema.org/draft-07/schema#\""
+        },
+        {
+          "valid": false,
+          "message": "no schema with key or ref \"http://json-schema.org/draft-07/schema#\""
+        }
+      ]
+    },
+    {
+      "name": "$comment",
+      "schema": { "type": "object", "$comment": "note" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$vocabulary",
+      "schema": {
+        "type": "object",
+        "$vocabulary": {
+          "https://json-schema.org/draft/2020-12/vocab/core": true
+        }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "title",
+      "schema": { "type": "object", "title": "Title" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "description",
+      "schema": { "type": "object", "description": "Text" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "default",
+      "schema": { "type": "string", "default": "a" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "examples",
+      "schema": { "type": "string", "examples": ["a"] },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "deprecated",
+      "schema": { "type": "string", "deprecated": true },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "readOnly",
+      "schema": { "type": "string", "readOnly": true },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "writeOnly",
+      "schema": { "type": "string", "writeOnly": true },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "definitions",
+      "schema": {
+        "type": "object",
+        "definitions": { "a": { "type": "string" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$async",
+      "schema": { "type": "object", "$async": false },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "contentMediaType",
+      "schema": { "type": "string", "contentMediaType": "text/plain" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "contentEncoding",
+      "schema": { "type": "string", "contentEncoding": "base64" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "contentSchema",
+      "schema": {
+        "type": "string",
+        "contentSchema": { "invalidKeyword": true }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "nullable",
+      "schema": { "type": "string", "nullable": true },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "dependencies",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "type": "string" }, "b": { "type": "string" } },
+        "dependencies": { "a": ["b"] }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "format limits",
+      "schema": {
+        "type": "string",
+        "format": "date",
+        "formatMinimum": "2020-01-01",
+        "formatMaximum": "2030-01-01",
+        "formatExclusiveMinimum": "2019-01-01",
+        "formatExclusiveMaximum": "2031-01-01"
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$anchor",
+      "schema": { "type": "string", "$anchor": "name" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"$anchor\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"$anchor\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"$anchor\""
+        }
+      ]
+    },
+    {
+      "name": "discriminator",
+      "schema": {
+        "type": "object",
+        "discriminator": { "propertyName": "kind" },
+        "properties": { "kind": { "type": "string" } },
+        "required": ["kind"],
+        "oneOf": [
+          { "type": "object", "properties": { "kind": { "const": "a" } } }
+        ]
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"discriminator\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"discriminator\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"discriminator\""
+        }
+      ]
+    },
+    {
+      "name": "additionalItems",
+      "schema": { "type": "array", "additionalItems": false },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"additionalItems\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"additionalItems\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"additionalItems\""
+        }
+      ]
+    },
+    {
+      "name": "additionalItems beside items",
+      "schema": {
+        "type": "array",
+        "items": { "type": "string" },
+        "additionalItems": false
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"additionalItems\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"additionalItems\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"additionalItems\""
+        }
+      ]
+    },
+    {
+      "name": "id keyword",
+      "schema": { "type": "string", "id": "https://example.com/old" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "NOT SUPPORTED: keyword \"id\", use \"$id\" for schema ID"
+        },
+        {
+          "valid": false,
+          "message": "NOT SUPPORTED: keyword \"id\", use \"$id\" for schema ID"
+        },
+        {
+          "valid": false,
+          "message": "NOT SUPPORTED: keyword \"id\", use \"$id\" for schema ID"
+        }
+      ]
+    },
+    {
+      "name": "unknown keyword at the root",
+      "schema": { "type": "string", "invalidKw": 1 },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        }
+      ]
+    },
+    {
+      "name": "unknown keyword with an undefined-like null value",
+      "schema": { "type": "string", "invalidKw": null },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        }
+      ]
+    },
+    {
+      "name": "number limits",
+      "schema": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 9,
+        "exclusiveMinimum": -1,
+        "exclusiveMaximum": 10,
+        "multipleOf": 1
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "integer limits",
+      "schema": { "type": "integer", "minimum": 0, "multipleOf": 2 },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "string limits",
+      "schema": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 5,
+        "pattern": "^a"
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "array limits",
+      "schema": {
+        "type": "array",
+        "items": { "type": "string" },
+        "minItems": 1,
+        "maxItems": 3,
+        "uniqueItems": true
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "object limits",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "type": "string" } },
+        "required": ["a"],
+        "minProperties": 1,
+        "maxProperties": 2,
+        "additionalProperties": false,
+        "propertyNames": { "pattern": "^a" }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "const and enum",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "const": 1 }, "b": { "enum": ["x", "y"] } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "empty enum",
+      "schema": { "enum": [] },
+      "expected": [
+        { "valid": false, "message": "enum must have non-empty array" },
+        { "valid": false, "message": "enum must have non-empty array" },
+        { "valid": false, "message": "enum must have non-empty array" }
+      ]
+    },
+    {
+      "name": "combinators",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "type": "string" } },
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": { "a": { "type": "string", "minLength": 1 } }
+          }
+        ],
+        "allOf": [{ "required": ["a"] }],
+        "not": {
+          "type": "object",
+          "required": ["a"],
+          "properties": { "a": { "const": "no" } }
+        }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "oneOf",
+      "schema": { "oneOf": [{ "type": "string" }, { "type": "number" }] },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "if then else",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "type": "string" }, "b": { "type": "string" } },
+        "if": { "properties": { "a": { "const": "x" } }, "required": ["a"] },
+        "then": {
+          "properties": { "b": { "type": "string" } },
+          "required": ["b"]
+        },
+        "else": { "properties": { "b": { "type": "string", "maxLength": 0 } } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "dependent keywords",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "type": "string" }, "b": { "type": "string" } },
+        "dependentRequired": { "a": ["b"] },
+        "dependentSchemas": { "a": { "required": ["b"] } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "contains",
+      "schema": {
+        "type": "array",
+        "contains": { "type": "string" },
+        "minContains": 1,
+        "maxContains": 2
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "unevaluated",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "type": "string" } },
+        "unevaluatedProperties": false
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "unevaluatedItems",
+      "schema": {
+        "type": "array",
+        "prefixItems": [{ "type": "string" }],
+        "minItems": 1,
+        "maxItems": 1,
+        "unevaluatedItems": false
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "patternProperties",
+      "schema": {
+        "type": "object",
+        "patternProperties": { "^x-": { "type": "string" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "full tuple closed by items",
+      "schema": {
+        "type": "array",
+        "prefixItems": [{ "type": "string" }],
+        "minItems": 1,
+        "items": false
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "full tuple closed by maxItems",
+      "schema": {
+        "type": "array",
+        "prefixItems": [{ "type": "string" }, { "type": "number" }],
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "boolean subschemas",
+      "schema": {
+        "type": "object",
+        "properties": { "a": true, "b": false },
+        "additionalProperties": true
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "empty schema",
+      "schema": {},
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "extra keywords",
+      "schema": {
+        "type": "object",
+        "label": "Top",
+        "layout": { "columns": 2 },
+        "properties": {
+          "a": {
+            "type": "string",
+            "label": "A",
+            "hints": ["short"],
+            "sample": "a",
+            "unit": "kg",
+            "aliases": ["b"]
+          },
+          "b": { "type": "string", "hidden": true, "weight": 2 },
+          "c": { "type": "string", "weight": false }
+        }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"label\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"label\""
+        },
+        { "valid": true }
+      ]
+    },
+    {
+      "name": "extra keyword with a mistyped boolean",
+      "schema": { "type": "string", "hidden": "yes" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"hidden\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"hidden\""
+        },
+        { "valid": false, "message": "hidden value must be [\"boolean\"]" }
+      ]
+    },
+    {
+      "name": "extra keyword with a mistyped string",
+      "schema": { "type": "string", "unit": 1 },
+      "expected": [
+        { "valid": false, "message": "strict mode: unknown keyword: \"unit\"" },
+        { "valid": false, "message": "strict mode: unknown keyword: \"unit\"" },
+        { "valid": false, "message": "unit value must be [\"string\"]" }
+      ]
+    },
+    {
+      "name": "extra keyword with a mistyped object",
+      "schema": { "type": "string", "layout": [] },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"layout\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"layout\""
+        },
+        { "valid": false, "message": "layout value must be [\"object\"]" }
+      ]
+    },
+    {
+      "name": "extra keyword with a mistyped array",
+      "schema": { "type": "string", "aliases": {} },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"aliases\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"aliases\""
+        },
+        { "valid": false, "message": "aliases value must be [\"array\"]" }
+      ]
+    },
+    {
+      "name": "extra keyword with a mistyped union",
+      "schema": { "type": "string", "weight": "heavy" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"weight\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"weight\""
+        },
+        {
+          "valid": false,
+          "message": "weight value must be [\"number\",\"boolean\"]"
+        }
+      ]
+    },
+    {
+      "name": "extra keyword with a null value",
+      "schema": { "type": "string", "layout": null },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"layout\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"layout\""
+        },
+        { "valid": false, "message": "layout value must be [\"object\"]" }
+      ]
+    },
+    {
+      "name": "format date",
+      "schema": { "type": "string", "format": "date" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "format time",
+      "schema": { "type": "string", "format": "time" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "format date-time",
+      "schema": { "type": "string", "format": "date-time" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "format iso-time",
+      "schema": { "type": "string", "format": "iso-time" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "format iso-date-time",
+      "schema": { "type": "string", "format": "iso-date-time" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "format duration",
+      "schema": { "type": "string", "format": "duration" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "format uri",
+      "schema": { "type": "string", "format": "uri" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "format uri-reference",
+      "schema": { "type": "string", "format": "uri-reference" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "format uri-template",
+      "schema": { "type": "string", "format": "uri-template" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "format url",
+      "schema": { "type": "string", "format": "url" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "format email",
+      "schema": { "type": "string", "format": "email" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "format hostname",
+      "schema": { "type": "string", "format": "hostname" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "format ipv4",
+      "schema": { "type": "string", "format": "ipv4" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "format ipv6",
+      "schema": { "type": "string", "format": "ipv6" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "format regex",
+      "schema": { "type": "string", "format": "regex" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "format uuid",
+      "schema": { "type": "string", "format": "uuid" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "format json-pointer",
+      "schema": { "type": "string", "format": "json-pointer" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "format json-pointer-uri-fragment",
+      "schema": { "type": "string", "format": "json-pointer-uri-fragment" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "format relative-json-pointer",
+      "schema": { "type": "string", "format": "relative-json-pointer" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "format byte",
+      "schema": { "type": "string", "format": "byte" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "format password",
+      "schema": { "type": "string", "format": "password" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "format binary",
+      "schema": { "type": "string", "format": "binary" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "format ticket-id",
+      "schema": { "type": "string", "format": "ticket-id" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "unknown format \"ticket-id\" ignored in schema at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "unknown format \"ticket-id\" ignored in schema at path \"#\""
+        },
+        { "valid": true }
+      ]
+    },
+    {
+      "name": "format not-a-format",
+      "schema": { "type": "string", "format": "not-a-format" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "unknown format \"not-a-format\" ignored in schema at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "unknown format \"not-a-format\" ignored in schema at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "unknown format \"not-a-format\" ignored in schema at path \"#\""
+        }
+      ]
+    },
+    {
+      "name": "format idn-email",
+      "schema": { "type": "string", "format": "idn-email" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "unknown format \"idn-email\" ignored in schema at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "unknown format \"idn-email\" ignored in schema at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "unknown format \"idn-email\" ignored in schema at path \"#\""
+        }
+      ]
+    },
+    {
+      "name": "format idn-hostname",
+      "schema": { "type": "string", "format": "idn-hostname" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "unknown format \"idn-hostname\" ignored in schema at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "unknown format \"idn-hostname\" ignored in schema at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "unknown format \"idn-hostname\" ignored in schema at path \"#\""
+        }
+      ]
+    },
+    {
+      "name": "format iri",
+      "schema": { "type": "string", "format": "iri" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "unknown format \"iri\" ignored in schema at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "unknown format \"iri\" ignored in schema at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "unknown format \"iri\" ignored in schema at path \"#\""
+        }
+      ]
+    },
+    {
+      "name": "format iri-reference",
+      "schema": { "type": "string", "format": "iri-reference" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "unknown format \"iri-reference\" ignored in schema at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "unknown format \"iri-reference\" ignored in schema at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "unknown format \"iri-reference\" ignored in schema at path \"#\""
+        }
+      ]
+    },
+    {
+      "name": "format int32",
+      "schema": { "type": "integer", "format": "int32" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "format int64",
+      "schema": { "type": "integer", "format": "int64" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "format float",
+      "schema": { "type": "number", "format": "float" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "format double",
+      "schema": { "type": "number", "format": "double" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "format without type",
+      "schema": { "format": "date" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number,string\" for keyword \"format\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number,string\" for keyword \"format\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number,string\" for keyword \"format\" at \"#\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "format on a boolean",
+      "schema": { "type": "boolean", "format": "date" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number,string\" for keyword \"format\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number,string\" for keyword \"format\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number,string\" for keyword \"format\" at \"#\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "unknown format on a number",
+      "schema": { "type": "number", "format": "not-a-format" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "unknown format \"not-a-format\" ignored in schema at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "unknown format \"not-a-format\" ignored in schema at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "unknown format \"not-a-format\" ignored in schema at path \"#\""
+        }
+      ]
+    },
+    {
+      "name": "format that is not a string",
+      "schema": { "type": "string", "format": 1 },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/format must be string"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/format must be string"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/format must be string"
+        }
+      ]
+    },
+    {
+      "name": "formatMaximum on email",
+      "schema": {
+        "type": "string",
+        "format": "email",
+        "formatMaximum": "a@example.com"
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "\"formatMaximum\": format \"email\" does not define \"compare\" function"
+        },
+        {
+          "valid": false,
+          "message": "\"formatMaximum\": format \"email\" does not define \"compare\" function"
+        },
+        {
+          "valid": false,
+          "message": "\"formatMaximum\": format \"email\" does not define \"compare\" function"
+        }
+      ]
+    },
+    {
+      "name": "formatMaximum on an extra format",
+      "schema": {
+        "type": "string",
+        "format": "ticket-id",
+        "formatMaximum": "T-9"
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "unknown format \"ticket-id\" ignored in schema at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "unknown format \"ticket-id\" ignored in schema at path \"#\""
+        },
+        { "valid": true }
+      ]
+    },
+    {
+      "name": "formatMaximum on an unknown format",
+      "schema": {
+        "type": "string",
+        "format": "not-a-format",
+        "formatMaximum": "a"
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "unknown format \"not-a-format\" ignored in schema at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "unknown format \"not-a-format\" ignored in schema at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "unknown format \"not-a-format\" ignored in schema at path \"#\""
+        }
+      ]
+    },
+    {
+      "name": "formatMinimum on date-time",
+      "schema": {
+        "type": "string",
+        "format": "date-time",
+        "formatMinimum": "2020-01-01T00:00:00Z"
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "formatExclusiveMinimum on time",
+      "schema": {
+        "type": "string",
+        "format": "time",
+        "formatExclusiveMinimum": "10:00:00Z"
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "formatMaximum without format",
+      "schema": { "type": "string", "formatMaximum": "a" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "parent schema must have dependencies of formatMaximum: format"
+        },
+        {
+          "valid": false,
+          "message": "parent schema must have dependencies of formatMaximum: format"
+        },
+        {
+          "valid": false,
+          "message": "parent schema must have dependencies of formatMaximum: format"
+        }
+      ]
+    },
+    {
+      "name": "formatMinimum that is not a string",
+      "schema": { "type": "string", "format": "date", "formatMinimum": 0 },
+      "expected": [
+        {
+          "valid": false,
+          "message": "formatMinimum value must be [\"string\"]"
+        },
+        {
+          "valid": false,
+          "message": "formatMinimum value must be [\"string\"]"
+        },
+        {
+          "valid": false,
+          "message": "formatMinimum value must be [\"string\"]"
+        }
+      ]
+    },
+    {
+      "name": "nullable union",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "type": ["string", "null"] } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "real union",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "type": ["string", "number"] } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: use allowUnionTypes to allow union type keyword at \"#/properties/a\" (strictTypes)"
+        },
+        { "valid": true },
+        { "valid": true }
+      ]
+    },
+    {
+      "name": "union of three types",
+      "schema": { "type": ["string", "number", "null"] },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: use allowUnionTypes to allow union type keyword at \"#\" (strictTypes)"
+        },
+        { "valid": true },
+        { "valid": true }
+      ]
+    },
+    {
+      "name": "union with a typed keyword",
+      "schema": { "type": ["string", "number"], "minLength": 1 },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: use allowUnionTypes to allow union type keyword at \"#\" (strictTypes)"
+        },
+        { "valid": true },
+        { "valid": true }
+      ]
+    },
+    {
+      "name": "single type in an array",
+      "schema": { "type": ["string"], "minLength": 1 },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "union at the root",
+      "schema": { "type": ["object", "array"] },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: use allowUnionTypes to allow union type keyword at \"#\" (strictTypes)"
+        },
+        { "valid": true },
+        { "valid": true }
+      ]
+    },
+    {
+      "name": "null union beside nullable",
+      "schema": { "type": ["string", "null"], "nullable": true },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "number and integer",
+      "schema": { "type": ["number", "integer"] },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: use allowUnionTypes to allow union type keyword at \"#\" (strictTypes)"
+        },
+        { "valid": true },
+        { "valid": true }
+      ]
+    },
+    {
+      "name": "nullable that is not a boolean",
+      "schema": { "type": "string", "nullable": "yes" },
+      "expected": [
+        { "valid": false, "message": "nullable value must be [\"boolean\"]" },
+        { "valid": false, "message": "nullable value must be [\"boolean\"]" },
+        { "valid": false, "message": "nullable value must be [\"boolean\"]" }
+      ]
+    },
+    {
+      "name": "nullable without type",
+      "schema": { "nullable": true },
+      "expected": [
+        {
+          "valid": false,
+          "message": "\"nullable\" cannot be used without \"type\""
+        },
+        {
+          "valid": false,
+          "message": "\"nullable\" cannot be used without \"type\""
+        },
+        {
+          "valid": false,
+          "message": "\"nullable\" cannot be used without \"type\""
+        }
+      ]
+    },
+    {
+      "name": "nullable false with null type",
+      "schema": { "type": "null", "nullable": false },
+      "expected": [
+        { "valid": false, "message": "type: null contradicts nullable: false" },
+        { "valid": false, "message": "type: null contradicts nullable: false" },
+        { "valid": false, "message": "type: null contradicts nullable: false" }
+      ]
+    },
+    {
+      "name": "nullable false",
+      "schema": { "type": "string", "nullable": false },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "keyword without type",
+      "schema": { "minimum": 1 },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "keyword of another type",
+      "schema": { "type": "string", "minimum": 1 },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "number keyword on an integer",
+      "schema": { "type": "integer", "maximum": 1 },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "string keyword on a nullable number",
+      "schema": { "type": ["number", "null"], "maxLength": 1 },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"string\" for keyword \"maxLength\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"string\" for keyword \"maxLength\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"string\" for keyword \"maxLength\" at \"#\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "properties without type",
+      "schema": { "properties": { "a": { "type": "string" } } },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"object\" for keyword \"properties\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"object\" for keyword \"properties\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"object\" for keyword \"properties\" at \"#\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "items without type",
+      "schema": { "items": { "type": "string" } },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"array\" for keyword \"items\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"array\" for keyword \"items\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"array\" for keyword \"items\" at \"#\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "required without type",
+      "schema": { "required": ["a"] },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"object\" for keyword \"required\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"object\" for keyword \"required\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"object\" for keyword \"required\" at \"#\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "type not allowed by context",
+      "schema": { "type": "string", "anyOf": [{ "type": "number" }] },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: type \"number\" not allowed by context \"string\" at \"#/anyOf/0\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: type \"number\" not allowed by context \"string\" at \"#/anyOf/0\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: type \"number\" not allowed by context \"string\" at \"#/anyOf/0\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "type narrowed by allOf",
+      "schema": {
+        "type": ["string", "null"],
+        "allOf": [{ "type": "string", "minLength": 1 }]
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "integer narrows a number context",
+      "schema": {
+        "type": "number",
+        "anyOf": [{ "type": "integer", "minimum": 1 }]
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "number does not narrow an integer context",
+      "schema": { "type": "integer", "anyOf": [{ "type": "number" }] },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: type \"number\" not allowed by context \"integer\" at \"#/anyOf/0\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: type \"number\" not allowed by context \"integer\" at \"#/anyOf/0\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: type \"number\" not allowed by context \"integer\" at \"#/anyOf/0\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "typed keyword under a typed combinator",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "type": "string" } },
+        "anyOf": [
+          { "required": ["a"] },
+          { "properties": { "b": { "type": "string" } }, "required": ["b"] }
+        ]
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#/anyOf/0\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#/anyOf/0\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#/anyOf/0\" (strictRequired)"
+        }
+      ]
+    },
+    {
+      "name": "typed keyword under an untyped combinator",
+      "schema": { "anyOf": [{ "minLength": 1 }] },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"string\" for keyword \"minLength\" at \"#/anyOf/0\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"string\" for keyword \"minLength\" at \"#/anyOf/0\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"string\" for keyword \"minLength\" at \"#/anyOf/0\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "not with another type",
+      "schema": { "type": "string", "not": { "type": "number" } },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: type \"number\" not allowed by context \"string\" at \"#/not\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: type \"number\" not allowed by context \"string\" at \"#/not\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: type \"number\" not allowed by context \"string\" at \"#/not\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "undefined required property",
+      "schema": { "type": "object", "required": ["a"] },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#\" (strictRequired)"
+        }
+      ]
+    },
+    {
+      "name": "required property defined in properties",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "type": "string" } },
+        "required": ["a"]
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "required defined in allOf sibling",
+      "schema": {
+        "type": "object",
+        "allOf": [
+          { "properties": { "a": { "type": "string" } } },
+          { "required": ["a"] }
+        ]
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "required defined by the parent of an allOf branch",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "type": "string" } },
+        "allOf": [{ "required": ["a"] }]
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#/allOf/0\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#/allOf/0\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#/allOf/0\" (strictRequired)"
+        }
+      ]
+    },
+    {
+      "name": "required defined only by patternProperties",
+      "schema": {
+        "type": "object",
+        "patternProperties": { "^a$": { "type": "string" } },
+        "required": ["a"]
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#\" (strictRequired)"
+        }
+      ]
+    },
+    {
+      "name": "required property defined only under if",
+      "schema": {
+        "type": "object",
+        "required": ["a"],
+        "if": { "properties": { "a": { "type": "string" } } },
+        "then": {},
+        "else": {}
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#\" (strictRequired)"
+        }
+      ]
+    },
+    {
+      "name": "required key defined by an if subschema",
+      "schema": {
+        "type": "object",
+        "if": { "properties": { "k": { "const": "x" } } },
+        "then": { "required": ["k"] }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "required key defined by a $ref sibling",
+      "schema": {
+        "type": "object",
+        "$ref": "#/$defs/Base",
+        "required": ["a"],
+        "$defs": {
+          "Base": {
+            "type": "object",
+            "properties": { "a": { "type": "string" } }
+          }
+        }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "required key defined by a $ref sibling used twice",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "first": {
+            "type": "object",
+            "$ref": "#/$defs/Base",
+            "required": ["a"]
+          },
+          "second": {
+            "type": "object",
+            "$ref": "#/$defs/Base",
+            "required": ["a"]
+          }
+        },
+        "$defs": {
+          "Base": {
+            "type": "object",
+            "properties": { "a": { "type": "string" } }
+          }
+        }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "required under dependentSchemas",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "type": "string" } },
+        "dependentSchemas": { "a": { "required": ["b"] } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: required property \"b\" is not defined at \"#/dependentSchemas/a\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"b\" is not defined at \"#/dependentSchemas/a\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"b\" is not defined at \"#/dependentSchemas/a\" (strictRequired)"
+        }
+      ]
+    },
+    {
+      "name": "required in a nested object",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "type": "object", "required": ["b"] } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: required property \"b\" is not defined at \"#/properties/a\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"b\" is not defined at \"#/properties/a\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"b\" is not defined at \"#/properties/a\" (strictRequired)"
+        }
+      ]
+    },
+    {
+      "name": "open tuple",
+      "schema": { "type": "array", "prefixItems": [{ "type": "string" }] },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: \"prefixItems\" is 1-tuple, but minItems or maxItems/items are not specified or different at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"prefixItems\" is 1-tuple, but minItems or maxItems/items are not specified or different at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"prefixItems\" is 1-tuple, but minItems or maxItems/items are not specified or different at path \"#\""
+        }
+      ]
+    },
+    {
+      "name": "tuple with minItems only",
+      "schema": {
+        "type": "array",
+        "prefixItems": [{ "type": "string" }],
+        "minItems": 1
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: \"prefixItems\" is 1-tuple, but minItems or maxItems/items are not specified or different at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"prefixItems\" is 1-tuple, but minItems or maxItems/items are not specified or different at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"prefixItems\" is 1-tuple, but minItems or maxItems/items are not specified or different at path \"#\""
+        }
+      ]
+    },
+    {
+      "name": "tuple with a different maxItems",
+      "schema": {
+        "type": "array",
+        "prefixItems": [{ "type": "string" }],
+        "minItems": 1,
+        "maxItems": 2
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: \"prefixItems\" is 1-tuple, but minItems or maxItems/items are not specified or different at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"prefixItems\" is 1-tuple, but minItems or maxItems/items are not specified or different at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"prefixItems\" is 1-tuple, but minItems or maxItems/items are not specified or different at path \"#\""
+        }
+      ]
+    },
+    {
+      "name": "tuple closed by items without minItems",
+      "schema": {
+        "type": "array",
+        "prefixItems": [{ "type": "string" }],
+        "items": false
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: \"prefixItems\" is 1-tuple, but minItems or maxItems/items are not specified or different at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"prefixItems\" is 1-tuple, but minItems or maxItems/items are not specified or different at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"prefixItems\" is 1-tuple, but minItems or maxItems/items are not specified or different at path \"#\""
+        }
+      ]
+    },
+    {
+      "name": "tuple with an items schema",
+      "schema": {
+        "type": "array",
+        "prefixItems": [{ "type": "string" }],
+        "minItems": 1,
+        "items": { "type": "string" }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: \"prefixItems\" is 1-tuple, but minItems or maxItems/items are not specified or different at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"prefixItems\" is 1-tuple, but minItems or maxItems/items are not specified or different at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"prefixItems\" is 1-tuple, but minItems or maxItems/items are not specified or different at path \"#\""
+        }
+      ]
+    },
+    {
+      "name": "tuple inside a property",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "pair": {
+            "type": "array",
+            "prefixItems": [{ "type": "string" }, { "type": "string" }]
+          }
+        }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: \"prefixItems\" is 2-tuple, but minItems or maxItems/items are not specified or different at path \"#/properties/pair\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"prefixItems\" is 2-tuple, but minItems or maxItems/items are not specified or different at path \"#/properties/pair\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"prefixItems\" is 2-tuple, but minItems or maxItems/items are not specified or different at path \"#/properties/pair\""
+        }
+      ]
+    },
+    {
+      "name": "required under if without properties",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "type": "string" }, "b": { "type": "string" } },
+        "if": { "required": ["a"] },
+        "then": { "required": ["b"] }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#/if\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#/if\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#/if\" (strictRequired)"
+        }
+      ]
+    },
+    {
+      "name": "if alone",
+      "schema": { "type": "string", "if": { "minLength": 1 } },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: \"if\" without \"then\" and \"else\" is ignored"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"if\" without \"then\" and \"else\" is ignored"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"if\" without \"then\" and \"else\" is ignored"
+        }
+      ]
+    },
+    {
+      "name": "then alone",
+      "schema": { "type": "string", "then": { "minLength": 1 } },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: \"then\" without \"if\" is ignored"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"then\" without \"if\" is ignored"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"then\" without \"if\" is ignored"
+        }
+      ]
+    },
+    {
+      "name": "else alone",
+      "schema": { "type": "string", "else": { "minLength": 1 } },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: \"else\" without \"if\" is ignored"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"else\" without \"if\" is ignored"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"else\" without \"if\" is ignored"
+        }
+      ]
+    },
+    {
+      "name": "if with else",
+      "schema": {
+        "type": "string",
+        "if": { "minLength": 1 },
+        "else": { "maxLength": 0 }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "missing $ref as the only keyword of then",
+      "schema": {
+        "type": "object",
+        "if": { "properties": { "k": { "type": "string" } } },
+        "then": { "$ref": "#/$defs/missing" }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "can't resolve reference #/$defs/missing from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/$defs/missing from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/$defs/missing from id #"
+        }
+      ]
+    },
+    {
+      "name": "missing $ref as the only keyword of else",
+      "schema": {
+        "type": "object",
+        "if": { "properties": { "k": { "type": "string" } } },
+        "else": { "$ref": "#/$defs/missing" }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "can't resolve reference #/$defs/missing from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/$defs/missing from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/$defs/missing from id #"
+        }
+      ]
+    },
+    {
+      "name": "strictRequired error under an if whose then holds only a $ref",
+      "schema": {
+        "type": "object",
+        "properties": { "kind": { "type": "string" } },
+        "if": { "required": ["kind"] },
+        "then": { "$ref": "#/$defs/A" },
+        "$defs": { "A": {} }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: required property \"kind\" is not defined at \"#/if\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"kind\" is not defined at \"#/if\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"kind\" is not defined at \"#/if\" (strictRequired)"
+        }
+      ]
+    },
+    {
+      "name": "ignored if with missing ref",
+      "schema": { "type": "string", "if": { "$ref": "#/missing" } },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: \"if\" without \"then\" and \"else\" is ignored"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"if\" without \"then\" and \"else\" is ignored"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"if\" without \"then\" and \"else\" is ignored"
+        }
+      ]
+    },
+    {
+      "name": "strictTypes error under an if whose then cannot fail",
+      "schema": {
+        "type": "object",
+        "if": { "type": "string", "minimum": 1 },
+        "then": {}
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "strictTypes error under an if whose else is false",
+      "schema": {
+        "type": "object",
+        "if": { "type": "string", "minimum": 1 },
+        "else": false
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: type \"string\" not allowed by context \"object\" at \"#/if\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: type \"string\" not allowed by context \"object\" at \"#/if\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: type \"string\" not allowed by context \"object\" at \"#/if\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "unknown keyword under then",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "type": "string" } },
+        "if": { "required": ["a"] },
+        "then": { "invalidKw": 1 }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        }
+      ]
+    },
+    {
+      "name": "property matches a pattern",
+      "schema": {
+        "type": "object",
+        "properties": { "foo": { "type": "number" } },
+        "patternProperties": { ".*": { "type": "string" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: property foo matches pattern .* (use allowMatchingProperties)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: property foo matches pattern .* (use allowMatchingProperties)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: property foo matches pattern .* (use allowMatchingProperties)"
+        }
+      ]
+    },
+    {
+      "name": "property does not match a pattern",
+      "schema": {
+        "type": "object",
+        "properties": { "foo": { "type": "number" } },
+        "patternProperties": { "^x-": { "type": "string" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "minContains without contains",
+      "schema": { "type": "array", "minContains": 1 },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: \"minContains\" without \"contains\" is ignored"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"minContains\" without \"contains\" is ignored"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"minContains\" without \"contains\" is ignored"
+        }
+      ]
+    },
+    {
+      "name": "maxContains without contains",
+      "schema": { "type": "array", "maxContains": 1 },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: \"maxContains\" without \"contains\" is ignored"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"maxContains\" without \"contains\" is ignored"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"maxContains\" without \"contains\" is ignored"
+        }
+      ]
+    },
+    {
+      "name": "minContains above maxContains",
+      "schema": {
+        "type": "array",
+        "contains": { "type": "string" },
+        "minContains": 3,
+        "maxContains": 1
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: \"minContains\" > \"maxContains\" is always invalid"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"minContains\" > \"maxContains\" is always invalid"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"minContains\" > \"maxContains\" is always invalid"
+        }
+      ]
+    },
+    {
+      "name": "minContains zero",
+      "schema": {
+        "type": "array",
+        "contains": { "type": "string" },
+        "minContains": 0
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: \"minContains\" == 0 without \"maxContains\": \"contains\" keyword ignored"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"minContains\" == 0 without \"maxContains\": \"contains\" keyword ignored"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"minContains\" == 0 without \"maxContains\": \"contains\" keyword ignored"
+        }
+      ]
+    },
+    {
+      "name": "minContains zero with maxContains",
+      "schema": {
+        "type": "array",
+        "contains": { "type": "string" },
+        "minContains": 0,
+        "maxContains": 2
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "recursive anchor false",
+      "schema": { "type": "object", "$recursiveAnchor": false },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/$recursiveAnchor must be string"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/$recursiveAnchor must be string"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/$recursiveAnchor must be string"
+        }
+      ]
+    },
+    {
+      "name": "recursive anchor true",
+      "schema": { "type": "object", "$recursiveAnchor": true },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/$recursiveAnchor must be string"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/$recursiveAnchor must be string"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/$recursiveAnchor must be string"
+        }
+      ]
+    },
+    {
+      "name": "type that is not a type name",
+      "schema": { "type": "object", "properties": { "a": { "type": "nope" } } },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/properties/a/type must be equal to one of the allowed values, data/properties/a/type must be array, data/properties/a/type must match a schema in anyOf"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/properties/a/type must be equal to one of the allowed values, data/properties/a/type must be array, data/properties/a/type must match a schema in anyOf"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/properties/a/type must be equal to one of the allowed values, data/properties/a/type must be array, data/properties/a/type must match a schema in anyOf"
+        }
+      ]
+    },
+    {
+      "name": "type that is a number",
+      "schema": { "type": 1 },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/type must be equal to one of the allowed values, data/type must be array, data/type must match a schema in anyOf"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/type must be equal to one of the allowed values, data/type must be array, data/type must match a schema in anyOf"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/type must be equal to one of the allowed values, data/type must be array, data/type must match a schema in anyOf"
+        }
+      ]
+    },
+    {
+      "name": "empty type array",
+      "schema": { "type": [] },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/type must be equal to one of the allowed values, data/type must NOT have fewer than 1 items, data/type must match a schema in anyOf"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/type must be equal to one of the allowed values, data/type must NOT have fewer than 1 items, data/type must match a schema in anyOf"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/type must be equal to one of the allowed values, data/type must NOT have fewer than 1 items, data/type must match a schema in anyOf"
+        }
+      ]
+    },
+    {
+      "name": "duplicate types",
+      "schema": { "type": ["string", "string"] },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/type must be equal to one of the allowed values, data/type must NOT have duplicate items (items ## 0 and 1 are identical), data/type must match a schema in anyOf"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/type must be equal to one of the allowed values, data/type must NOT have duplicate items (items ## 0 and 1 are identical), data/type must match a schema in anyOf"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/type must be equal to one of the allowed values, data/type must NOT have duplicate items (items ## 0 and 1 are identical), data/type must match a schema in anyOf"
+        }
+      ]
+    },
+    {
+      "name": "required that is not an array",
+      "schema": { "type": "object", "required": "a" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/required must be array"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/required must be array"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/required must be array"
+        }
+      ]
+    },
+    {
+      "name": "required with a duplicate",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "type": "string" } },
+        "required": ["a", "a"]
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/required must NOT have duplicate items (items ## 1 and 0 are identical)"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/required must NOT have duplicate items (items ## 1 and 0 are identical)"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/required must NOT have duplicate items (items ## 1 and 0 are identical)"
+        }
+      ]
+    },
+    {
+      "name": "properties that is an array",
+      "schema": { "type": "object", "properties": [] },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/properties must be object"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/properties must be object"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/properties must be object"
+        }
+      ]
+    },
+    {
+      "name": "property that is not a schema",
+      "schema": { "type": "object", "properties": { "a": 1 } },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/properties/a must be object,boolean"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/properties/a must be object,boolean"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/properties/a must be object,boolean"
+        }
+      ]
+    },
+    {
+      "name": "negative minLength",
+      "schema": { "type": "string", "minLength": -1 },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/minLength must be >= 0"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/minLength must be >= 0"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/minLength must be >= 0"
+        }
+      ]
+    },
+    {
+      "name": "fractional maxItems",
+      "schema": { "type": "array", "maxItems": 1.5 },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/maxItems must be integer"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/maxItems must be integer"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/maxItems must be integer"
+        }
+      ]
+    },
+    {
+      "name": "multipleOf zero",
+      "schema": { "type": "number", "multipleOf": 0 },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/multipleOf must be > 0"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/multipleOf must be > 0"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/multipleOf must be > 0"
+        }
+      ]
+    },
+    {
+      "name": "enum that is not an array",
+      "schema": { "enum": "a" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/enum must be array"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/enum must be array"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/enum must be array"
+        }
+      ]
+    },
+    {
+      "name": "items that is an array",
+      "schema": { "type": "array", "items": [{ "type": "string" }] },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/items must be object,boolean"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/items must be object,boolean"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/items must be object,boolean"
+        }
+      ]
+    },
+    {
+      "name": "anyOf that is empty",
+      "schema": { "anyOf": [] },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/anyOf must NOT have fewer than 1 items"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/anyOf must NOT have fewer than 1 items"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/anyOf must NOT have fewer than 1 items"
+        }
+      ]
+    },
+    {
+      "name": "pattern that is not a string",
+      "schema": { "type": "string", "pattern": 1 },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/pattern must be string"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/pattern must be string"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/pattern must be string"
+        }
+      ]
+    },
+    {
+      "name": "uniqueItems that is not a boolean",
+      "schema": { "type": "array", "uniqueItems": "yes" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/uniqueItems must be boolean"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/uniqueItems must be boolean"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/uniqueItems must be boolean"
+        }
+      ]
+    },
+    {
+      "name": "$ref that is not a string",
+      "schema": { "$ref": 1 },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/$ref must be string"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/$ref must be string"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/$ref must be string"
+        }
+      ]
+    },
+    {
+      "name": "$anchor with an invalid name",
+      "schema": { "type": "string", "$anchor": "1 a" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/$anchor must match pattern \"^[A-Za-z_][-A-Za-z0-9._]*$\""
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/$anchor must match pattern \"^[A-Za-z_][-A-Za-z0-9._]*$\""
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/$anchor must match pattern \"^[A-Za-z_][-A-Za-z0-9._]*$\""
+        }
+      ]
+    },
+    {
+      "name": "$id with a fragment",
+      "schema": { "type": "object", "$id": "https://example.com/a#b" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/$id must match pattern \"^[^#]*#?$\""
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/$id must match pattern \"^[^#]*#?$\""
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/$id must match pattern \"^[^#]*#?$\""
+        }
+      ]
+    },
+    {
+      "name": "$defs that is an array",
+      "schema": { "type": "object", "$defs": [] },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/$defs must be object"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/$defs must be object"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/$defs must be object"
+        }
+      ]
+    },
+    {
+      "name": "title that is not a string",
+      "schema": { "type": "object", "title": 1 },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/title must be string"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/title must be string"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/title must be string"
+        }
+      ]
+    },
+    {
+      "name": "deprecated that is not a boolean",
+      "schema": { "type": "object", "deprecated": "yes" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/deprecated must be boolean"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/deprecated must be boolean"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/deprecated must be boolean"
+        }
+      ]
+    },
+    {
+      "name": "dependentRequired that is not a map of arrays",
+      "schema": { "type": "object", "dependentRequired": { "a": "b" } },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/dependentRequired/a must be array"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/dependentRequired/a must be array"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/dependentRequired/a must be array"
+        }
+      ]
+    },
+    {
+      "name": "invalid subschema deep in a tree",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "array",
+            "items": { "type": "object", "properties": { "b": { "type": 5 } } }
+          }
+        }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/properties/a/items/properties/b/type must be equal to one of the allowed values, data/properties/a/items/properties/b/type must be array, data/properties/a/items/properties/b/type must match a schema in anyOf"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/properties/a/items/properties/b/type must be equal to one of the allowed values, data/properties/a/items/properties/b/type must be array, data/properties/a/items/properties/b/type must match a schema in anyOf"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/properties/a/items/properties/b/type must be equal to one of the allowed values, data/properties/a/items/properties/b/type must be array, data/properties/a/items/properties/b/type must match a schema in anyOf"
+        }
+      ]
+    },
+    {
+      "name": "invalid subschema at an escaped property",
+      "schema": {
+        "type": "object",
+        "properties": { "a/b~c d": { "minLength": "1" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/properties/a~1b~0c d/minLength must be integer"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/properties/a~1b~0c d/minLength must be integer"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/properties/a~1b~0c d/minLength must be integer"
+        }
+      ]
+    },
+    {
+      "name": "schema that is a number",
+      "schema": 1,
+      "expected": [
+        { "valid": false, "message": "schema must be object or boolean" },
+        { "valid": false, "message": "schema must be object or boolean" },
+        { "valid": false, "message": "schema must be object or boolean" }
+      ]
+    },
+    {
+      "name": "schema that is a string",
+      "schema": "string",
+      "expected": [
+        { "valid": false, "message": "schema must be object or boolean" },
+        { "valid": false, "message": "schema must be object or boolean" },
+        { "valid": false, "message": "schema must be object or boolean" }
+      ]
+    },
+    {
+      "name": "schema that is an array",
+      "schema": [],
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data must be object,boolean"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data must be object,boolean"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data must be object,boolean"
+        }
+      ]
+    },
+    {
+      "name": "schema that is true",
+      "schema": true,
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "schema that is false",
+      "schema": false,
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$ref inside a nested $id to that resource's $defs",
+      "schema": {
+        "type": "object",
+        "$id": "https://example.com/root",
+        "properties": {
+          "a": {
+            "type": "object",
+            "$id": "https://example.com/sub",
+            "properties": { "b": { "$ref": "#/$defs/x" } },
+            "$defs": { "x": { "type": "string" } }
+          }
+        }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$ref inside a nested $id to the root's $defs",
+      "schema": {
+        "type": "object",
+        "$id": "https://example.com/root",
+        "properties": {
+          "a": {
+            "type": "object",
+            "$id": "https://example.com/sub",
+            "properties": { "b": { "$ref": "#/$defs/x" } }
+          }
+        },
+        "$defs": { "x": { "type": "string" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "can't resolve reference #/$defs/x from id https://example.com/sub"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/$defs/x from id https://example.com/sub"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/$defs/x from id https://example.com/sub"
+        }
+      ]
+    },
+    {
+      "name": "pointer $ref into a nested $id whose target refers to that resource's $defs",
+      "schema": {
+        "type": "object",
+        "$defs": {
+          "r": {
+            "type": "object",
+            "$id": "https://example.com/r",
+            "$defs": { "x": { "type": "string" } },
+            "properties": { "p": { "$ref": "#/$defs/x" } }
+          }
+        },
+        "properties": { "q": { "$ref": "#/$defs/r/properties/p" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$ref to a nested relative $id whose target refers to a sibling $id",
+      "schema": {
+        "type": "object",
+        "$id": "https://example.com/root",
+        "$defs": {
+          "c": {
+            "$id": "c/",
+            "$defs": {
+              "leaf": {
+                "type": "object",
+                "$id": "leaf",
+                "properties": { "v": { "$ref": "other" } }
+              },
+              "other": { "$id": "other", "type": "string" }
+            }
+          }
+        },
+        "properties": { "p": { "$ref": "c/leaf" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "unknown keyword in unreferenced $defs",
+      "schema": { "type": "object", "$defs": { "x": { "invalidKw": 1 } } },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "unknown keyword in referenced $defs",
+      "schema": {
+        "type": "object",
+        "$defs": { "x": { "invalidKw": 1 } },
+        "properties": { "a": { "$ref": "#/$defs/x" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        }
+      ]
+    },
+    {
+      "name": "strictTypes error in unreferenced $defs",
+      "schema": {
+        "type": "object",
+        "$defs": { "x": { "type": "string", "minimum": 1 } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "unknown keyword under not",
+      "schema": { "type": "string", "not": { "invalidKw": 1 } },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        }
+      ]
+    },
+    {
+      "name": "unknown keyword under dependentSchemas",
+      "schema": {
+        "type": "object",
+        "dependentSchemas": { "a": { "invalidKw": 1 } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        }
+      ]
+    },
+    {
+      "name": "unknown keyword under propertyNames",
+      "schema": { "type": "object", "propertyNames": { "invalidKw": 1 } },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        }
+      ]
+    },
+    {
+      "name": "unknown keyword under items",
+      "schema": { "type": "array", "items": { "invalidKw": 1 } },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        }
+      ]
+    },
+    {
+      "name": "unknown keyword under prefixItems",
+      "schema": {
+        "type": "array",
+        "prefixItems": [{ "invalidKw": 1 }],
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        }
+      ]
+    },
+    {
+      "name": "unknown keyword under contains",
+      "schema": { "type": "array", "contains": { "invalidKw": 1 } },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        }
+      ]
+    },
+    {
+      "name": "unknown keyword under additionalProperties",
+      "schema": {
+        "type": "object",
+        "additionalProperties": { "invalidKw": 1 }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        }
+      ]
+    },
+    {
+      "name": "unknown keyword under unevaluatedProperties",
+      "schema": {
+        "type": "object",
+        "unevaluatedProperties": { "invalidKw": 1 }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        }
+      ]
+    },
+    {
+      "name": "unknown keyword under unevaluatedItems",
+      "schema": { "type": "array", "unevaluatedItems": { "invalidKw": 1 } },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        }
+      ]
+    },
+    {
+      "name": "unknown keyword under patternProperties",
+      "schema": {
+        "type": "object",
+        "patternProperties": { "^a": { "invalidKw": 1 } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        }
+      ]
+    },
+    {
+      "name": "unknown keyword under oneOf",
+      "schema": { "oneOf": [{ "type": "string" }, { "invalidKw": 1 }] },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        }
+      ]
+    },
+    {
+      "name": "unknown keyword under allOf",
+      "schema": { "allOf": [{ "type": "string" }, { "invalidKw": 1 }] },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        }
+      ]
+    },
+    {
+      "name": "unknown keyword under dependencies",
+      "schema": {
+        "type": "object",
+        "dependencies": { "a": { "invalidKw": 1 } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"invalidKw\""
+        }
+      ]
+    },
+    {
+      "name": "unknown keyword under contentSchema",
+      "schema": {
+        "type": "string",
+        "contentSchema": { "type": "string", "minimum": 1 }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "ref to $defs",
+      "schema": {
+        "type": "object",
+        "$defs": {
+          "user": {
+            "type": "object",
+            "properties": { "name": { "type": "string" } }
+          }
+        },
+        "properties": { "owner": { "$ref": "#/$defs/user" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "ref chain",
+      "schema": {
+        "type": "object",
+        "$defs": { "a": { "$ref": "#/$defs/b" }, "b": { "type": "string" } },
+        "properties": { "x": { "$ref": "#/$defs/a" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "recursive ref",
+      "schema": {
+        "type": "object",
+        "properties": { "child": { "$ref": "#" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "mutually recursive refs",
+      "schema": {
+        "type": "object",
+        "$defs": {
+          "a": {
+            "type": "object",
+            "properties": { "b": { "$ref": "#/$defs/b" } }
+          },
+          "b": {
+            "type": "object",
+            "properties": { "a": { "$ref": "#/$defs/a" } }
+          }
+        },
+        "properties": { "a": { "$ref": "#/$defs/a" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "remote ref",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "https://example.com/other.json" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "can't resolve reference https://example.com/other.json from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference https://example.com/other.json from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference https://example.com/other.json from id #"
+        }
+      ]
+    },
+    {
+      "name": "missing ref",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/$defs/missing" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "can't resolve reference #/$defs/missing from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/$defs/missing from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/$defs/missing from id #"
+        }
+      ]
+    },
+    {
+      "name": "missing ref at the root",
+      "schema": { "$ref": "#/$defs/missing" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "can't resolve reference #/$defs/missing from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/$defs/missing from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/$defs/missing from id #"
+        }
+      ]
+    },
+    {
+      "name": "missing ref in items",
+      "schema": { "type": "array", "items": { "$ref": "#/$defs/missing" } },
+      "expected": [
+        {
+          "valid": false,
+          "message": "can't resolve reference #/$defs/missing from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/$defs/missing from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/$defs/missing from id #"
+        }
+      ]
+    },
+    {
+      "name": "missing ref in unreferenced $defs",
+      "schema": {
+        "type": "object",
+        "$defs": { "x": { "$ref": "#/$defs/missing" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "missing anchor ref",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#missing" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "can't resolve reference #missing from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #missing from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #missing from id #"
+        }
+      ]
+    },
+    {
+      "name": "ref to a property schema",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "a": { "type": "string" },
+          "b": { "$ref": "#/properties/a" }
+        }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "ref with an escaped pointer",
+      "schema": {
+        "type": "object",
+        "$defs": { "a/b": { "type": "string" }, "c d": { "type": "string" } },
+        "properties": {
+          "a": { "$ref": "#/$defs/a~1b" },
+          "b": { "$ref": "#/$defs/c%20d" }
+        }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "ref into a prefixItems entry",
+      "schema": {
+        "type": "object",
+        "$defs": {
+          "pair": {
+            "type": "array",
+            "prefixItems": [{ "type": "string" }],
+            "minItems": 1,
+            "maxItems": 1
+          }
+        },
+        "properties": { "a": { "$ref": "#/$defs/pair/prefixItems/0" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "strict error inside a ref target",
+      "schema": {
+        "type": "object",
+        "$defs": { "x": { "type": "string", "minimum": 1 } },
+        "properties": { "a": { "$ref": "#/$defs/x" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/$defs/x\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/$defs/x\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/$defs/x\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "ref with sibling keywords",
+      "schema": {
+        "type": "object",
+        "$defs": { "x": { "type": "string" } },
+        "properties": {
+          "a": { "$ref": "#/$defs/x", "type": "string", "minLength": 1 }
+        }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "ref target that needs the referring schema's type",
+      "schema": {
+        "type": "object",
+        "properties": { "n": { "type": "number", "$ref": "#/$defs/min" } },
+        "$defs": { "min": { "minimum": 0 } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/$defs/min\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/$defs/min\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/$defs/min\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "ref to an embedded $id",
+      "schema": {
+        "type": "object",
+        "$defs": { "x": { "$id": "https://example.com/x", "type": "string" } },
+        "properties": { "a": { "$ref": "https://example.com/x" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "relative ref to an embedded $id under a root $id",
+      "schema": {
+        "type": "object",
+        "$id": "https://example.com/root",
+        "$defs": { "x": { "$id": "https://example.com/x", "type": "string" } },
+        "properties": { "a": { "$ref": "x" }, "b": { "$ref": "/x" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "ref to a relative embedded $id under a root $id",
+      "schema": {
+        "type": "object",
+        "$id": "https://example.com/root",
+        "$defs": { "x": { "$id": "x", "type": "string" } },
+        "properties": {
+          "a": { "$ref": "https://example.com/x" },
+          "b": { "$ref": "x" }
+        }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "relative ref to a relative embedded $id without a root $id",
+      "schema": {
+        "type": "object",
+        "$defs": { "x": { "$id": "x", "type": "string" } },
+        "properties": { "a": { "$ref": "x" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "ref through definitions",
+      "schema": {
+        "type": "object",
+        "definitions": {
+          "x": {
+            "type": "object",
+            "properties": { "y": { "$ref": "#/definitions/z" } }
+          },
+          "z": { "type": "string" }
+        },
+        "properties": { "a": { "$ref": "#/definitions/x" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "dynamic anchor and ref",
+      "schema": {
+        "type": "object",
+        "$dynamicAnchor": "node",
+        "properties": { "child": { "$dynamicRef": "#node" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$dynamicRef without a target",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$dynamicRef": "#missing" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$dynamicRef to a target with a strictTypes error",
+      "schema": {
+        "type": "object",
+        "$defs": {
+          "n": { "$dynamicAnchor": "node", "type": "string", "minimum": 1 }
+        },
+        "properties": { "a": { "$dynamicRef": "#node" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$dynamicRef that is not a fragment",
+      "schema": {
+        "type": "object",
+        "$dynamicAnchor": "node",
+        "properties": {
+          "a": { "$dynamicRef": "https://example.com/other#node" }
+        }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "\"$dynamicRef\" only supports hash fragment reference"
+        },
+        {
+          "valid": false,
+          "message": "\"$dynamicRef\" only supports hash fragment reference"
+        },
+        {
+          "valid": false,
+          "message": "\"$dynamicRef\" only supports hash fragment reference"
+        }
+      ]
+    },
+    {
+      "name": "$recursiveRef",
+      "schema": {
+        "type": "object",
+        "$recursiveAnchor": true,
+        "properties": { "child": { "$recursiveRef": "#" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/$recursiveAnchor must be string"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/$recursiveAnchor must be string"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/$recursiveAnchor must be string"
+        }
+      ]
+    },
+    {
+      "name": "anchor ref",
+      "schema": {
+        "type": "object",
+        "$defs": { "x": { "$anchor": "x", "type": "string" } },
+        "properties": { "a": { "$ref": "#x" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"$anchor\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"$anchor\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"$anchor\""
+        }
+      ]
+    },
+    {
+      "name": "enum and const without type",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "enum": [1, "a"] }, "b": { "const": null } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "invalid pattern",
+      "schema": { "type": "string", "pattern": "(" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "Invalid regular expression: /(/u: Unterminated group"
+        },
+        {
+          "valid": false,
+          "message": "Invalid regular expression: /(/u: Unterminated group"
+        },
+        {
+          "valid": false,
+          "message": "Invalid regular expression: /(/u: Unterminated group"
+        }
+      ]
+    },
+    {
+      "name": "pattern valid only without the unicode flag",
+      "schema": { "type": "string", "pattern": "\\-" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "Invalid regular expression: /\\-/u: Invalid escape"
+        },
+        {
+          "valid": false,
+          "message": "Invalid regular expression: /\\-/u: Invalid escape"
+        },
+        {
+          "valid": false,
+          "message": "Invalid regular expression: /\\-/u: Invalid escape"
+        }
+      ]
+    },
+    {
+      "name": "invalid pattern in patternProperties",
+      "schema": {
+        "type": "object",
+        "patternProperties": { "(": { "type": "string" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "Invalid regular expression: /(/u: Unterminated group"
+        },
+        {
+          "valid": false,
+          "message": "Invalid regular expression: /(/u: Unterminated group"
+        },
+        {
+          "valid": false,
+          "message": "Invalid regular expression: /(/u: Unterminated group"
+        }
+      ]
+    },
+    {
+      "name": "additionalProperties schema",
+      "schema": {
+        "type": "object",
+        "additionalProperties": { "type": "number", "minimum": 0 }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "dependencies with a schema",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "type": "string" }, "b": { "type": "string" } },
+        "dependencies": { "a": { "required": ["b"] } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: required property \"b\" is not defined at \"#/dependencies/a\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"b\" is not defined at \"#/dependencies/a\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"b\" is not defined at \"#/dependencies/a\" (strictRequired)"
+        }
+      ]
+    },
+    {
+      "name": "nested arrays",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": { "type": "string", "maxItems": 1 }
+        }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"array\" for keyword \"maxItems\" at \"#/items/items\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"array\" for keyword \"maxItems\" at \"#/items/items\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"array\" for keyword \"maxItems\" at \"#/items/items\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "propertyNames with a string keyword",
+      "schema": { "type": "object", "propertyNames": { "maxLength": 3 } },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "propertyNames with another type",
+      "schema": { "type": "object", "propertyNames": { "type": "number" } },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: type \"number\" not allowed by context \"string\" at \"#/propertyNames\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: type \"number\" not allowed by context \"string\" at \"#/propertyNames\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: type \"number\" not allowed by context \"string\" at \"#/propertyNames\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "subschema with extra keywords only",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "label": "A" }, "b": { "hidden": "yes" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"label\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"label\""
+        },
+        { "valid": false, "message": "hidden value must be [\"boolean\"]" }
+      ]
+    },
+    {
+      "name": "missing ref beside an unknown keyword sibling",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/missing" }, "b": { "bad": 1 } }
+      },
+      "expected": [
+        { "valid": false, "message": "strict mode: unknown keyword: \"bad\"" },
+        { "valid": false, "message": "strict mode: unknown keyword: \"bad\"" },
+        { "valid": false, "message": "strict mode: unknown keyword: \"bad\"" }
+      ]
+    },
+    {
+      "name": "strictTypes error beside an unknown keyword sibling",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "a": { "type": "string", "minimum": 1 },
+          "b": { "bad": 1 }
+        }
+      },
+      "expected": [
+        { "valid": false, "message": "strict mode: unknown keyword: \"bad\"" },
+        { "valid": false, "message": "strict mode: unknown keyword: \"bad\"" },
+        { "valid": false, "message": "strict mode: unknown keyword: \"bad\"" }
+      ]
+    },
+    {
+      "name": "missing ref beside a strictTypes sibling",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "a": { "$ref": "#/missing" },
+          "b": { "type": "string", "minimum": 1 }
+        }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "can't resolve reference #/missing from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/missing from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/missing from id #"
+        }
+      ]
+    },
+    {
+      "name": "strictTypes error beside an unknown format",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "a": { "type": "string", "format": "nope", "minimum": 1 }
+        }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/properties/a\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/properties/a\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/properties/a\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "strictTypes error beside an unknown keyword in anyOf",
+      "schema": {
+        "type": "object",
+        "anyOf": [{ "type": "string", "minimum": 1 }, { "bad": 1 }]
+      },
+      "expected": [
+        { "valid": false, "message": "strict mode: unknown keyword: \"bad\"" },
+        { "valid": false, "message": "strict mode: unknown keyword: \"bad\"" },
+        { "valid": false, "message": "strict mode: unknown keyword: \"bad\"" }
+      ]
+    },
+    {
+      "name": "nested missing ref beside a nested unknown keyword",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "object",
+            "properties": { "deep": { "$ref": "#/missing" } }
+          },
+          "b": { "type": "object", "properties": { "deep": { "bad": 1 } } }
+        }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "can't resolve reference #/missing from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/missing from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/missing from id #"
+        }
+      ]
+    },
+    {
+      "name": "strict error in a ref target that holds a ref",
+      "schema": {
+        "type": "object",
+        "$defs": {
+          "x": {
+            "type": "object",
+            "properties": { "y": { "$ref": "#/$defs/z" } }
+          },
+          "z": { "type": "string", "minimum": 1 }
+        },
+        "properties": { "a": { "$ref": "#/$defs/x" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/$defs/z\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/$defs/z\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/$defs/z\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "strictTypes error under a root $id",
+      "schema": {
+        "type": "object",
+        "$id": "https://example.com/root",
+        "properties": { "a": { "type": "string", "minimum": 1 } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/root#/properties/a\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/root#/properties/a\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/root#/properties/a\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "missing ref under a root $id",
+      "schema": {
+        "type": "object",
+        "$id": "https://example.com/root",
+        "properties": { "b": { "$ref": "#/missing" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "can't resolve reference #/missing from id https://example.com/root"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/missing from id https://example.com/root"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/missing from id https://example.com/root"
+        }
+      ]
+    },
+    {
+      "name": "strictTypes error at an escaped property path",
+      "schema": {
+        "type": "object",
+        "properties": { "a/b": { "type": "string", "minimum": 1 } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/properties/a~1b\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/properties/a~1b\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/properties/a~1b\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "strictRequired error at an escaped property path",
+      "schema": {
+        "type": "object",
+        "properties": { "a b~c": { "type": "object", "required": ["x"] } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: required property \"x\" is not defined at \"#/properties/a%20b~0c\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"x\" is not defined at \"#/properties/a%20b~0c\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"x\" is not defined at \"#/properties/a%20b~0c\" (strictRequired)"
+        }
+      ]
+    },
+    {
+      "name": "open tuple beside an unknown keyword",
+      "schema": { "type": "array", "prefixItems": [{ "bad": 1 }] },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: \"prefixItems\" is 1-tuple, but minItems or maxItems/items are not specified or different at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"prefixItems\" is 1-tuple, but minItems or maxItems/items are not specified or different at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"prefixItems\" is 1-tuple, but minItems or maxItems/items are not specified or different at path \"#\""
+        }
+      ]
+    },
+    {
+      "name": "undefined required property beside an unknown format",
+      "schema": {
+        "type": "object",
+        "required": ["a"],
+        "properties": { "b": { "type": "string", "format": "nope" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#\" (strictRequired)"
+        }
+      ]
+    },
+    {
+      "name": "unknown format beside an invalid pattern",
+      "schema": { "type": "string", "format": "nope", "pattern": "(" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "unknown format \"nope\" ignored in schema at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "unknown format \"nope\" ignored in schema at path \"#\""
+        },
+        {
+          "valid": false,
+          "message": "unknown format \"nope\" ignored in schema at path \"#\""
+        }
+      ]
+    },
+    {
+      "name": "ref to a relative $id nested in a relative $id",
+      "schema": {
+        "type": "object",
+        "$id": "https://example.com/root",
+        "properties": {
+          "child": {
+            "type": "object",
+            "$id": "child/",
+            "$defs": { "leaf": { "$id": "leaf", "type": "string" } },
+            "properties": { "value": { "$ref": "leaf" } }
+          }
+        }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "ref to a relative $id nested in a relative $id without a root $id",
+      "schema": {
+        "type": "object",
+        "properties": { "value": { "$ref": "child/leaf" } },
+        "$defs": {
+          "bundle": {
+            "$id": "child/",
+            "$defs": { "leaf": { "$id": "leaf", "type": "string" } }
+          }
+        }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "ref to a .. $id by its resolved name under a relative root $id",
+      "schema": {
+        "type": "object",
+        "$id": "child/",
+        "properties": { "value": { "$ref": "x" } },
+        "$defs": { "x": { "$id": "../x", "type": "string" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "can't resolve reference x from id child/"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference x from id child/"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference x from id child/"
+        }
+      ]
+    },
+    {
+      "name": "ref to a .. $id by the same .. path under a relative root $id",
+      "schema": {
+        "type": "object",
+        "$id": "child/",
+        "properties": { "value": { "$ref": "../x" } },
+        "$defs": { "x": { "$id": "../x", "type": "string" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "ref to a .. $id nested in a relative $id without a root $id",
+      "schema": {
+        "type": "object",
+        "properties": { "value": { "$ref": "a/c" } },
+        "$defs": {
+          "bundle": {
+            "$id": "a/b/",
+            "$defs": { "leaf": { "$id": "../c", "type": "string" } }
+          }
+        }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "ref to a .. $id that climbs above a relative root $id",
+      "schema": {
+        "type": "object",
+        "$id": "child/",
+        "properties": { "value": { "$ref": "../../x" } },
+        "$defs": { "x": { "$id": "../../x", "type": "string" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "ref to a relative root $id by its last segment",
+      "schema": {
+        "type": "object",
+        "$id": "schemas/root.json",
+        "properties": { "value": { "$ref": "root.json#/$defs/leaf" } },
+        "$defs": { "leaf": { "type": "string" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "two schemas with the same $id",
+      "schema": {
+        "type": "object",
+        "properties": { "value": { "$ref": "urn:example:shared" } },
+        "$defs": {
+          "first": { "$id": "urn:example:shared", "type": "string" },
+          "second": { "$id": "urn:example:shared", "type": "number" }
+        }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "reference \"urn:example:shared\" resolves to more than one schema"
+        },
+        {
+          "valid": false,
+          "message": "reference \"urn:example:shared\" resolves to more than one schema"
+        },
+        {
+          "valid": false,
+          "message": "reference \"urn:example:shared\" resolves to more than one schema"
+        }
+      ]
+    },
+    {
+      "name": "nested $id equal to the root $id",
+      "schema": {
+        "type": "object",
+        "$id": "https://example.com/root",
+        "$defs": { "first": { "$id": "root", "type": "string" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema with key or id \"https://example.com/root\" already exists"
+        },
+        {
+          "valid": false,
+          "message": "schema with key or id \"https://example.com/root\" already exists"
+        },
+        {
+          "valid": false,
+          "message": "schema with key or id \"https://example.com/root\" already exists"
+        }
+      ]
+    },
+    {
+      "name": "two anchors with the same name in one schema resource",
+      "schema": {
+        "type": "object",
+        "$id": "https://example.com/root",
+        "$defs": {
+          "first": { "$dynamicAnchor": "node", "type": "string" },
+          "second": { "$dynamicAnchor": "node", "type": "number" }
+        }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "reference \"https://example.com/root#node\" resolves to more than one schema"
+        },
+        {
+          "valid": false,
+          "message": "reference \"https://example.com/root#node\" resolves to more than one schema"
+        },
+        {
+          "valid": false,
+          "message": "reference \"https://example.com/root#node\" resolves to more than one schema"
+        }
+      ]
+    },
+    {
+      "name": "$anchor and $dynamicAnchor with the same name on one schema",
+      "schema": {
+        "type": "object",
+        "$defs": {
+          "first": {
+            "$anchor": "node",
+            "$dynamicAnchor": "node",
+            "type": "string"
+          }
+        }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "reference \"#node\" resolves to more than one schema"
+        },
+        {
+          "valid": false,
+          "message": "reference \"#node\" resolves to more than one schema"
+        },
+        {
+          "valid": false,
+          "message": "reference \"#node\" resolves to more than one schema"
+        }
+      ]
+    },
+    {
+      "name": "the same anchor name in two schema resources",
+      "schema": {
+        "type": "object",
+        "$defs": {
+          "first": { "$dynamicAnchor": "node", "type": "string" },
+          "second": {
+            "$id": "urn:example:second",
+            "$dynamicAnchor": "node",
+            "type": "number"
+          }
+        }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$id with a space",
+      "schema": { "type": "object", "$id": "https://example.com/a b" },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$ref with a space",
+      "schema": { "$ref": "a b" },
+      "expected": [
+        { "valid": false, "message": "can't resolve reference a b from id #" },
+        { "valid": false, "message": "can't resolve reference a b from id #" },
+        { "valid": false, "message": "can't resolve reference a b from id #" }
+      ]
+    },
+    {
+      "name": "$schema with a trailing hash",
+      "schema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema#"
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$schema that is not a string",
+      "schema": { "type": "object", "$schema": 1 },
+      "expected": [
+        { "valid": false, "message": "$schema must be a string" },
+        { "valid": false, "message": "$schema must be a string" },
+        { "valid": false, "message": "$schema must be a string" }
+      ]
+    },
+    {
+      "name": "$schema of another draft in a subschema",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "string"
+          }
+        }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$recursiveAnchor that is a string",
+      "schema": { "type": "object", "$recursiveAnchor": "node" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "$recursiveAnchor value must be [\"boolean\"]"
+        },
+        {
+          "valid": false,
+          "message": "$recursiveAnchor value must be [\"boolean\"]"
+        },
+        {
+          "valid": false,
+          "message": "$recursiveAnchor value must be [\"boolean\"]"
+        }
+      ]
+    },
+    {
+      "name": "not that accepts everything",
+      "schema": { "type": "string", "not": { "title": "x" } },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "unknown keyword after an anyOf branch that accepts everything",
+      "schema": { "anyOf": [{}, { "bad": 1 }] },
+      "expected": [
+        { "valid": false, "message": "strict mode: unknown keyword: \"bad\"" },
+        { "valid": false, "message": "strict mode: unknown keyword: \"bad\"" },
+        { "valid": false, "message": "strict mode: unknown keyword: \"bad\"" }
+      ]
+    },
+    {
+      "name": "strictTypes error before an anyOf branch that accepts everything",
+      "schema": {
+        "anyOf": [{ "type": "string", "minimum": 1 }, {}, { "bad": 1 }]
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/anyOf/0\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/anyOf/0\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/anyOf/0\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "unknown keyword in a later oneOf branch",
+      "schema": { "oneOf": [{ "type": "string", "minimum": 1 }, { "bad": 1 }] },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/oneOf/0\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/oneOf/0\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/oneOf/0\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "invalid pattern in patternProperties beside properties",
+      "schema": {
+        "type": "object",
+        "properties": { "a": {} },
+        "patternProperties": { "(": { "type": "string" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "Invalid regular expression: /(/: Unterminated group"
+        },
+        {
+          "valid": false,
+          "message": "Invalid regular expression: /(/: Unterminated group"
+        },
+        {
+          "valid": false,
+          "message": "Invalid regular expression: /(/: Unterminated group"
+        }
+      ]
+    },
+    {
+      "name": "invalid pattern in patternProperties beside additionalProperties",
+      "schema": {
+        "type": "object",
+        "patternProperties": { "(": {} },
+        "additionalProperties": { "type": "string", "minimum": 1 }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "Invalid regular expression: /(/u: Unterminated group"
+        },
+        {
+          "valid": false,
+          "message": "Invalid regular expression: /(/u: Unterminated group"
+        },
+        {
+          "valid": false,
+          "message": "Invalid regular expression: /(/u: Unterminated group"
+        }
+      ]
+    },
+    {
+      "name": "matching property with patterns that accept everything",
+      "schema": {
+        "type": "object",
+        "properties": { "foo": {} },
+        "patternProperties": { ".*": {} }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: property foo matches pattern .* (use allowMatchingProperties)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: property foo matches pattern .* (use allowMatchingProperties)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: property foo matches pattern .* (use allowMatchingProperties)"
+        }
+      ]
+    },
+    {
+      "name": "matching property with patterns that accept everything, beside additionalProperties",
+      "schema": {
+        "type": "object",
+        "properties": { "foo": {} },
+        "patternProperties": { ".*": {} },
+        "additionalProperties": true
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "mistyped nullable beside a strictTypes error",
+      "schema": { "type": "string", "nullable": "yes", "minimum": 1 },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "unknown format beside a missing ref",
+      "schema": { "type": "string", "format": "nope", "$ref": "#/missing" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "can't resolve reference #/missing from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/missing from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/missing from id #"
+        }
+      ]
+    },
+    {
+      "name": "missing ref beside an invalid pattern",
+      "schema": { "type": "string", "pattern": "(", "$ref": "#/missing" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "can't resolve reference #/missing from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/missing from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/missing from id #"
+        }
+      ]
+    },
+    {
+      "name": "empty enum beside a missing ref",
+      "schema": { "enum": [], "$ref": "#/missing" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "can't resolve reference #/missing from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/missing from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/missing from id #"
+        }
+      ]
+    },
+    {
+      "name": "id keyword beside a missing ref",
+      "schema": { "id": "x", "$ref": "#/missing" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "NOT SUPPORTED: keyword \"id\", use \"$id\" for schema ID"
+        },
+        {
+          "valid": false,
+          "message": "NOT SUPPORTED: keyword \"id\", use \"$id\" for schema ID"
+        },
+        {
+          "valid": false,
+          "message": "NOT SUPPORTED: keyword \"id\", use \"$id\" for schema ID"
+        }
+      ]
+    },
+    {
+      "name": "mistyped extra keyword beside a missing ref",
+      "schema": { "type": "string", "hidden": "x", "$ref": "#/missing" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"hidden\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"hidden\""
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/missing from id #"
+        }
+      ]
+    },
+    {
+      "name": "mistyped extra keyword beside an unknown keyword under items",
+      "schema": { "type": "array", "hidden": "x", "items": { "bad": 1 } },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"hidden\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"hidden\""
+        },
+        { "valid": false, "message": "hidden value must be [\"boolean\"]" }
+      ]
+    },
+    {
+      "name": "unevaluatedProperties beside additionalProperties",
+      "schema": {
+        "type": "object",
+        "additionalProperties": true,
+        "unevaluatedProperties": { "type": "string", "minimum": 1 }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "unevaluatedProperties alone",
+      "schema": {
+        "type": "object",
+        "unevaluatedProperties": { "type": "string", "minimum": 1 }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/unevaluatedProperties\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/unevaluatedProperties\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/unevaluatedProperties\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "unevaluatedItems beside items",
+      "schema": {
+        "type": "array",
+        "items": true,
+        "unevaluatedItems": { "type": "string", "minimum": 1 }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "unevaluatedItems alone",
+      "schema": {
+        "type": "array",
+        "unevaluatedItems": { "type": "string", "minimum": 1 }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/unevaluatedItems\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/unevaluatedItems\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/unevaluatedItems\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "contains that accepts everything with minContains zero",
+      "schema": { "type": "array", "contains": { "bad": 1 }, "minContains": 0 },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: \"minContains\" == 0 without \"maxContains\": \"contains\" keyword ignored"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"minContains\" == 0 without \"maxContains\": \"contains\" keyword ignored"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"minContains\" == 0 without \"maxContains\": \"contains\" keyword ignored"
+        }
+      ]
+    },
+    {
+      "name": "then alone with an unknown keyword",
+      "schema": { "then": { "bad": 1 } },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: \"then\" without \"if\" is ignored"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"then\" without \"if\" is ignored"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: \"then\" without \"if\" is ignored"
+        }
+      ]
+    },
+    {
+      "name": "unknown keyword under if",
+      "schema": { "if": { "bad": 1 }, "then": { "type": "string" } },
+      "expected": [
+        { "valid": false, "message": "strict mode: unknown keyword: \"bad\"" },
+        { "valid": false, "message": "strict mode: unknown keyword: \"bad\"" },
+        { "valid": false, "message": "strict mode: unknown keyword: \"bad\"" }
+      ]
+    },
+    {
+      "name": "unknown keyword under if beside a then that accepts everything",
+      "schema": { "type": "object", "if": { "bad": 1 }, "then": {} },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "empty prefixItems",
+      "schema": {
+        "type": "array",
+        "prefixItems": [],
+        "minItems": 0,
+        "maxItems": 0
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/prefixItems must NOT have fewer than 1 items"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/prefixItems must NOT have fewer than 1 items"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/prefixItems must NOT have fewer than 1 items"
+        }
+      ]
+    },
+    {
+      "name": "required with several duplicates",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "type": "string" }, "b": { "type": "string" } },
+        "required": ["a", "b", "a", "a"]
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/required must NOT have duplicate items (items ## 3 and 2 are identical)"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/required must NOT have duplicate items (items ## 3 and 2 are identical)"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/required must NOT have duplicate items (items ## 3 and 2 are identical)"
+        }
+      ]
+    },
+    {
+      "name": "duplicate among three types",
+      "schema": { "type": ["string", "number", "string"] },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/type must be equal to one of the allowed values, data/type must NOT have duplicate items (items ## 0 and 2 are identical), data/type must match a schema in anyOf"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/type must be equal to one of the allowed values, data/type must NOT have duplicate items (items ## 0 and 2 are identical), data/type must match a schema in anyOf"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/type must be equal to one of the allowed values, data/type must NOT have duplicate items (items ## 0 and 2 are identical), data/type must match a schema in anyOf"
+        }
+      ]
+    },
+    {
+      "name": "strictTypes error at a property named with a dollar sign",
+      "schema": {
+        "type": "object",
+        "properties": { "$x": { "type": "string", "minimum": 1 } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/properties/%24x\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/properties/%24x\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/properties/%24x\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "dependencies and dependentRequired naming undefined properties",
+      "schema": {
+        "type": "object",
+        "dependencies": { "a": ["b"] },
+        "dependentRequired": { "a": ["b"] }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "type beside a $ref to another type",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "type": "string", "$ref": "#/$defs/n" } },
+        "$defs": { "n": { "type": "number" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$ref beside an annotation",
+      "schema": {
+        "$ref": "#/$defs/a",
+        "title": "x",
+        "$defs": { "a": { "type": "string", "minimum": 1 } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/$defs/a\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/$defs/a\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/$defs/a\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "$ref beside an unknown keyword",
+      "schema": {
+        "$ref": "#/$defs/a",
+        "bad": 1,
+        "$defs": { "a": { "type": "string" } }
+      },
+      "expected": [
+        { "valid": false, "message": "strict mode: unknown keyword: \"bad\"" },
+        { "valid": false, "message": "strict mode: unknown keyword: \"bad\"" },
+        { "valid": false, "message": "strict mode: unknown keyword: \"bad\"" }
+      ]
+    },
+    {
+      "name": "$ref \"#/\" at the root",
+      "schema": { "type": "object", "properties": { "a": { "$ref": "#/" } } },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$ref \"#\" inside a nested $id",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "object",
+            "$id": "https://example.com/sub",
+            "properties": { "b": { "$ref": "#" } }
+          }
+        }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$ref to a boolean schema",
+      "schema": {
+        "type": "object",
+        "$defs": { "t": true, "f": false },
+        "properties": {
+          "a": { "$ref": "#/$defs/t" },
+          "b": { "$ref": "#/$defs/f" }
+        }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$ref to an array",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/required" } },
+        "required": ["a"]
+      },
+      "expected": [
+        { "valid": false, "message": "strict mode: unknown keyword: \"0\"" },
+        { "valid": false, "message": "strict mode: unknown keyword: \"0\"" },
+        { "valid": false, "message": "strict mode: unknown keyword: \"0\"" }
+      ]
+    },
+    {
+      "name": "$ref to a number",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/minProperties" } },
+        "minProperties": 0
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$ref into enum",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/$defs/e/enum/0" } },
+        "$defs": { "e": { "enum": [{ "type": "string", "minimum": 1 }] } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/$defs/e/enum/0\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/$defs/e/enum/0\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/$defs/e/enum/0\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "$ref into const",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/$defs/e/const" } },
+        "$defs": { "e": { "const": { "bad": 1 } } }
+      },
+      "expected": [
+        { "valid": false, "message": "strict mode: unknown keyword: \"bad\"" },
+        { "valid": false, "message": "strict mode: unknown keyword: \"bad\"" },
+        { "valid": false, "message": "strict mode: unknown keyword: \"bad\"" }
+      ]
+    },
+    {
+      "name": "$ref into examples",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/examples/0" } },
+        "examples": [{ "type": "string" }]
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$ref to an $id inside const",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "https://example.com/x" } },
+        "$defs": {
+          "e": { "const": { "$id": "https://example.com/x", "type": "string" } }
+        }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "can't resolve reference https://example.com/x from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference https://example.com/x from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference https://example.com/x from id #"
+        }
+      ]
+    },
+    {
+      "name": "$ref to an $id inside default",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "https://example.com/x" } },
+        "default": { "$id": "https://example.com/x", "type": "string" }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "can't resolve reference https://example.com/x from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference https://example.com/x from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference https://example.com/x from id #"
+        }
+      ]
+    },
+    {
+      "name": "$ref to an $id inside examples",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "https://example.com/x" } },
+        "examples": [{ "$id": "https://example.com/x", "type": "string" }]
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "can't resolve reference https://example.com/x from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference https://example.com/x from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference https://example.com/x from id #"
+        }
+      ]
+    },
+    {
+      "name": "$ref to an $id inside contentSchema",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "https://example.com/x" } },
+        "$defs": {
+          "c": {
+            "type": "string",
+            "contentSchema": {
+              "$id": "https://example.com/x",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$ref to an $id inside prefixItems",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "https://example.com/x" } },
+        "$defs": {
+          "c": {
+            "type": "array",
+            "prefixItems": [
+              { "$id": "https://example.com/x", "type": "string" }
+            ],
+            "minItems": 1,
+            "maxItems": 1
+          }
+        }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "can't resolve reference https://example.com/x from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference https://example.com/x from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference https://example.com/x from id #"
+        }
+      ]
+    },
+    {
+      "name": "$ref to an $id inside dependentSchemas",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "https://example.com/x" } },
+        "dependentSchemas": {
+          "b": { "$id": "https://example.com/x", "type": "object" }
+        }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$ref to an $id inside unevaluatedProperties",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "https://example.com/x" } },
+        "unevaluatedProperties": {
+          "$id": "https://example.com/x",
+          "type": "string"
+        }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$ref to an $id inside if",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "https://example.com/x" } },
+        "if": { "$id": "https://example.com/x", "type": "object" },
+        "then": { "minProperties": 1 }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$ref inside an $id under prefixItems",
+      "schema": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "$id": "https://example.com/x",
+            "$defs": { "s": { "type": "string" } },
+            "properties": { "a": { "$ref": "#/$defs/s" } }
+          }
+        ],
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "can't resolve reference #/$defs/s from id https://example.com/x"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/$defs/s from id https://example.com/x"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/$defs/s from id https://example.com/x"
+        }
+      ]
+    },
+    {
+      "name": "the same $id inside enum and $defs",
+      "schema": {
+        "type": "object",
+        "$defs": {
+          "a": { "$id": "https://example.com/x", "type": "string" },
+          "e": { "enum": [{ "$id": "https://example.com/x" }] }
+        }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "the same $id inside items and $defs",
+      "schema": {
+        "type": "object",
+        "$defs": {
+          "a": { "$id": "https://example.com/x", "type": "string" },
+          "b": { "type": "array", "items": { "$id": "https://example.com/x" } }
+        }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "reference \"https://example.com/x\" resolves to more than one schema"
+        },
+        {
+          "valid": false,
+          "message": "reference \"https://example.com/x\" resolves to more than one schema"
+        },
+        {
+          "valid": false,
+          "message": "reference \"https://example.com/x\" resolves to more than one schema"
+        }
+      ]
+    },
+    {
+      "name": "$ref to an anchor inside enum",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#node" } },
+        "$defs": { "e": { "enum": [{ "$dynamicAnchor": "node" }] } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "can't resolve reference #node from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #node from id #"
+        },
+        { "valid": false, "message": "can't resolve reference #node from id #" }
+      ]
+    },
+    {
+      "name": "$ref to an anchor at the root",
+      "schema": {
+        "type": "object",
+        "$dynamicAnchor": "node",
+        "properties": { "a": { "$ref": "#node" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "can't resolve reference #node from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #node from id #"
+        },
+        { "valid": false, "message": "can't resolve reference #node from id #" }
+      ]
+    },
+    {
+      "name": "$ref to a $dynamicAnchor",
+      "schema": {
+        "type": "object",
+        "$defs": { "n": { "$dynamicAnchor": "node", "type": "string" } },
+        "properties": { "a": { "$ref": "#node" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$ref to a $dynamicAnchor in another resource",
+      "schema": {
+        "type": "object",
+        "$defs": {
+          "n": {
+            "type": "object",
+            "$id": "https://example.com/x",
+            "$defs": { "m": { "$dynamicAnchor": "node", "type": "string" } }
+          }
+        },
+        "properties": {
+          "a": { "$ref": "https://example.com/x#node" },
+          "b": { "$ref": "#node" }
+        }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "can't resolve reference #node from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #node from id #"
+        },
+        { "valid": false, "message": "can't resolve reference #node from id #" }
+      ]
+    },
+    {
+      "name": "$dynamicRef \"#\"",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$dynamicRef": "#" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$dynamicRef with a pointer",
+      "schema": {
+        "type": "object",
+        "$defs": { "n": { "type": "string", "minimum": 1 } },
+        "properties": { "a": { "$dynamicRef": "#/$defs/n" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$recursiveRef without an anchor",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$recursiveRef": "#" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$recursiveRef that is not \"#\"",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$recursiveRef": "#/missing" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "$dynamicAnchor at the root with a strictTypes error",
+      "schema": { "$dynamicAnchor": "x", "type": "string", "minimum": 1 },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "$dynamicAnchor on a property with a strictTypes error",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "a": { "$dynamicAnchor": "x", "type": "string", "minimum": 1 }
+        }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/properties/a\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/properties/a\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/properties/a\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "$dynamicAnchor on a referenced schema with a strictTypes error",
+      "schema": {
+        "type": "object",
+        "$defs": {
+          "n": { "$dynamicAnchor": "node", "type": "string", "minimum": 1 }
+        },
+        "properties": { "a": { "$ref": "#/$defs/n" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "$dynamicAnchor on an allOf branch that needs the type of its parent",
+      "schema": {
+        "type": "number",
+        "allOf": [{ "$dynamicAnchor": "x", "minimum": 1 }]
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "$dynamicAnchor on an allOf branch that needs the type of its parent, under a root $id",
+      "schema": {
+        "$id": "https://example.com/root",
+        "type": "number",
+        "allOf": [{ "$dynamicAnchor": "x", "minimum": 1 }]
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/root#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/root#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/root#\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "$dynamicAnchor on an allOf branch with a type its parent does not allow",
+      "schema": {
+        "type": "number",
+        "allOf": [{ "$dynamicAnchor": "x", "type": "object" }]
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: type \"object\" not allowed by context \"number\" at \"#/allOf/0\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: type \"object\" not allowed by context \"number\" at \"#/allOf/0\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: type \"object\" not allowed by context \"number\" at \"#/allOf/0\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "$dynamicAnchor on an allOf branch that requires a property of its parent",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "type": "string" } },
+        "allOf": [
+          { "$dynamicAnchor": "x", "type": "object", "required": ["a"] }
+        ]
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#\" (strictRequired)"
+        }
+      ]
+    },
+    {
+      "name": "$dynamicAnchor on a schema referenced twice",
+      "schema": {
+        "type": "object",
+        "$defs": {
+          "n": { "type": "object", "$dynamicAnchor": "node", "required": ["a"] }
+        },
+        "properties": {
+          "a": { "$ref": "#/$defs/n" },
+          "b": { "$ref": "#/$defs/n" }
+        }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#\" (strictRequired)"
+        }
+      ]
+    },
+    {
+      "name": "nested $dynamicAnchor schemas",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "object",
+            "$dynamicAnchor": "outer",
+            "properties": {
+              "b": {
+                "type": "object",
+                "$dynamicAnchor": "inner",
+                "properties": { "c": { "$dynamicRef": "#outer" } }
+              }
+            }
+          }
+        }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }]
+    },
+    {
+      "name": "strictTypes error at a ref target that holds a ref",
+      "schema": {
+        "type": "object",
+        "$defs": {
+          "x": { "not": { "$ref": "#" }, "type": "string", "minimum": 1 }
+        },
+        "properties": { "a": { "$ref": "#/$defs/x" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "strictTypes error at a ref target that holds a ref, under a root $id",
+      "schema": {
+        "type": "object",
+        "$id": "https://example.com/root",
+        "$defs": {
+          "x": { "not": { "$ref": "#" }, "type": "string", "minimum": 1 }
+        },
+        "properties": { "a": { "$ref": "#/$defs/x" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/root#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/root#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/root#\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "strictTypes error inside a ref target that holds a ref",
+      "schema": {
+        "type": "object",
+        "$defs": {
+          "x": {
+            "not": { "$ref": "#" },
+            "type": "object",
+            "properties": { "q": { "type": "string", "minimum": 1 } }
+          }
+        },
+        "properties": { "a": { "$ref": "#/$defs/x" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/properties/q\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/properties/q\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/properties/q\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "strictTypes error inside a ref target that holds a ref, under a root $id",
+      "schema": {
+        "type": "object",
+        "$id": "https://example.com/root",
+        "$defs": {
+          "x": {
+            "not": { "$ref": "#" },
+            "type": "object",
+            "properties": { "q": { "type": "string", "minimum": 1 } }
+          }
+        },
+        "properties": { "a": { "$ref": "#/$defs/x" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/root#/properties/q\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/root#/properties/q\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/root#/properties/q\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "strictRequired error at a ref target that holds a ref",
+      "schema": {
+        "type": "object",
+        "$defs": {
+          "x": { "not": { "$ref": "#" }, "type": "object", "required": ["a"] }
+        },
+        "properties": { "a": { "$ref": "#/$defs/x" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#\" (strictRequired)"
+        }
+      ]
+    },
+    {
+      "name": "ref target that holds a ref and needs the type of the referring schema",
+      "schema": {
+        "type": "object",
+        "$defs": { "x": { "not": { "$ref": "#" }, "minimum": 1 } },
+        "properties": { "a": { "type": "number", "$ref": "#/$defs/x" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "required key defined by a ref target that holds a ref",
+      "schema": {
+        "type": "object",
+        "$defs": {
+          "x": {
+            "not": { "$ref": "#" },
+            "type": "object",
+            "properties": { "a": { "type": "string" } }
+          }
+        },
+        "properties": {
+          "p": { "type": "object", "$ref": "#/$defs/x", "required": ["a"] }
+        }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#/properties/p\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#/properties/p\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#/properties/p\" (strictRequired)"
+        }
+      ]
+    },
+    {
+      "name": "required key defined by the root through a $ref",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "a": { "type": "string" },
+          "c": { "type": "object", "$ref": "#", "required": ["a"] }
+        }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#/properties/c\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#/properties/c\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"a\" is not defined at \"#/properties/c\" (strictRequired)"
+        }
+      ]
+    },
+    {
+      "name": "strictTypes error at a ref target under a root $id",
+      "schema": {
+        "type": "object",
+        "$id": "https://example.com/root",
+        "$defs": { "x": { "type": "string", "minimum": 1 } },
+        "properties": { "a": { "$ref": "#/$defs/x" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/root#/$defs/x\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/root#/$defs/x\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/root#/$defs/x\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "strictTypes error inside a ref target under a root $id",
+      "schema": {
+        "type": "object",
+        "$id": "https://example.com/root",
+        "$defs": {
+          "x": {
+            "type": "object",
+            "properties": { "q": { "type": "string", "minimum": 1 } }
+          }
+        },
+        "properties": { "a": { "$ref": "#/$defs/x" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/root#/$defs/x/properties/q\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/root#/$defs/x/properties/q\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/root#/$defs/x/properties/q\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "strictTypes error at a ref target with its own $id",
+      "schema": {
+        "type": "object",
+        "$id": "https://example.com/root",
+        "$defs": { "x": { "$id": "x", "type": "string", "minimum": 1 } },
+        "properties": { "a": { "$ref": "x" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/rootx\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/rootx\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/rootx\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "strictTypes error inside a ref target with its own $id",
+      "schema": {
+        "type": "object",
+        "$id": "https://example.com/root",
+        "$defs": {
+          "x": {
+            "type": "object",
+            "$id": "x",
+            "properties": { "q": { "type": "string", "minimum": 1 } }
+          }
+        },
+        "properties": { "a": { "$ref": "x" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/rootx/properties/q\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/rootx/properties/q\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/rootx/properties/q\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "strictTypes error inside a ref target with its own $id that holds a ref",
+      "schema": {
+        "type": "object",
+        "$id": "https://example.com/root",
+        "$defs": {
+          "x": {
+            "not": { "$ref": "#" },
+            "type": "object",
+            "$id": "x",
+            "properties": { "q": { "type": "string", "minimum": 1 } }
+          }
+        },
+        "properties": { "a": { "$ref": "x" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/x#/properties/q\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/x#/properties/q\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/x#/properties/q\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "strictTypes error inside a property with its own $id",
+      "schema": {
+        "type": "object",
+        "$id": "https://example.com/root",
+        "properties": {
+          "a": {
+            "type": "object",
+            "$id": "x",
+            "properties": { "q": { "type": "string", "minimum": 1 } }
+          }
+        }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/root#/properties/a/properties/q\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/root#/properties/a/properties/q\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"https://example.com/root#/properties/a/properties/q\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "strictTypes error inside a property with its own $id, without a root $id",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "object",
+            "$id": "x",
+            "properties": { "q": { "type": "string", "minimum": 1 } }
+          }
+        }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/properties/a/properties/q\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/properties/a/properties/q\" (strictTypes)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: missing type \"number\" for keyword \"minimum\" at \"#/properties/a/properties/q\" (strictTypes)"
+        }
+      ]
+    },
+    {
+      "name": "order form",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://example.com/order-form",
+        "title": "Order",
+        "type": "object",
+        "label": "Order form",
+        "hints": ["customer", "lines", "shipping"],
+        "layout": { "columns": 2 },
+        "required": ["customer", "lines"],
+        "properties": {
+          "customer": {
+            "type": ["string", "null"],
+            "hidden": false,
+            "title": "Customer",
+            "description": "Customer name",
+            "minLength": 1,
+            "maxLength": 50,
+            "pattern": "^[a-z]+$"
+          },
+          "total": {
+            "type": ["number", "null"],
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0
+          },
+          "placed": {
+            "type": ["string", "null"],
+            "format": "date",
+            "unit": "day"
+          },
+          "lines": {
+            "type": ["array", "null"],
+            "items": { "$ref": "#/$defs/line" },
+            "minItems": 1,
+            "maxItems": 50,
+            "uniqueItems": true
+          },
+          "shipping": { "$ref": "#/$defs/address" },
+          "payment": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": { "const": "card" },
+                  "last4": { "type": "string" }
+                },
+                "required": ["kind", "last4"]
+              },
+              {
+                "type": "object",
+                "properties": { "kind": { "const": "invoice" } },
+                "required": ["kind"]
+              }
+            ]
+          }
+        },
+        "if": {
+          "properties": { "total": { "type": "number", "minimum": 100 } }
+        },
+        "then": {
+          "properties": { "placed": { "type": "string" } },
+          "required": ["placed"]
+        },
+        "additionalProperties": false,
+        "$defs": {
+          "line": {
+            "type": "object",
+            "properties": {
+              "sku": { "type": "string", "sample": "A-1" },
+              "quantity": { "type": "integer", "minimum": 1 },
+              "tags": {
+                "type": "array",
+                "items": { "type": "string", "enum": ["a", "b"] }
+              }
+            },
+            "required": ["sku", "quantity"],
+            "additionalProperties": false
+          },
+          "address": {
+            "type": "object",
+            "hidden": true,
+            "properties": {
+              "street": { "type": "string" },
+              "country": { "type": "string", "minLength": 2, "maxLength": 2 },
+              "postcode": { "type": "string", "weight": 1 }
+            },
+            "required": ["street", "country"]
+          }
+        }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"label\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"label\""
+        },
+        { "valid": true }
+      ]
+    },
+    {
+      "name": "order form with a mistyped extra keyword",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://example.com/order-form",
+        "title": "Order",
+        "type": "object",
+        "label": "Order form",
+        "hints": ["customer", "lines", "shipping"],
+        "layout": { "columns": 2 },
+        "required": ["customer", "lines"],
+        "properties": {
+          "customer": {
+            "type": ["string", "null"],
+            "hidden": false,
+            "title": "Customer",
+            "description": "Customer name",
+            "minLength": 1,
+            "maxLength": 50,
+            "pattern": "^[a-z]+$"
+          },
+          "total": {
+            "type": ["number", "null"],
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0
+          },
+          "placed": {
+            "type": ["string", "null"],
+            "format": "date",
+            "unit": "day"
+          },
+          "lines": {
+            "type": ["array", "null"],
+            "items": { "$ref": "#/$defs/line" },
+            "minItems": 1,
+            "maxItems": 50,
+            "uniqueItems": true
+          },
+          "shipping": { "$ref": "#/$defs/address" },
+          "payment": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": { "const": "card" },
+                  "last4": { "type": "string" }
+                },
+                "required": ["kind", "last4"]
+              },
+              {
+                "type": "object",
+                "properties": { "kind": { "const": "invoice" } },
+                "required": ["kind"]
+              }
+            ]
+          }
+        },
+        "if": {
+          "properties": { "total": { "type": "number", "minimum": 100 } }
+        },
+        "then": {
+          "properties": { "placed": { "type": "string" } },
+          "required": ["placed"]
+        },
+        "additionalProperties": false,
+        "$defs": {
+          "line": {
+            "type": "object",
+            "properties": {
+              "sku": { "type": "string", "sample": "A-1" },
+              "quantity": { "type": "integer", "minimum": 1 },
+              "tags": {
+                "type": "array",
+                "items": { "type": "string", "enum": ["a", "b"] }
+              }
+            },
+            "required": ["sku", "quantity"],
+            "additionalProperties": false
+          },
+          "address": {
+            "type": "object",
+            "hidden": true,
+            "properties": {
+              "street": { "type": "string" },
+              "country": { "type": "string", "minLength": 2, "maxLength": 2 },
+              "postcode": { "type": "string", "weight": 1 }
+            },
+            "required": ["street", "country"]
+          }
+        },
+        "hidden": "true"
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"label\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"label\""
+        },
+        { "valid": false, "message": "hidden value must be [\"boolean\"]" }
+      ]
+    },
+    {
+      "name": "order form with a missing definition",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://example.com/order-form",
+        "title": "Order",
+        "type": "object",
+        "label": "Order form",
+        "hints": ["customer", "lines", "shipping"],
+        "layout": { "columns": 2 },
+        "required": ["customer", "lines"],
+        "properties": {
+          "customer": {
+            "type": ["string", "null"],
+            "hidden": false,
+            "title": "Customer",
+            "description": "Customer name",
+            "minLength": 1,
+            "maxLength": 50,
+            "pattern": "^[a-z]+$"
+          },
+          "total": {
+            "type": ["number", "null"],
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0
+          },
+          "placed": {
+            "type": ["string", "null"],
+            "format": "date",
+            "unit": "day"
+          },
+          "lines": {
+            "type": ["array", "null"],
+            "items": { "$ref": "#/$defs/line" },
+            "minItems": 1,
+            "maxItems": 50,
+            "uniqueItems": true
+          },
+          "shipping": { "$ref": "#/$defs/address" },
+          "payment": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": { "const": "card" },
+                  "last4": { "type": "string" }
+                },
+                "required": ["kind", "last4"]
+              },
+              {
+                "type": "object",
+                "properties": { "kind": { "const": "invoice" } },
+                "required": ["kind"]
+              }
+            ]
+          }
+        },
+        "if": {
+          "properties": { "total": { "type": "number", "minimum": 100 } }
+        },
+        "then": {
+          "properties": { "placed": { "type": "string" } },
+          "required": ["placed"]
+        },
+        "additionalProperties": false,
+        "$defs": {
+          "line": {
+            "type": "object",
+            "properties": {
+              "sku": { "type": "string", "sample": "A-1" },
+              "quantity": { "type": "integer", "minimum": 1 },
+              "tags": {
+                "type": "array",
+                "items": { "type": "string", "enum": ["a", "b"] }
+              }
+            },
+            "required": ["sku", "quantity"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"label\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"label\""
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference #/$defs/address from id https://example.com/order-form"
+        }
+      ]
+    }
+  ]
+}

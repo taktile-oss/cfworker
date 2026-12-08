@@ -73,3 +73,68 @@ const result = validator.validate({
   bool: 'false' // invalid type
 });
 ```
+
+## Strict mode
+
+By default a schema is taken as it is: an unknown keyword, an unknown format or a `$ref` that leads nowhere is ignored, and the mistake goes unnoticed. Strict mode reports such a schema before any value is validated. It follows [Ajv's strict mode](https://ajv.js.org/strict-mode.html) (Ajv 8 with `strict: true`, the draft 2020-12 vocabularies and [ajv-formats](https://github.com/ajv-validator/ajv-formats)) and uses its error messages, without generating code.
+
+Strict mode is opt-in and supports draft 2020-12 only. Code that does not import it does not bundle it.
+
+```js
+import { StrictValidator } from '@cfworker/json-schema';
+
+// throws a StrictModeError: strict mode: unknown keyword: "tpye"
+new StrictValidator({ tpye: 'number' });
+
+// a Validator for draft 2020-12
+const validator = new StrictValidator({ type: 'number' });
+
+const result = validator.validate(7);
+```
+
+To check a schema without creating a validator, call `checkSchemaStrict`. It returns `null`, or the first error:
+
+```js
+import { checkSchemaStrict } from '@cfworker/json-schema';
+
+const error = checkSchemaStrict({
+  type: 'object',
+  properties: { name: { type: 'string', minimum: 1 } }
+});
+// {
+//   kind: 'strictTypes',
+//   message: 'strict mode: missing type "number" for keyword "minimum" at "#/properties/name" (strictTypes)',
+//   path: '#/properties/name/minimum'
+// }
+```
+
+A schema passes when it:
+
+- is valid against the draft 2020-12 meta-schema (`kind: 'schema'`)
+- uses only known keywords (`'unknownKeyword'`) and known formats (`'unknownFormat'`)
+- has no keyword without effect, such as `if` without `then` and `else`, or `minContains` without `contains` (`'ignoredKeyword'`)
+- declares the `type` that its keywords apply to, and lists one type, or one type and `"null"` (`'strictTypes'`)
+- defines every property it requires in `properties` (`'strictRequired'`)
+- gives each `prefixItems` tuple a fixed length with `minItems` and `maxItems` or `items: false` (`'strictTuples'`)
+- has no property in `properties` that also matches a pattern in `patternProperties` (`'strictSchema'`)
+- holds only references that resolve within the schema (`'ref'`)
+- has valid regular expressions, and no keyword that cannot be evaluated (`'compile'`)
+
+Options, as the second argument of `StrictValidator`, `checkSchemaStrict` and `assertSchemaStrict`:
+
+```js
+const options = {
+  // accept `type: ['string', 'number']`
+  allowUnionTypes: true,
+  // accept more keywords: with any value, or with a value of the given type(s)
+  keywords: { label: true, hidden: 'boolean', weight: ['number', 'string'] },
+  // accept more formats
+  formats: ['ticket-id']
+};
+```
+
+The known keywords and formats are exported as `strictKeywords` and `strictFormats`. They are the ones Ajv knows, which differ from the ones this library evaluates:
+
+- `$anchor` is not known. Add it with `keywords: { $anchor: true }`; references to the anchor are then resolved.
+- `nullable`, `formatMinimum`, `formatMaximum`, `formatExclusiveMinimum`, `formatExclusiveMaximum` and the formats `int32`, `int64`, `float`, `double`, `byte`, `binary`, `password`, `iso-time` and `iso-date-time` pass strict mode, but `validate` does not evaluate them.
+- A schema added later with `addSchema` is not seen: a `$ref` to it is reported.

@@ -1,0 +1,73 @@
+// Records what ajv's strict mode says about every schema in `cases.mjs`.
+// Run from the package directory: `node test/strict/generate-fixtures.mjs`.
+
+import addFormats from 'ajv-formats';
+import Ajv2020 from 'ajv/dist/2020.js';
+import { readFile, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import prettier from 'prettier';
+import { cases, variants } from './cases.mjs';
+
+const require = createRequire(import.meta.url);
+const target = fileURLToPath(new URL('./fixtures.json', import.meta.url));
+
+function createAjv({ allowUnionTypes = false, keywords = {}, formats = [] }) {
+  const ajv = new Ajv2020.default({
+    strict: true,
+    allowUnionTypes,
+    logger: false
+  });
+  addFormats.default(ajv);
+  for (const format of formats) {
+    ajv.addFormat(format, true);
+  }
+  for (const [keyword, schemaType] of Object.entries(keywords)) {
+    if (schemaType === true) {
+      ajv.addKeyword(keyword);
+    } else {
+      ajv.addKeyword({ keyword, schemaType });
+    }
+  }
+  return ajv;
+}
+
+function verdict(schema, options) {
+  try {
+    // A new instance per schema: ajv remembers every `$id` it has compiled.
+    createAjv(options).compile(schema);
+    return { valid: true };
+  } catch (err) {
+    return { valid: false, message: err.message };
+  }
+}
+
+const reference = createAjv({});
+
+const fixtures = {
+  ajv: require('ajv/package.json').version,
+  ajvFormats: require('ajv-formats/package.json').version,
+  keywords: Object.keys(reference.RULES.keywords).sort(),
+  formats: Object.keys(reference.formats).sort(),
+  variants,
+  // `expected` holds one verdict per variant, in the order of `variants`.
+  cases: Object.entries(cases).map(([name, schema]) => ({
+    name,
+    schema,
+    expected: variants.map(({ options }) => verdict(schema, options))
+  }))
+};
+
+const config = await prettier.resolveConfig(target);
+await writeFile(
+  target,
+  await prettier.format(JSON.stringify(fixtures), {
+    ...config,
+    filepath: target
+  })
+);
+
+const written = JSON.parse(await readFile(target, 'utf8'));
+console.log(
+  `${written.cases.length} schemas in ${written.variants.length} variants written to ${target}`
+);
