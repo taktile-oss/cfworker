@@ -1,5 +1,5 @@
-// Records what ajv says about every schema in `cases.mjs`, with and without
-// strict mode.
+// Records what ajv says about every schema in `cases.mjs`: compiled with and
+// without strict mode, and checked against the meta-schema alone.
 // Run from the package directory: `node test/strict/generate-fixtures.mjs`.
 
 import addFormats from 'ajv-formats';
@@ -46,6 +46,22 @@ function verdict(schema, options, strict) {
   }
 }
 
+// What `validateSchema` says: the meta-schema alone, nothing compiled.
+function metaSchemaVerdict(schema) {
+  const ajv = new Ajv2020.default({ logger: false });
+  try {
+    if (ajv.validateSchema(schema)) {
+      return { valid: true };
+    }
+    return {
+      valid: false,
+      message: `schema is invalid: ${ajv.errorsText()}`
+    };
+  } catch (err) {
+    return { valid: false, message: err.message };
+  }
+}
+
 const reference = createAjv({});
 
 const fixtures = {
@@ -62,7 +78,9 @@ const fixtures = {
     // The same without strict mode.
     expectedNonStrict: variants.map(({ options }) =>
       verdict(schema, options, false)
-    )
+    ),
+    // The meta-schema alone. It does not depend on the variant.
+    expectedMetaSchema: metaSchemaVerdict(schema)
   }))
 };
 

@@ -1471,6 +1471,34 @@ const beside = {
   }
 };
 
+// Schemas where the meta-schema verdict differs from the verdict of a compile:
+// see `expectedMetaSchema` in the fixtures.
+const metaSchema = {
+  'invalid $anchor in a definition': {
+    $defs: { child: { $anchor: 'not valid' } }
+  },
+  'invalid type beside a duplicate $id': {
+    type: 'nope',
+    $defs: { first: { $id: 'urn:shared' }, second: { $id: 'urn:shared' } }
+  },
+  'duplicate $id in a valid schema': {
+    $defs: { first: { $id: 'urn:shared' }, second: { $id: 'urn:shared' } }
+  },
+  '$ref to another document': {
+    type: 'object',
+    properties: { a: { $ref: 'https://example.com/other' } }
+  },
+  'pattern that is not a regular expression': {
+    type: 'string',
+    pattern: '('
+  },
+  'empty enum': { enum: [] },
+  'nested keyword of the wrong type': {
+    type: 'object',
+    properties: { a: { type: 'string', minLength: '1' } }
+  }
+};
+
 export const cases = {
   ...annotations,
   ...keywords,
@@ -1482,6 +1510,7 @@ export const cases = {
   ...precedence,
   ...order,
   ...beside,
+  ...metaSchema,
   'order form': orderForm,
   'order form with a mistyped extra keyword': { ...orderForm, hidden: 'true' },
   'order form with a missing definition': {

@@ -1,6 +1,7 @@
 import { expect } from 'chai';
 import {
   assertSchemaStrict,
+  checkMetaSchema,
   checkSchema,
   checkSchemaStrict,
   strictFormats,
@@ -27,6 +28,7 @@ const cases = fixtures.cases as {
   schema: unknown;
   expected: Verdict[];
   expectedNonStrict: Verdict[];
+  expectedMetaSchema: Verdict;
 }[];
 
 const NON_STRICT_KINDS = ['schema', 'ref', 'compile'];
@@ -88,6 +90,64 @@ describe('checkSchema', () => {
       expect(error?.path).to.equal(path);
     }
     expect(checkSchema(unknown)).to.equal(null);
+  });
+});
+
+describe('checkMetaSchema', () => {
+  // The expected verdicts come from Ajv's `validateSchema`: see
+  // ./strict/generate-fixtures.mjs.
+  describe(`fixtures of ajv ${fixtures.ajv}`, () => {
+    for (const { name, schema, expectedMetaSchema } of cases) {
+      const { valid, message } = expectedMetaSchema;
+      it(name, () => {
+        const error = checkMetaSchema(schema);
+        if (valid) {
+          expect(error).to.equal(null);
+          return;
+        }
+        expect(error?.kind).to.equal('schema');
+        if (message!.startsWith('schema is invalid: ')) {
+          // Ajv lists every meta-schema error; only the first is reported.
+          expect(`${message},`.startsWith(`${error!.message},`)).to.equal(
+            true,
+            `"${error!.message}" does not start "${message}"`
+          );
+        } else {
+          expect(error!.message).to.equal(message);
+        }
+      });
+    }
+  });
+
+  it('does not read references, anchors or regular expressions', () => {
+    const schemas = [
+      { $ref: '#/missing' },
+      { $ref: 'https://example.com/other' },
+      { type: 'string', pattern: '(' },
+      { $defs: { a: { $id: 'urn:same' }, b: { $id: 'urn:same' } } }
+    ];
+    for (const schema of schemas) {
+      expect(checkMetaSchema(schema)).to.equal(null);
+      expect(checkSchema(schema)).not.to.equal(null);
+    }
+  });
+
+  it('reports where the schema is invalid', () => {
+    expect(
+      checkMetaSchema({
+        type: 'nope',
+        $defs: { a: { $id: 'urn:same' }, b: { $id: 'urn:same' } }
+      })
+    ).to.deep.equal({
+      kind: 'schema',
+      message:
+        'schema is invalid: data/type must be equal to one of the allowed values',
+      path: '#/type'
+    });
+    expect(checkMetaSchema(true)).to.equal(null);
+    expect(checkMetaSchema(7)?.message).to.equal(
+      'schema is invalid: data must be object,boolean'
+    );
   });
 });
 
