@@ -1386,7 +1386,7 @@ function metaMessage(unit: OutputUnit, schema: unknown): string {
   }
 }
 
-function checkMetaSchema(schema: unknown): Failure | null {
+function metaSchemaFailure(schema: unknown): Failure | null {
   const lookup = getMetaLookup();
   const { valid, errors } = validate(
     withoutUndefined(schema),
@@ -1410,6 +1410,21 @@ function checkMetaSchema(schema: unknown): Failure | null {
     `schema is invalid: data${dataPath} ${metaMessage(unit, schema)}`,
     unit.instanceLocation
   );
+}
+
+/** Throws for a `$schema` that does not name the draft 2020-12 meta-schema. */
+function checkDeclaredMetaSchema(root: SchemaObject): void {
+  const metaId = root['$schema'];
+  if (metaId !== undefined && typeof metaId !== 'string') {
+    throw new Failure('schema', '$schema must be a string', '#/$schema');
+  }
+  if (metaId !== undefined && metaId.replace(/#$/, '') !== META_SCHEMA_ID) {
+    throw new Failure(
+      'schema',
+      `no schema with key or ref "${metaId}"`,
+      '#/$schema'
+    );
+  }
 }
 
 function check(schema: unknown, options: StrictOptions, strict: boolean): void {
@@ -1450,19 +1465,9 @@ function check(schema: unknown, options: StrictOptions, strict: boolean): void {
         '#/$id'
       );
     }
-    const metaId = root['$schema'];
-    if (metaId !== undefined && typeof metaId !== 'string') {
-      throw new Failure('schema', '$schema must be a string', '#/$schema');
-    }
-    if (metaId !== undefined && metaId.replace(/#$/, '') !== META_SCHEMA_ID) {
-      throw new Failure(
-        'schema',
-        `no schema with key or ref "${metaId}"`,
-        '#/$schema'
-      );
-    }
+    checkDeclaredMetaSchema(root);
   }
-  const invalid = checkMetaSchema(schema);
+  const invalid = metaSchemaFailure(schema);
   if (invalid) {
     throw invalid;
   }
@@ -1533,6 +1538,41 @@ export function checkSchema(
   options: StrictOptions = {}
 ): StrictError | null {
   return run(schema, options, false);
+}
+
+/**
+ * Checks a schema against the draft 2020-12 meta-schema and nothing else, as
+ * Ajv's `validateSchema` does. Returns the first error, of kind `schema`, or
+ * `null`.
+ *
+ * Nothing is resolved or compiled: a `$ref` that leads nowhere, a `pattern`
+ * that is not a regular expression and an `$id` used twice all pass. Use
+ * {@link checkSchema} to report those too.
+ */
+export function checkMetaSchema(schema: unknown): StrictError | null {
+  try {
+    if (typeof schema === 'boolean') {
+      return null;
+    }
+    if (
+      typeof schema === 'object' &&
+      schema !== null &&
+      !Array.isArray(schema)
+    ) {
+      checkDeclaredMetaSchema(schema as SchemaObject);
+    }
+    const invalid = metaSchemaFailure(schema);
+    if (invalid) {
+      throw invalid;
+    }
+    return null;
+  } catch (error) {
+    if (error instanceof Failure) {
+      const { kind, message, path } = error;
+      return { kind, message, path };
+    }
+    throw error;
+  }
 }
 
 /** Like {@link checkSchemaStrict}, but throws the error. */

@@ -128,7 +128,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$id",
@@ -138,7 +139,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$schema 2020-12",
@@ -151,7 +153,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$schema draft-07",
@@ -186,7 +189,11 @@
           "valid": false,
           "message": "no schema with key or ref \"http://json-schema.org/draft-07/schema#\""
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "no schema with key or ref \"http://json-schema.org/draft-07/schema#\""
+      }
     },
     {
       "name": "$comment",
@@ -196,7 +203,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$vocabulary",
@@ -211,7 +219,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "title",
@@ -221,7 +230,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "description",
@@ -231,7 +241,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "default",
@@ -241,7 +252,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "examples",
@@ -251,7 +263,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "deprecated",
@@ -261,7 +274,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "readOnly",
@@ -271,7 +285,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "writeOnly",
@@ -281,7 +296,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "definitions",
@@ -294,7 +310,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$async",
@@ -304,7 +321,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "contentMediaType",
@@ -314,7 +332,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "contentEncoding",
@@ -324,7 +343,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "contentSchema",
@@ -337,7 +357,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "nullable",
@@ -347,7 +368,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "dependencies",
@@ -361,7 +383,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format limits",
@@ -378,7 +401,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$anchor",
@@ -401,7 +425,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "discriminator",
@@ -432,7 +457,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "additionalItems",
@@ -455,7 +481,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "additionalItems beside items",
@@ -482,7 +509,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "id keyword",
@@ -514,7 +542,8 @@
           "valid": false,
           "message": "NOT SUPPORTED: keyword \"id\", use \"$id\" for schema ID"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword at the root",
@@ -537,7 +566,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword with an undefined-like null value",
@@ -560,7 +590,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "number limits",
@@ -577,7 +608,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "integer limits",
@@ -587,7 +619,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "string limits",
@@ -602,7 +635,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "array limits",
@@ -618,7 +652,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "object limits",
@@ -636,7 +671,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "const and enum",
@@ -649,7 +685,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "empty enum",
@@ -663,7 +700,8 @@
         { "valid": false, "message": "enum must have non-empty array" },
         { "valid": false, "message": "enum must have non-empty array" },
         { "valid": false, "message": "enum must have non-empty array" }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "combinators",
@@ -688,7 +726,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "oneOf",
@@ -698,7 +737,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "if then else",
@@ -717,7 +757,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "dependent keywords",
@@ -732,7 +773,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "contains",
@@ -747,7 +789,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unevaluated",
@@ -761,7 +804,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unevaluatedItems",
@@ -777,7 +821,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "patternProperties",
@@ -790,7 +835,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "full tuple closed by items",
@@ -805,7 +851,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "full tuple closed by maxItems",
@@ -820,7 +867,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "boolean subschemas",
@@ -834,7 +882,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "empty schema",
@@ -844,7 +893,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "extra keywords",
@@ -880,7 +930,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "extra keyword with a mistyped boolean",
@@ -900,7 +951,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": false, "message": "hidden value must be [\"boolean\"]" }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "extra keyword with a mistyped string",
@@ -914,7 +966,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": false, "message": "unit value must be [\"string\"]" }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "extra keyword with a mistyped object",
@@ -934,7 +987,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": false, "message": "layout value must be [\"object\"]" }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "extra keyword with a mistyped array",
@@ -954,7 +1008,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": false, "message": "aliases value must be [\"array\"]" }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "extra keyword with a mistyped union",
@@ -980,7 +1035,8 @@
           "valid": false,
           "message": "weight value must be [\"number\",\"boolean\"]"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "extra keyword with a null value",
@@ -1000,7 +1056,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": false, "message": "layout value must be [\"object\"]" }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format date",
@@ -1010,7 +1067,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format time",
@@ -1020,7 +1078,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format date-time",
@@ -1030,7 +1089,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format iso-time",
@@ -1040,7 +1100,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format iso-date-time",
@@ -1050,7 +1111,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format duration",
@@ -1060,7 +1122,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format uri",
@@ -1070,7 +1133,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format uri-reference",
@@ -1080,7 +1144,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format uri-template",
@@ -1090,7 +1155,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format url",
@@ -1100,7 +1166,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format email",
@@ -1110,7 +1177,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format hostname",
@@ -1120,7 +1188,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format ipv4",
@@ -1130,7 +1199,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format ipv6",
@@ -1140,7 +1210,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format regex",
@@ -1150,7 +1221,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format uuid",
@@ -1160,7 +1232,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format json-pointer",
@@ -1170,7 +1243,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format json-pointer-uri-fragment",
@@ -1180,7 +1254,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format relative-json-pointer",
@@ -1190,7 +1265,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format byte",
@@ -1200,7 +1276,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format password",
@@ -1210,7 +1287,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format binary",
@@ -1220,7 +1298,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format ticket-id",
@@ -1240,7 +1319,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format not-a-format",
@@ -1263,7 +1343,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format idn-email",
@@ -1286,7 +1367,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format idn-hostname",
@@ -1309,7 +1391,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format iri",
@@ -1332,7 +1415,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format iri-reference",
@@ -1355,7 +1439,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format int32",
@@ -1365,7 +1450,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format int64",
@@ -1375,7 +1461,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format float",
@@ -1385,7 +1472,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format double",
@@ -1395,7 +1483,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format without type",
@@ -1418,7 +1507,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format on a boolean",
@@ -1441,7 +1531,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown format on a number",
@@ -1464,7 +1555,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "format that is not a string",
@@ -1496,7 +1588,11 @@
           "valid": false,
           "message": "schema is invalid: data/format must be string"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/format must be string"
+      }
     },
     {
       "name": "formatMaximum on email",
@@ -1532,7 +1628,8 @@
           "valid": false,
           "message": "\"formatMaximum\": format \"email\" does not define \"compare\" function"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "formatMaximum on an extra format",
@@ -1556,7 +1653,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "formatMaximum on an unknown format",
@@ -1583,7 +1681,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "formatMinimum on date-time",
@@ -1597,7 +1696,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "formatExclusiveMinimum on time",
@@ -1611,7 +1711,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "formatMaximum without format",
@@ -1643,7 +1744,8 @@
           "valid": false,
           "message": "parent schema must have dependencies of formatMaximum: format"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "formatMinimum that is not a string",
@@ -1675,7 +1777,8 @@
           "valid": false,
           "message": "formatMinimum value must be [\"string\"]"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "nullable union",
@@ -1688,7 +1791,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "real union",
@@ -1708,7 +1812,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "union of three types",
@@ -1725,7 +1830,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "union with a typed keyword",
@@ -1742,7 +1848,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "single type in an array",
@@ -1752,7 +1859,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "union at the root",
@@ -1769,7 +1877,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "null union beside nullable",
@@ -1779,7 +1888,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "number and integer",
@@ -1796,7 +1906,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "nullable that is not a boolean",
@@ -1810,7 +1921,8 @@
         { "valid": false, "message": "nullable value must be [\"boolean\"]" },
         { "valid": false, "message": "nullable value must be [\"boolean\"]" },
         { "valid": false, "message": "nullable value must be [\"boolean\"]" }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "nullable without type",
@@ -1842,7 +1954,8 @@
           "valid": false,
           "message": "\"nullable\" cannot be used without \"type\""
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "nullable false with null type",
@@ -1856,7 +1969,8 @@
         { "valid": false, "message": "type: null contradicts nullable: false" },
         { "valid": false, "message": "type: null contradicts nullable: false" },
         { "valid": false, "message": "type: null contradicts nullable: false" }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "nullable false",
@@ -1866,7 +1980,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "keyword without type",
@@ -1889,7 +2004,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "keyword of another type",
@@ -1912,7 +2028,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "number keyword on an integer",
@@ -1922,7 +2039,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "string keyword on a nullable number",
@@ -1945,7 +2063,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "properties without type",
@@ -1968,7 +2087,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "items without type",
@@ -1991,7 +2111,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "required without type",
@@ -2014,7 +2135,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "type not allowed by context",
@@ -2037,7 +2159,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "type narrowed by allOf",
@@ -2050,7 +2173,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "integer narrows a number context",
@@ -2063,7 +2187,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "number does not narrow an integer context",
@@ -2086,7 +2211,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "typed keyword under a typed combinator",
@@ -2116,7 +2242,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "typed keyword under an untyped combinator",
@@ -2139,7 +2266,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "not with another type",
@@ -2162,7 +2290,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "undefined required property",
@@ -2185,7 +2314,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "required property defined in properties",
@@ -2199,7 +2329,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "required defined in allOf sibling",
@@ -2215,7 +2346,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "required defined by the parent of an allOf branch",
@@ -2242,7 +2374,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "required defined only by patternProperties",
@@ -2269,7 +2402,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "required property defined only under if",
@@ -2298,7 +2432,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "required key defined by an if subschema",
@@ -2312,7 +2447,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "required key defined by a $ref sibling",
@@ -2332,7 +2468,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "required key defined by a $ref sibling used twice",
@@ -2362,7 +2499,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "required under dependentSchemas",
@@ -2389,7 +2527,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "required in a nested object",
@@ -2415,7 +2554,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "open tuple",
@@ -2438,7 +2578,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "tuple with minItems only",
@@ -2465,7 +2606,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "tuple with a different maxItems",
@@ -2493,7 +2635,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "tuple closed by items without minItems",
@@ -2520,7 +2663,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "tuple with an items schema",
@@ -2548,7 +2692,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "tuple inside a property",
@@ -2579,7 +2724,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "required under if without properties",
@@ -2607,7 +2753,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "if alone",
@@ -2630,7 +2777,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "then alone",
@@ -2653,7 +2801,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "else alone",
@@ -2676,7 +2825,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "if with else",
@@ -2690,7 +2840,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "missing $ref as the only keyword of then",
@@ -2726,7 +2877,8 @@
           "valid": false,
           "message": "can't resolve reference #/$defs/missing from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "missing $ref as the only keyword of else",
@@ -2762,7 +2914,8 @@
           "valid": false,
           "message": "can't resolve reference #/$defs/missing from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "strictRequired error under an if whose then holds only a $ref",
@@ -2791,7 +2944,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "ignored if with missing ref",
@@ -2814,7 +2968,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "strictTypes error under an if whose then cannot fail",
@@ -2828,7 +2983,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "strictTypes error under an if whose else is false",
@@ -2855,7 +3011,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword under then",
@@ -2883,7 +3040,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "property matches a pattern",
@@ -2910,7 +3068,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "property does not match a pattern",
@@ -2924,7 +3083,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "minContains without contains",
@@ -2947,7 +3107,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "maxContains without contains",
@@ -2970,7 +3131,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "minContains above maxContains",
@@ -2998,7 +3160,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "minContains zero",
@@ -3025,7 +3188,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "minContains zero with maxContains",
@@ -3040,7 +3204,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "recursive anchor false",
@@ -3072,7 +3237,11 @@
           "valid": false,
           "message": "schema is invalid: data/$recursiveAnchor must be string"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/$recursiveAnchor must be string"
+      }
     },
     {
       "name": "recursive anchor true",
@@ -3104,7 +3273,11 @@
           "valid": false,
           "message": "schema is invalid: data/$recursiveAnchor must be string"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/$recursiveAnchor must be string"
+      }
     },
     {
       "name": "type that is not a type name",
@@ -3136,7 +3309,11 @@
           "valid": false,
           "message": "schema is invalid: data/properties/a/type must be equal to one of the allowed values, data/properties/a/type must be array, data/properties/a/type must match a schema in anyOf"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/properties/a/type must be equal to one of the allowed values, data/properties/a/type must be array, data/properties/a/type must match a schema in anyOf"
+      }
     },
     {
       "name": "type that is a number",
@@ -3168,7 +3345,11 @@
           "valid": false,
           "message": "schema is invalid: data/type must be equal to one of the allowed values, data/type must be array, data/type must match a schema in anyOf"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/type must be equal to one of the allowed values, data/type must be array, data/type must match a schema in anyOf"
+      }
     },
     {
       "name": "empty type array",
@@ -3200,7 +3381,11 @@
           "valid": false,
           "message": "schema is invalid: data/type must be equal to one of the allowed values, data/type must NOT have fewer than 1 items, data/type must match a schema in anyOf"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/type must be equal to one of the allowed values, data/type must NOT have fewer than 1 items, data/type must match a schema in anyOf"
+      }
     },
     {
       "name": "duplicate types",
@@ -3232,7 +3417,11 @@
           "valid": false,
           "message": "schema is invalid: data/type must be equal to one of the allowed values, data/type must NOT have duplicate items (items ## 0 and 1 are identical), data/type must match a schema in anyOf"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/type must be equal to one of the allowed values, data/type must NOT have duplicate items (items ## 0 and 1 are identical), data/type must match a schema in anyOf"
+      }
     },
     {
       "name": "required that is not an array",
@@ -3264,7 +3453,11 @@
           "valid": false,
           "message": "schema is invalid: data/required must be array"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/required must be array"
+      }
     },
     {
       "name": "required with a duplicate",
@@ -3300,7 +3493,11 @@
           "valid": false,
           "message": "schema is invalid: data/required must NOT have duplicate items (items ## 1 and 0 are identical)"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/required must NOT have duplicate items (items ## 1 and 0 are identical)"
+      }
     },
     {
       "name": "properties that is an array",
@@ -3332,7 +3529,11 @@
           "valid": false,
           "message": "schema is invalid: data/properties must be object"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/properties must be object"
+      }
     },
     {
       "name": "property that is not a schema",
@@ -3364,7 +3565,11 @@
           "valid": false,
           "message": "schema is invalid: data/properties/a must be object,boolean"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/properties/a must be object,boolean"
+      }
     },
     {
       "name": "negative minLength",
@@ -3396,7 +3601,11 @@
           "valid": false,
           "message": "schema is invalid: data/minLength must be >= 0"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/minLength must be >= 0"
+      }
     },
     {
       "name": "fractional maxItems",
@@ -3428,7 +3637,11 @@
           "valid": false,
           "message": "schema is invalid: data/maxItems must be integer"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/maxItems must be integer"
+      }
     },
     {
       "name": "multipleOf zero",
@@ -3460,7 +3673,11 @@
           "valid": false,
           "message": "schema is invalid: data/multipleOf must be > 0"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/multipleOf must be > 0"
+      }
     },
     {
       "name": "enum that is not an array",
@@ -3492,7 +3709,11 @@
           "valid": false,
           "message": "schema is invalid: data/enum must be array"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/enum must be array"
+      }
     },
     {
       "name": "items that is an array",
@@ -3524,7 +3745,11 @@
           "valid": false,
           "message": "schema is invalid: data/items must be object,boolean"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/items must be object,boolean"
+      }
     },
     {
       "name": "anyOf that is empty",
@@ -3556,7 +3781,11 @@
           "valid": false,
           "message": "schema is invalid: data/anyOf must NOT have fewer than 1 items"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/anyOf must NOT have fewer than 1 items"
+      }
     },
     {
       "name": "pattern that is not a string",
@@ -3588,7 +3817,11 @@
           "valid": false,
           "message": "schema is invalid: data/pattern must be string"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/pattern must be string"
+      }
     },
     {
       "name": "uniqueItems that is not a boolean",
@@ -3620,7 +3853,11 @@
           "valid": false,
           "message": "schema is invalid: data/uniqueItems must be boolean"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/uniqueItems must be boolean"
+      }
     },
     {
       "name": "$ref that is not a string",
@@ -3652,7 +3889,11 @@
           "valid": false,
           "message": "schema is invalid: data/$ref must be string"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/$ref must be string"
+      }
     },
     {
       "name": "$anchor with an invalid name",
@@ -3684,7 +3925,11 @@
           "valid": false,
           "message": "schema is invalid: data/$anchor must match pattern \"^[A-Za-z_][-A-Za-z0-9._]*$\""
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/$anchor must match pattern \"^[A-Za-z_][-A-Za-z0-9._]*$\""
+      }
     },
     {
       "name": "$id with a fragment",
@@ -3716,7 +3961,11 @@
           "valid": false,
           "message": "schema is invalid: data/$id must match pattern \"^[^#]*#?$\""
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/$id must match pattern \"^[^#]*#?$\""
+      }
     },
     {
       "name": "$defs that is an array",
@@ -3748,7 +3997,11 @@
           "valid": false,
           "message": "schema is invalid: data/$defs must be object"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/$defs must be object"
+      }
     },
     {
       "name": "title that is not a string",
@@ -3780,7 +4033,11 @@
           "valid": false,
           "message": "schema is invalid: data/title must be string"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/title must be string"
+      }
     },
     {
       "name": "deprecated that is not a boolean",
@@ -3812,7 +4069,11 @@
           "valid": false,
           "message": "schema is invalid: data/deprecated must be boolean"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/deprecated must be boolean"
+      }
     },
     {
       "name": "dependentRequired that is not a map of arrays",
@@ -3844,7 +4105,11 @@
           "valid": false,
           "message": "schema is invalid: data/dependentRequired/a must be array"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/dependentRequired/a must be array"
+      }
     },
     {
       "name": "invalid subschema deep in a tree",
@@ -3884,7 +4149,11 @@
           "valid": false,
           "message": "schema is invalid: data/properties/a/items/properties/b/type must be equal to one of the allowed values, data/properties/a/items/properties/b/type must be array, data/properties/a/items/properties/b/type must match a schema in anyOf"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/properties/a/items/properties/b/type must be equal to one of the allowed values, data/properties/a/items/properties/b/type must be array, data/properties/a/items/properties/b/type must match a schema in anyOf"
+      }
     },
     {
       "name": "invalid subschema at an escaped property",
@@ -3919,7 +4188,11 @@
           "valid": false,
           "message": "schema is invalid: data/properties/a~1b~0c d/minLength must be integer"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/properties/a~1b~0c d/minLength must be integer"
+      }
     },
     {
       "name": "schema that is a number",
@@ -3933,7 +4206,11 @@
         { "valid": false, "message": "schema must be object or boolean" },
         { "valid": false, "message": "schema must be object or boolean" },
         { "valid": false, "message": "schema must be object or boolean" }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data must be object,boolean"
+      }
     },
     {
       "name": "schema that is a string",
@@ -3947,7 +4224,11 @@
         { "valid": false, "message": "schema must be object or boolean" },
         { "valid": false, "message": "schema must be object or boolean" },
         { "valid": false, "message": "schema must be object or boolean" }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data must be object,boolean"
+      }
     },
     {
       "name": "schema that is an array",
@@ -3979,7 +4260,11 @@
           "valid": false,
           "message": "schema is invalid: data must be object,boolean"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data must be object,boolean"
+      }
     },
     {
       "name": "schema that is true",
@@ -3989,7 +4274,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "schema that is false",
@@ -3999,7 +4285,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$ref inside a nested $id to that resource's $defs",
@@ -4020,7 +4307,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$ref inside a nested $id to the root's $defs",
@@ -4063,7 +4351,8 @@
           "valid": false,
           "message": "can't resolve reference #/$defs/x from id https://example.com/sub"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "pointer $ref into a nested $id whose target refers to that resource's $defs",
@@ -4084,7 +4373,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$ref to a nested relative $id whose target refers to a sibling $id",
@@ -4111,7 +4401,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword in unreferenced $defs",
@@ -4121,7 +4412,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword in referenced $defs",
@@ -4148,7 +4440,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "strictTypes error in unreferenced $defs",
@@ -4161,7 +4454,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword under not",
@@ -4184,7 +4478,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword under dependentSchemas",
@@ -4210,7 +4505,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword under propertyNames",
@@ -4233,7 +4529,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword under items",
@@ -4256,7 +4553,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword under prefixItems",
@@ -4284,7 +4582,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword under contains",
@@ -4307,7 +4606,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword under additionalProperties",
@@ -4333,7 +4633,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword under unevaluatedProperties",
@@ -4359,7 +4660,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword under unevaluatedItems",
@@ -4382,7 +4684,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword under patternProperties",
@@ -4408,7 +4711,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword under oneOf",
@@ -4431,7 +4735,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword under allOf",
@@ -4454,7 +4759,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword under dependencies",
@@ -4480,7 +4786,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword under contentSchema",
@@ -4493,7 +4800,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "ref to $defs",
@@ -4512,7 +4820,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "ref chain",
@@ -4526,7 +4835,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "recursive ref",
@@ -4539,7 +4849,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "mutually recursive refs",
@@ -4562,7 +4873,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "remote ref",
@@ -4597,7 +4909,8 @@
           "valid": false,
           "message": "can't resolve reference https://example.com/other.json from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "missing ref",
@@ -4632,7 +4945,8 @@
           "valid": false,
           "message": "can't resolve reference #/$defs/missing from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "missing ref at the root",
@@ -4664,7 +4978,8 @@
           "valid": false,
           "message": "can't resolve reference #/$defs/missing from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "missing ref in items",
@@ -4696,7 +5011,8 @@
           "valid": false,
           "message": "can't resolve reference #/$defs/missing from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "missing ref in unreferenced $defs",
@@ -4709,7 +5025,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "missing anchor ref",
@@ -4744,7 +5061,8 @@
           "valid": false,
           "message": "can't resolve reference #missing from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "ref to a property schema",
@@ -4760,7 +5078,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "ref with an escaped pointer",
@@ -4777,7 +5096,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "ref into a prefixItems entry",
@@ -4798,7 +5118,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "strict error inside a ref target",
@@ -4825,7 +5146,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "ref with sibling keywords",
@@ -4841,7 +5163,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "ref target that needs the referring schema's type",
@@ -4868,7 +5191,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "ref to an embedded $id",
@@ -4882,7 +5206,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "relative ref to an embedded $id under a root $id",
@@ -4897,7 +5222,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "ref to a relative embedded $id under a root $id",
@@ -4915,7 +5241,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "relative ref to a relative embedded $id without a root $id",
@@ -4929,7 +5256,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "ref through definitions",
@@ -4949,7 +5277,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "dynamic anchor and ref",
@@ -4963,7 +5292,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$dynamicRef without a target",
@@ -4976,7 +5306,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$dynamicRef to a target with a strictTypes error",
@@ -4992,7 +5323,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$dynamicRef that is not a fragment",
@@ -5030,7 +5362,8 @@
           "valid": false,
           "message": "\"$dynamicRef\" only supports hash fragment reference"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$recursiveRef",
@@ -5066,7 +5399,11 @@
           "valid": false,
           "message": "schema is invalid: data/$recursiveAnchor must be string"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/$recursiveAnchor must be string"
+      }
     },
     {
       "name": "anchor ref",
@@ -5093,7 +5430,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "enum and const without type",
@@ -5106,7 +5444,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "invalid pattern",
@@ -5138,7 +5477,8 @@
           "valid": false,
           "message": "Invalid regular expression: /(/u: Unterminated group"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "pattern valid only without the unicode flag",
@@ -5170,7 +5510,8 @@
           "valid": false,
           "message": "Invalid regular expression: /\\-/u: Invalid escape"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "invalid pattern in patternProperties",
@@ -5205,7 +5546,8 @@
           "valid": false,
           "message": "Invalid regular expression: /(/u: Unterminated group"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "additionalProperties schema",
@@ -5218,7 +5560,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "dependencies with a schema",
@@ -5245,7 +5588,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "nested arrays",
@@ -5274,7 +5618,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "propertyNames with a string keyword",
@@ -5284,7 +5629,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "propertyNames with another type",
@@ -5307,7 +5653,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "subschema with extra keywords only",
@@ -5330,7 +5677,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": false, "message": "hidden value must be [\"boolean\"]" }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "missing ref beside an unknown keyword sibling",
@@ -5356,7 +5704,8 @@
           "valid": false,
           "message": "can't resolve reference #/missing from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "strictTypes error beside an unknown keyword sibling",
@@ -5376,7 +5725,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "missing ref beside a strictTypes sibling",
@@ -5414,7 +5764,8 @@
           "valid": false,
           "message": "can't resolve reference #/missing from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "strictTypes error beside an unknown format",
@@ -5442,7 +5793,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "strictTypes error beside an unknown keyword in anyOf",
@@ -5459,7 +5811,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "nested missing ref beside a nested unknown keyword",
@@ -5500,7 +5853,8 @@
           "valid": false,
           "message": "can't resolve reference #/missing from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "strict error in a ref target that holds a ref",
@@ -5533,7 +5887,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "strictTypes error under a root $id",
@@ -5560,7 +5915,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "missing ref under a root $id",
@@ -5596,7 +5952,8 @@
           "valid": false,
           "message": "can't resolve reference #/missing from id https://example.com/root"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "strictTypes error at an escaped property path",
@@ -5622,7 +5979,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "strictRequired error at an escaped property path",
@@ -5648,7 +6006,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "open tuple beside an unknown keyword",
@@ -5671,7 +6030,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "undefined required property beside an unknown format",
@@ -5698,7 +6058,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown format beside an invalid pattern",
@@ -5730,7 +6091,8 @@
           "valid": false,
           "message": "Invalid regular expression: /(/u: Unterminated group"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "ref to a relative $id nested in a relative $id",
@@ -5751,7 +6113,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "ref to a relative $id nested in a relative $id without a root $id",
@@ -5770,7 +6133,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "ref to a .. $id by its resolved name under a relative root $id",
@@ -5807,7 +6171,8 @@
           "valid": false,
           "message": "can't resolve reference x from id child/"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "ref to a .. $id by the same .. path under a relative root $id",
@@ -5822,7 +6187,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "ref to a .. $id nested in a relative $id without a root $id",
@@ -5841,7 +6207,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "ref to a .. $id that climbs above a relative root $id",
@@ -5856,7 +6223,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "ref to a relative root $id by its last segment",
@@ -5871,7 +6239,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "two schemas with the same $id",
@@ -5910,7 +6279,8 @@
           "valid": false,
           "message": "reference \"urn:example:shared\" resolves to more than one schema"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "nested $id equal to the root $id",
@@ -5946,7 +6316,8 @@
           "valid": false,
           "message": "schema with key or id \"https://example.com/root\" already exists"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "two anchors with the same name in one schema resource",
@@ -5985,7 +6356,8 @@
           "valid": false,
           "message": "reference \"https://example.com/root#node\" resolves to more than one schema"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$anchor and $dynamicAnchor with the same name on one schema",
@@ -6026,7 +6398,8 @@
           "valid": false,
           "message": "reference \"#node\" resolves to more than one schema"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "the same anchor name in two schema resources",
@@ -6046,7 +6419,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$id with a space",
@@ -6056,7 +6430,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$ref with a space",
@@ -6070,7 +6445,8 @@
         { "valid": false, "message": "can't resolve reference a b from id #" },
         { "valid": false, "message": "can't resolve reference a b from id #" },
         { "valid": false, "message": "can't resolve reference a b from id #" }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$schema with a trailing hash",
@@ -6083,7 +6459,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$schema that is not a string",
@@ -6097,7 +6474,11 @@
         { "valid": false, "message": "$schema must be a string" },
         { "valid": false, "message": "$schema must be a string" },
         { "valid": false, "message": "$schema must be a string" }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "$schema must be a string"
+      }
     },
     {
       "name": "$schema of another draft in a subschema",
@@ -6115,7 +6496,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$recursiveAnchor that is a string",
@@ -6147,7 +6529,8 @@
           "valid": false,
           "message": "$recursiveAnchor value must be [\"boolean\"]"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "not that accepts everything",
@@ -6157,7 +6540,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword after an anyOf branch that accepts everything",
@@ -6171,7 +6555,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "strictTypes error before an anyOf branch that accepts everything",
@@ -6196,7 +6581,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword in a later oneOf branch",
@@ -6219,7 +6605,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "invalid pattern in patternProperties beside properties",
@@ -6255,7 +6642,8 @@
           "valid": false,
           "message": "Invalid regular expression: /(/u: Unterminated group"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "invalid pattern in patternProperties beside additionalProperties",
@@ -6291,7 +6679,8 @@
           "valid": false,
           "message": "Invalid regular expression: /(/u: Unterminated group"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "matching property with patterns that accept everything",
@@ -6318,7 +6707,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "matching property with patterns that accept everything, beside additionalProperties",
@@ -6333,7 +6723,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "mistyped nullable beside a strictTypes error",
@@ -6356,7 +6747,8 @@
         { "valid": false, "message": "nullable value must be [\"boolean\"]" },
         { "valid": false, "message": "nullable value must be [\"boolean\"]" },
         { "valid": false, "message": "nullable value must be [\"boolean\"]" }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown format beside a missing ref",
@@ -6388,7 +6780,8 @@
           "valid": false,
           "message": "can't resolve reference #/missing from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "missing ref beside an invalid pattern",
@@ -6420,7 +6813,8 @@
           "valid": false,
           "message": "can't resolve reference #/missing from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "empty enum beside a missing ref",
@@ -6452,7 +6846,8 @@
           "valid": false,
           "message": "can't resolve reference #/missing from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "id keyword beside a missing ref",
@@ -6484,7 +6879,8 @@
           "valid": false,
           "message": "NOT SUPPORTED: keyword \"id\", use \"$id\" for schema ID"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "mistyped extra keyword beside a missing ref",
@@ -6516,7 +6912,8 @@
           "valid": false,
           "message": "can't resolve reference #/missing from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "mistyped extra keyword beside an unknown keyword under items",
@@ -6536,7 +6933,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": false, "message": "hidden value must be [\"boolean\"]" }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unevaluatedProperties beside additionalProperties",
@@ -6550,7 +6948,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unevaluatedProperties alone",
@@ -6576,7 +6975,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unevaluatedItems beside items",
@@ -6590,7 +6990,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unevaluatedItems alone",
@@ -6616,7 +7017,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "contains that accepts everything with minContains zero",
@@ -6639,7 +7041,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "then alone with an unknown keyword",
@@ -6662,7 +7065,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword under if",
@@ -6676,7 +7080,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword under if beside a then that accepts everything",
@@ -6686,7 +7091,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "empty prefixItems",
@@ -6723,7 +7129,11 @@
           "valid": false,
           "message": "schema is invalid: data/prefixItems must NOT have fewer than 1 items"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/prefixItems must NOT have fewer than 1 items"
+      }
     },
     {
       "name": "required with several duplicates",
@@ -6759,7 +7169,11 @@
           "valid": false,
           "message": "schema is invalid: data/required must NOT have duplicate items (items ## 3 and 2 are identical)"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/required must NOT have duplicate items (items ## 3 and 2 are identical)"
+      }
     },
     {
       "name": "duplicate among three types",
@@ -6791,7 +7205,11 @@
           "valid": false,
           "message": "schema is invalid: data/type must be equal to one of the allowed values, data/type must NOT have duplicate items (items ## 0 and 2 are identical), data/type must match a schema in anyOf"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/type must be equal to one of the allowed values, data/type must NOT have duplicate items (items ## 0 and 2 are identical), data/type must match a schema in anyOf"
+      }
     },
     {
       "name": "strictTypes error at a property named with a dollar sign",
@@ -6817,7 +7235,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "dependencies and dependentRequired naming undefined properties",
@@ -6831,7 +7250,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "type beside a $ref to another type",
@@ -6845,7 +7265,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$ref beside an annotation",
@@ -6872,7 +7293,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$ref beside an unknown keyword",
@@ -6890,7 +7312,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$ref \"#/\" at the root",
@@ -6900,7 +7323,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$ref \"#\" inside a nested $id",
@@ -6919,7 +7343,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$ref to a boolean schema",
@@ -6936,7 +7361,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$ref to an array",
@@ -6954,7 +7380,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$ref to a number",
@@ -6968,7 +7395,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$ref into enum",
@@ -6995,7 +7423,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$ref into const",
@@ -7013,7 +7442,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$ref into examples",
@@ -7027,7 +7457,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$ref to an $id inside const",
@@ -7065,7 +7496,8 @@
           "valid": false,
           "message": "can't resolve reference https://example.com/x from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$ref to an $id inside default",
@@ -7101,7 +7533,8 @@
           "valid": false,
           "message": "can't resolve reference https://example.com/x from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$ref to an $id inside examples",
@@ -7137,7 +7570,8 @@
           "valid": false,
           "message": "can't resolve reference https://example.com/x from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$ref to an $id inside contentSchema",
@@ -7159,7 +7593,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$ref to an $id inside prefixItems",
@@ -7204,7 +7639,8 @@
           "valid": false,
           "message": "can't resolve reference https://example.com/x from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$ref to an $id inside dependentSchemas",
@@ -7220,7 +7656,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$ref to an $id inside unevaluatedProperties",
@@ -7237,7 +7674,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$ref to an $id inside if",
@@ -7252,7 +7690,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$ref inside an $id under prefixItems",
@@ -7296,7 +7735,8 @@
           "valid": false,
           "message": "can't resolve reference #/$defs/s from id https://example.com/x"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "the same $id inside enum and $defs",
@@ -7312,7 +7752,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "the same $id inside items and $defs",
@@ -7350,7 +7791,8 @@
           "valid": false,
           "message": "reference \"https://example.com/x\" resolves to more than one schema"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$ref to an anchor inside enum",
@@ -7380,7 +7822,8 @@
           "message": "can't resolve reference #node from id #"
         },
         { "valid": false, "message": "can't resolve reference #node from id #" }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$ref to an anchor at the root",
@@ -7410,7 +7853,8 @@
           "message": "can't resolve reference #node from id #"
         },
         { "valid": false, "message": "can't resolve reference #node from id #" }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$ref to a $dynamicAnchor",
@@ -7424,7 +7868,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$ref to a $dynamicAnchor in another resource",
@@ -7463,7 +7908,8 @@
           "message": "can't resolve reference #node from id #"
         },
         { "valid": false, "message": "can't resolve reference #node from id #" }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$dynamicRef \"#\"",
@@ -7476,7 +7922,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$dynamicRef with a pointer",
@@ -7490,7 +7937,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$recursiveRef without an anchor",
@@ -7503,7 +7951,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$recursiveRef that is not \"#\"",
@@ -7516,7 +7965,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$dynamicAnchor at the root with a strictTypes error",
@@ -7539,7 +7989,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$dynamicAnchor on a property with a strictTypes error",
@@ -7567,7 +8018,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$dynamicAnchor on a referenced schema with a strictTypes error",
@@ -7596,7 +8048,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$dynamicAnchor on an allOf branch that needs the type of its parent",
@@ -7622,7 +8075,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$dynamicAnchor on an allOf branch that needs the type of its parent, under a root $id",
@@ -7649,7 +8103,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$dynamicAnchor on an allOf branch with a type its parent does not allow",
@@ -7675,7 +8130,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$dynamicAnchor on an allOf branch that requires a property of its parent",
@@ -7704,7 +8160,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "$dynamicAnchor on a schema referenced twice",
@@ -7736,7 +8193,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "nested $dynamicAnchor schemas",
@@ -7761,7 +8219,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "strictTypes error at a ref target that holds a ref",
@@ -7790,7 +8249,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "strictTypes error at a ref target that holds a ref, under a root $id",
@@ -7820,7 +8280,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "strictTypes error inside a ref target that holds a ref",
@@ -7853,7 +8314,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "strictTypes error inside a ref target that holds a ref, under a root $id",
@@ -7887,7 +8349,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "strictRequired error at a ref target that holds a ref",
@@ -7916,7 +8379,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "ref target that holds a ref and needs the type of the referring schema",
@@ -7943,7 +8407,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "required key defined by a ref target that holds a ref",
@@ -7978,7 +8443,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "required key defined by the root through a $ref",
@@ -8007,7 +8473,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "strictTypes error at a ref target under a root $id",
@@ -8035,7 +8502,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "strictTypes error inside a ref target under a root $id",
@@ -8068,7 +8536,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "strictTypes error at a ref target with its own $id",
@@ -8096,7 +8565,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "strictTypes error inside a ref target with its own $id",
@@ -8130,7 +8600,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "strictTypes error inside a ref target with its own $id that holds a ref",
@@ -8165,7 +8636,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "strictTypes error inside a property with its own $id",
@@ -8198,7 +8670,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "strictTypes error inside a property with its own $id, without a root $id",
@@ -8230,7 +8703,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "keyword from the options beside an unresolved $ref",
@@ -8270,7 +8744,8 @@
           "valid": false,
           "message": "can't resolve reference #/missing from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword beside an unresolved $ref",
@@ -8310,7 +8785,8 @@
           "valid": false,
           "message": "can't resolve reference #/missing from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "undefined required property beside an unresolved $ref",
@@ -8349,7 +8825,8 @@
           "valid": false,
           "message": "can't resolve reference #/missing from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "properties without type beside an unresolved $ref",
@@ -8387,7 +8864,8 @@
           "valid": false,
           "message": "can't resolve reference #/missing from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword beside an invalid pattern",
@@ -8427,7 +8905,8 @@
           "valid": false,
           "message": "Invalid regular expression: /(/u: Unterminated group"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "keyword from the options, alone",
@@ -8452,7 +8931,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword, alone",
@@ -8480,7 +8960,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "undefined required property, alone",
@@ -8507,7 +8988,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "properties without type, alone",
@@ -8533,7 +9015,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword beside a $ref that resolves",
@@ -8561,7 +9044,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown format beside an unresolved $ref",
@@ -8599,7 +9083,8 @@
           "valid": false,
           "message": "can't resolve reference #/missing from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "union type beside an unresolved $ref",
@@ -8637,7 +9122,8 @@
           "valid": false,
           "message": "can't resolve reference #/missing from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "open tuple beside an unresolved $ref",
@@ -8675,7 +9161,8 @@
           "valid": false,
           "message": "can't resolve reference #/missing from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "if without then beside an unresolved $ref",
@@ -8711,7 +9198,8 @@
           "valid": false,
           "message": "can't resolve reference #/missing from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "minContains without contains beside an invalid pattern",
@@ -8749,7 +9237,8 @@
           "valid": false,
           "message": "Invalid regular expression: /(/u: Unterminated group"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "property matching a pattern beside an unresolved $ref",
@@ -8788,7 +9277,8 @@
           "valid": false,
           "message": "can't resolve reference #/missing from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword above a nested unresolved $ref",
@@ -8831,7 +9321,8 @@
           "valid": false,
           "message": "can't resolve reference #/$defs/none from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword in a nested schema above an unresolved $ref",
@@ -8872,7 +9363,8 @@
           "valid": false,
           "message": "can't resolve reference #/missing from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword beside an unresolved $ref inside a referenced $defs schema",
@@ -8914,7 +9406,8 @@
           "valid": false,
           "message": "can't resolve reference #/missing from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword beside an invalid pattern inside a referenced $defs schema",
@@ -8956,7 +9449,8 @@
           "valid": false,
           "message": "Invalid regular expression: /(/u: Unterminated group"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unresolved $ref inside a $defs schema that nothing references",
@@ -8988,7 +9482,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "invalid pattern inside a $defs schema that nothing references",
@@ -9015,7 +9510,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword beside an invalid patternProperties pattern",
@@ -9051,7 +9547,8 @@
           "valid": false,
           "message": "Invalid regular expression: /(/u: Unterminated group"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword beside an unresolved $ref in a combinator",
@@ -9090,7 +9587,8 @@
           "valid": false,
           "message": "can't resolve reference #/missing from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "strictTypes error beside an unresolved $ref",
@@ -9126,7 +9624,8 @@
           "valid": false,
           "message": "can't resolve reference #/missing from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword beside a meta-schema error",
@@ -9162,7 +9661,11 @@
           "valid": false,
           "message": "schema is invalid: data/properties/a/type must be equal to one of the allowed values, data/properties/a/type must be array, data/properties/a/type must match a schema in anyOf"
         }
-      ]
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/properties/a/type must be equal to one of the allowed values, data/properties/a/type must be array, data/properties/a/type must match a schema in anyOf"
+      }
     },
     {
       "name": "unknown keyword beside an unresolved anchor",
@@ -9195,7 +9698,8 @@
           "message": "can't resolve reference #none from id #"
         },
         { "valid": false, "message": "can't resolve reference #none from id #" }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unknown keyword beside a $ref to another document",
@@ -9231,7 +9735,8 @@
           "valid": false,
           "message": "can't resolve reference https://example.com/other from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "schema with only an unknown keyword",
@@ -9254,7 +9759,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "unresolved $ref beside only an unknown keyword",
@@ -9286,7 +9792,214 @@
           "valid": false,
           "message": "can't resolve reference #/missing from id #"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "invalid $anchor in a definition",
+      "schema": { "$defs": { "child": { "$anchor": "not valid" } } },
+      "expected": [
+        { "valid": false, "message": "invalid anchor \"not valid\"" },
+        { "valid": false, "message": "invalid anchor \"not valid\"" },
+        { "valid": false, "message": "invalid anchor \"not valid\"" }
+      ],
+      "expectedNonStrict": [
+        { "valid": false, "message": "invalid anchor \"not valid\"" },
+        { "valid": false, "message": "invalid anchor \"not valid\"" },
+        { "valid": false, "message": "invalid anchor \"not valid\"" }
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/$defs/child/$anchor must match pattern \"^[A-Za-z_][-A-Za-z0-9._]*$\""
+      }
+    },
+    {
+      "name": "invalid type beside a duplicate $id",
+      "schema": {
+        "type": "nope",
+        "$defs": {
+          "first": { "$id": "urn:shared" },
+          "second": { "$id": "urn:shared" }
+        }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "reference \"urn:shared\" resolves to more than one schema"
+        },
+        {
+          "valid": false,
+          "message": "reference \"urn:shared\" resolves to more than one schema"
+        },
+        {
+          "valid": false,
+          "message": "reference \"urn:shared\" resolves to more than one schema"
+        }
+      ],
+      "expectedNonStrict": [
+        {
+          "valid": false,
+          "message": "reference \"urn:shared\" resolves to more than one schema"
+        },
+        {
+          "valid": false,
+          "message": "reference \"urn:shared\" resolves to more than one schema"
+        },
+        {
+          "valid": false,
+          "message": "reference \"urn:shared\" resolves to more than one schema"
+        }
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/type must be equal to one of the allowed values, data/type must be array, data/type must match a schema in anyOf"
+      }
+    },
+    {
+      "name": "duplicate $id in a valid schema",
+      "schema": {
+        "$defs": {
+          "first": { "$id": "urn:shared" },
+          "second": { "$id": "urn:shared" }
+        }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "reference \"urn:shared\" resolves to more than one schema"
+        },
+        {
+          "valid": false,
+          "message": "reference \"urn:shared\" resolves to more than one schema"
+        },
+        {
+          "valid": false,
+          "message": "reference \"urn:shared\" resolves to more than one schema"
+        }
+      ],
+      "expectedNonStrict": [
+        {
+          "valid": false,
+          "message": "reference \"urn:shared\" resolves to more than one schema"
+        },
+        {
+          "valid": false,
+          "message": "reference \"urn:shared\" resolves to more than one schema"
+        },
+        {
+          "valid": false,
+          "message": "reference \"urn:shared\" resolves to more than one schema"
+        }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "$ref to another document",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "https://example.com/other" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "can't resolve reference https://example.com/other from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference https://example.com/other from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference https://example.com/other from id #"
+        }
+      ],
+      "expectedNonStrict": [
+        {
+          "valid": false,
+          "message": "can't resolve reference https://example.com/other from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference https://example.com/other from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference https://example.com/other from id #"
+        }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "pattern that is not a regular expression",
+      "schema": { "type": "string", "pattern": "(" },
+      "expected": [
+        {
+          "valid": false,
+          "message": "Invalid regular expression: /(/u: Unterminated group"
+        },
+        {
+          "valid": false,
+          "message": "Invalid regular expression: /(/u: Unterminated group"
+        },
+        {
+          "valid": false,
+          "message": "Invalid regular expression: /(/u: Unterminated group"
+        }
+      ],
+      "expectedNonStrict": [
+        {
+          "valid": false,
+          "message": "Invalid regular expression: /(/u: Unterminated group"
+        },
+        {
+          "valid": false,
+          "message": "Invalid regular expression: /(/u: Unterminated group"
+        },
+        {
+          "valid": false,
+          "message": "Invalid regular expression: /(/u: Unterminated group"
+        }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "nested keyword of the wrong type",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "type": "string", "minLength": "1" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/properties/a/minLength must be integer"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/properties/a/minLength must be integer"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/properties/a/minLength must be integer"
+        }
+      ],
+      "expectedNonStrict": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/properties/a/minLength must be integer"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/properties/a/minLength must be integer"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/properties/a/minLength must be integer"
+        }
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/properties/a/minLength must be integer"
+      }
     },
     {
       "name": "order form",
@@ -9395,7 +10108,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": true }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "order form with a mistyped extra keyword",
@@ -9505,7 +10219,8 @@
         { "valid": true },
         { "valid": true },
         { "valid": false, "message": "hidden value must be [\"boolean\"]" }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     },
     {
       "name": "order form with a missing definition",
@@ -9616,7 +10331,8 @@
           "valid": false,
           "message": "can't resolve reference #/$defs/address from id https://example.com/order-form"
         }
-      ]
+      ],
+      "expectedMetaSchema": { "valid": true }
     }
   ]
 }

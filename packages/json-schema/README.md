@@ -183,6 +183,23 @@ checkSchema({ tpye: 'number', properties: { a: { $ref: '#/missing' } } });
 
 It takes the same options. A keyword from `keywords` that has a type must still have a value of that type.
 
+### Checking a schema against the meta-schema only
+
+`checkMetaSchema` checks a schema against the draft 2020-12 meta-schema and nothing else, as Ajv's `validateSchema` does. It resolves and compiles nothing, so a `$ref` that leads nowhere or a `pattern` that is not a regular expression passes. It takes no options and returns `null` or an error of kind `'schema'`:
+
+```js
+import { checkMetaSchema } from '@cfworker/json-schema';
+
+checkMetaSchema({ type: 'string', $ref: '#/missing' }); // null
+
+checkMetaSchema({ type: 'text' });
+// {
+//   kind: 'schema',
+//   message: 'schema is invalid: data/type must be equal to one of the allowed values',
+//   path: '#/type'
+// }
+```
+
 The known keywords and formats are exported as `strictKeywords` and `strictFormats`. They are the ones Ajv knows, which differ from the ones this library evaluates:
 
 - `$anchor` is not known. Add it with `keywords: { $anchor: true }`; references to the anchor are then resolved.
