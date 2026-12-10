@@ -554,5 +554,81 @@ export const groups = [
         { required: ['constructor', 'valueOf'] }
       ]
     ])
+  },
+  {
+    name: 'format limits',
+    instances: [
+      '2020-01-01',
+      '2020-06-15',
+      '2020-12-31',
+      '2019-12-31',
+      '2021-01-01',
+      '2020-13-01',
+      '12:00:00Z',
+      '11:59:59Z',
+      '12:00:01Z',
+      '12:00:00+01:00',
+      '13:00:00+01:00',
+      '12:00:00',
+      '11:00:00',
+      '13:00:00.5',
+      '12:00:00+0100',
+      '2020-06-15T12:00:00Z',
+      '2020-06-15T11:59:59Z',
+      '2020-06-15T12:00:01Z',
+      '2020-06-15T13:00:00+01:00',
+      '2020-06-15T12:00:00+0100',
+      '2020-06-15 12:00:00Z',
+      '2020-06-15T12:00:00',
+      '2020-06-14T12:00:00',
+      '2020-06-16T12:00:00',
+      '2020-06-15t12:00:00z',
+      'abc',
+      '',
+      1,
+      null
+    ],
+    cases: Object.fromEntries(
+      [
+        ['date', '2020-06-15'],
+        ['date', 'abc'],
+        ['time', '12:00:00Z'],
+        ['time', '12:00:00+01:00'],
+        ['time', '12:00:00'],
+        ['date-time', '2020-06-15T12:00:00Z'],
+        ['date-time', '2020-06-15T12:00:00'],
+        ['iso-time', '12:00:00'],
+        ['iso-time', '12:00:00Z'],
+        ['iso-date-time', '2020-06-15T12:00:00'],
+        ['iso-date-time', '2020-06-15T12:00:00Z'],
+        ['unknown-format', '2020-06-15'],
+        ['password', 'b']
+      ]
+        .flatMap(([format, limit]) =>
+          [
+            'formatMinimum',
+            'formatMaximum',
+            'formatExclusiveMinimum',
+            'formatExclusiveMaximum'
+          ].map(keyword => [
+            `${keyword} "${limit}" on ${format}`,
+            { format, [keyword]: limit }
+          ])
+        )
+        .concat([
+          [
+            'formatMinimum and formatMaximum on date',
+            {
+              format: 'date',
+              formatMinimum: '2020-01-01',
+              formatMaximum: '2020-12-31'
+            }
+          ],
+          [
+            'formatMinimum on a typed date',
+            { type: 'string', format: 'date', formatMinimum: '2020-06-15' }
+          ]
+        ])
+    )
   }
 ];

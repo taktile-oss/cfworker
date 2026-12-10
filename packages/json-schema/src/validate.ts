@@ -1,6 +1,6 @@
 import { deepCompareStrict } from './deep-compare-strict.js';
 import { dereference } from './dereference.js';
-import { ajvFormats } from './format-ajv.js';
+import { ajvFormatLimits, ajvFormats } from './format-ajv.js';
 import { format } from './format.js';
 import { decodeURIComponentTotal, encodePointer } from './pointer.js';
 import {
@@ -1740,6 +1740,26 @@ function validateSchema(
         keywordLocation: `${schemaLocation}/format`,
         error: `String does not match format "${$format}".`
       });
+    }
+    const compare =
+      ajvFormatKeyword && typeof $format === 'string'
+        ? ajvFormats[$format]?.compare
+        : undefined;
+    if (compare) {
+      for (const keyword in ajvFormatLimits) {
+        const limit = schema[keyword];
+        if (
+          typeof limit === 'string' &&
+          !ajvFormatLimits[keyword]!(compare(instance, limit) as number)
+        ) {
+          errors.push({
+            instanceLocation,
+            keyword,
+            keywordLocation: `${schemaLocation}/${keyword}`,
+            error: `String is outside the limit of ${keyword} "${limit}".`
+          });
+        }
+      }
     }
   }
 

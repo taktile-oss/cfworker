@@ -111,8 +111,9 @@ export interface ValidatorOptions {
    *   with a `urn:uuid:` prefix, a host name with a trailing dot and a
    *   regular expression that is only valid without the `u` flag. It also
    *   checks `iso-time`, `iso-date-time` and `byte`, and the numbers of
-   *   `int32` and `int64`. The keywords `formatMinimum` and `formatMaximum`
-   *   of ajv-formats are not evaluated.
+   *   `int32` and `int64`, and evaluates the keywords `formatMinimum`,
+   *   `formatMaximum`, `formatExclusiveMinimum` and `formatExclusiveMaximum`
+   *   of ajv-formats for the date and time formats.
    */
   formats?: 'specification' | 'ajv';
   /**
