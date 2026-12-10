@@ -11,6 +11,10 @@ import prettier from 'prettier';
 import { cases, instances } from './cases.mjs';
 import { groups } from './value-cases.mjs';
 
+// ajv-formats orders a time without an offset in the local time zone. The
+// tests run in UTC.
+process.env.TZ = 'UTC';
+
 const require = createRequire(import.meta.url);
 const target = fileURLToPath(new URL('./fixtures.json', import.meta.url));
 

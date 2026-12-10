@@ -10,6 +10,11 @@
 export interface AjvFormat {
   type: 'string' | 'number';
   validate: (value: any) => boolean;
+  /**
+   * The order of two values, for `formatMinimum` and the like: negative,
+   * zero or positive, or `undefined` when the two cannot be compared.
+   */
+  compare?: (a: string, b: string) => number | undefined;
 }
 
 function isLeapYear(year: number): boolean {
@@ -101,21 +106,80 @@ function regex(str: string): boolean {
   }
 }
 
-function string(check: RegExp | ((value: string) => boolean)): AjvFormat {
+function string(
+  check: RegExp | ((value: string) => boolean),
+  compare?: AjvFormat['compare']
+): AjvFormat {
   return {
     type: 'string',
-    validate: typeof check === 'function' ? check : value => check.test(value)
+    validate: typeof check === 'function' ? check : value => check.test(value),
+    ...(compare && { compare })
   };
 }
+
+function compareDate(d1: string, d2: string): number | undefined {
+  if (!(d1 && d2)) return undefined;
+  if (d1 > d2) return 1;
+  if (d1 < d2) return -1;
+  return 0;
+}
+
+function compareTime(s1: string, s2: string): number | undefined {
+  if (!(s1 && s2)) return undefined;
+  const t1 = new Date('2020-01-01T' + s1).valueOf();
+  const t2 = new Date('2020-01-01T' + s2).valueOf();
+  if (!(t1 && t2)) return undefined;
+  return t1 - t2;
+}
+
+function compareIsoTime(t1: string, t2: string): number | undefined {
+  if (!(t1 && t2)) return undefined;
+  const a1 = TIME.exec(t1);
+  const a2 = TIME.exec(t2);
+  if (!(a1 && a2)) return undefined;
+  t1 = a1[1]! + a1[2]! + a1[3]!;
+  t2 = a2[1]! + a2[2]! + a2[3]!;
+  if (t1 > t2) return 1;
+  if (t1 < t2) return -1;
+  return 0;
+}
+
+function compareDateTime(dt1: string, dt2: string): number | undefined {
+  if (!(dt1 && dt2)) return undefined;
+  const d1 = new Date(dt1).valueOf();
+  const d2 = new Date(dt2).valueOf();
+  if (!(d1 && d2)) return undefined;
+  return d1 - d2;
+}
+
+function compareIsoDateTime(dt1: string, dt2: string): number | undefined {
+  if (!(dt1 && dt2)) return undefined;
+  const [d1, t1] = dt1.split(DATE_TIME_SEPARATOR);
+  const [d2, t2] = dt2.split(DATE_TIME_SEPARATOR);
+  const res = compareDate(d1!, d2!);
+  if (res === undefined) return undefined;
+  return res || compareTime(t1!, t2!);
+}
+
+/**
+ * The limit keywords of ajv-formats. Each gives the test that the order of
+ * the value and the limit must pass.
+ */
+export const ajvFormatLimits: Record<string, (order: number) => boolean> = {
+  formatMaximum: order => !(order > 0),
+  formatMinimum: order => !(order < 0),
+  formatExclusiveMaximum: order => !(order >= 0),
+  formatExclusiveMinimum: order => !(order <= 0)
+};
 
 const anything = () => true;
 
 export const ajvFormats: Record<string, AjvFormat> = {
-  date: string(date),
-  time: string(getTime(true)),
-  'date-time': string(getDateTime(true)),
-  'iso-time': string(getTime(false)),
-  'iso-date-time': string(getDateTime(false)),
+  date: string(date, compareDate),
+  time: string(getTime(true), compareTime),
+  'date-time': string(getDateTime(true), compareDateTime),
+  'iso-time': string(getTime(false), compareIsoTime),
+  'iso-date-time': string(getDateTime(false), compareIsoDateTime),
   duration: string(
     /^P(?!$)((\d+Y)?(\d+M)?(\d+D)?(T(?=\d)(\d+H)?(\d+M)?(\d+S)?)?|(\d+W)?)$/
   ),

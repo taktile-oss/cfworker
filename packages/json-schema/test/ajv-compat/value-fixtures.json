@@ -1536,6 +1536,404 @@
           "expected": "TTTTTTTTTTTTTTT"
         }
       ]
+    },
+    {
+      "name": "format limits",
+      "instances": [
+        "2020-01-01",
+        "2020-06-15",
+        "2020-12-31",
+        "2019-12-31",
+        "2021-01-01",
+        "2020-13-01",
+        "12:00:00Z",
+        "11:59:59Z",
+        "12:00:01Z",
+        "12:00:00+01:00",
+        "13:00:00+01:00",
+        "12:00:00",
+        "11:00:00",
+        "13:00:00.5",
+        "12:00:00+0100",
+        "2020-06-15T12:00:00Z",
+        "2020-06-15T11:59:59Z",
+        "2020-06-15T12:00:01Z",
+        "2020-06-15T13:00:00+01:00",
+        "2020-06-15T12:00:00+0100",
+        "2020-06-15 12:00:00Z",
+        "2020-06-15T12:00:00",
+        "2020-06-14T12:00:00",
+        "2020-06-16T12:00:00",
+        "2020-06-15t12:00:00z",
+        "abc",
+        "",
+        1,
+        null
+      ],
+      "cases": [
+        {
+          "name": "formatMinimum \"2020-06-15\" on date",
+          "schema": { "format": "date", "formatMinimum": "2020-06-15" },
+          "expected": "FTTFTFFFFFFFFFFFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatMaximum \"2020-06-15\" on date",
+          "schema": { "format": "date", "formatMaximum": "2020-06-15" },
+          "expected": "TTFTFFFFFFFFFFFFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatExclusiveMinimum \"2020-06-15\" on date",
+          "schema": {
+            "format": "date",
+            "formatExclusiveMinimum": "2020-06-15"
+          },
+          "expected": "FFTFTFFFFFFFFFFFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatExclusiveMaximum \"2020-06-15\" on date",
+          "schema": {
+            "format": "date",
+            "formatExclusiveMaximum": "2020-06-15"
+          },
+          "expected": "TFFTFFFFFFFFFFFFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatMinimum \"abc\" on date",
+          "schema": { "format": "date", "formatMinimum": "abc" },
+          "expected": "FFFFFFFFFFFFFFFFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatMaximum \"abc\" on date",
+          "schema": { "format": "date", "formatMaximum": "abc" },
+          "expected": "TTTTTFFFFFFFFFFFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatExclusiveMinimum \"abc\" on date",
+          "schema": { "format": "date", "formatExclusiveMinimum": "abc" },
+          "expected": "FFFFFFFFFFFFFFFFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatExclusiveMaximum \"abc\" on date",
+          "schema": { "format": "date", "formatExclusiveMaximum": "abc" },
+          "expected": "TTTTTFFFFFFFFFFFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatMinimum \"12:00:00Z\" on time",
+          "schema": { "format": "time", "formatMinimum": "12:00:00Z" },
+          "expected": "FFFFFFTFTFTFFFFFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatMaximum \"12:00:00Z\" on time",
+          "schema": { "format": "time", "formatMaximum": "12:00:00Z" },
+          "expected": "FFFFFFTTFTTFFFTFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatExclusiveMinimum \"12:00:00Z\" on time",
+          "schema": { "format": "time", "formatExclusiveMinimum": "12:00:00Z" },
+          "expected": "FFFFFFFFTFFFFFFFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatExclusiveMaximum \"12:00:00Z\" on time",
+          "schema": { "format": "time", "formatExclusiveMaximum": "12:00:00Z" },
+          "expected": "FFFFFFFTFTFFFFTFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatMinimum \"12:00:00+01:00\" on time",
+          "schema": { "format": "time", "formatMinimum": "12:00:00+01:00" },
+          "expected": "FFFFFFTTTTTFFFTFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatMaximum \"12:00:00+01:00\" on time",
+          "schema": { "format": "time", "formatMaximum": "12:00:00+01:00" },
+          "expected": "FFFFFFFFFTFFFFTFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatExclusiveMinimum \"12:00:00+01:00\" on time",
+          "schema": {
+            "format": "time",
+            "formatExclusiveMinimum": "12:00:00+01:00"
+          },
+          "expected": "FFFFFFTTTFTFFFFFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatExclusiveMaximum \"12:00:00+01:00\" on time",
+          "schema": {
+            "format": "time",
+            "formatExclusiveMaximum": "12:00:00+01:00"
+          },
+          "expected": "FFFFFFFFFFFFFFFFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatMinimum \"12:00:00\" on time",
+          "schema": { "format": "time", "formatMinimum": "12:00:00" },
+          "expected": "FFFFFFTFTFTFFFFFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatMaximum \"12:00:00\" on time",
+          "schema": { "format": "time", "formatMaximum": "12:00:00" },
+          "expected": "FFFFFFTTFTTFFFTFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatExclusiveMinimum \"12:00:00\" on time",
+          "schema": { "format": "time", "formatExclusiveMinimum": "12:00:00" },
+          "expected": "FFFFFFFFTFFFFFFFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatExclusiveMaximum \"12:00:00\" on time",
+          "schema": { "format": "time", "formatExclusiveMaximum": "12:00:00" },
+          "expected": "FFFFFFFTFTFFFFTFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatMinimum \"2020-06-15T12:00:00Z\" on date-time",
+          "schema": {
+            "format": "date-time",
+            "formatMinimum": "2020-06-15T12:00:00Z"
+          },
+          "expected": "FFFFFFFFFFFFFFFTFTTFTFFFTFFTT"
+        },
+        {
+          "name": "formatMaximum \"2020-06-15T12:00:00Z\" on date-time",
+          "schema": {
+            "format": "date-time",
+            "formatMaximum": "2020-06-15T12:00:00Z"
+          },
+          "expected": "FFFFFFFFFFFFFFFTTFTTTFFFTFFTT"
+        },
+        {
+          "name": "formatExclusiveMinimum \"2020-06-15T12:00:00Z\" on date-time",
+          "schema": {
+            "format": "date-time",
+            "formatExclusiveMinimum": "2020-06-15T12:00:00Z"
+          },
+          "expected": "FFFFFFFFFFFFFFFFFTFFFFFFFFFTT"
+        },
+        {
+          "name": "formatExclusiveMaximum \"2020-06-15T12:00:00Z\" on date-time",
+          "schema": {
+            "format": "date-time",
+            "formatExclusiveMaximum": "2020-06-15T12:00:00Z"
+          },
+          "expected": "FFFFFFFFFFFFFFFFTFFTFFFFFFFTT"
+        },
+        {
+          "name": "formatMinimum \"2020-06-15T12:00:00\" on date-time",
+          "schema": {
+            "format": "date-time",
+            "formatMinimum": "2020-06-15T12:00:00"
+          },
+          "expected": "FFFFFFFFFFFFFFFTFTTFTFFFTFFTT"
+        },
+        {
+          "name": "formatMaximum \"2020-06-15T12:00:00\" on date-time",
+          "schema": {
+            "format": "date-time",
+            "formatMaximum": "2020-06-15T12:00:00"
+          },
+          "expected": "FFFFFFFFFFFFFFFTTFTTTFFFTFFTT"
+        },
+        {
+          "name": "formatExclusiveMinimum \"2020-06-15T12:00:00\" on date-time",
+          "schema": {
+            "format": "date-time",
+            "formatExclusiveMinimum": "2020-06-15T12:00:00"
+          },
+          "expected": "FFFFFFFFFFFFFFFFFTFFFFFFFFFTT"
+        },
+        {
+          "name": "formatExclusiveMaximum \"2020-06-15T12:00:00\" on date-time",
+          "schema": {
+            "format": "date-time",
+            "formatExclusiveMaximum": "2020-06-15T12:00:00"
+          },
+          "expected": "FFFFFFFFFFFFFFFFTFFTFFFFFFFTT"
+        },
+        {
+          "name": "formatMinimum \"12:00:00\" on iso-time",
+          "schema": { "format": "iso-time", "formatMinimum": "12:00:00" },
+          "expected": "FFFFFFTFTTTTFTTFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatMaximum \"12:00:00\" on iso-time",
+          "schema": { "format": "iso-time", "formatMaximum": "12:00:00" },
+          "expected": "FFFFFFTTFTFTTFTFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatExclusiveMinimum \"12:00:00\" on iso-time",
+          "schema": {
+            "format": "iso-time",
+            "formatExclusiveMinimum": "12:00:00"
+          },
+          "expected": "FFFFFFFFTFTFFTFFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatExclusiveMaximum \"12:00:00\" on iso-time",
+          "schema": {
+            "format": "iso-time",
+            "formatExclusiveMaximum": "12:00:00"
+          },
+          "expected": "FFFFFFFTFFFFTFFFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatMinimum \"12:00:00Z\" on iso-time",
+          "schema": { "format": "iso-time", "formatMinimum": "12:00:00Z" },
+          "expected": "FFFFFFTFTTTTFTTFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatMaximum \"12:00:00Z\" on iso-time",
+          "schema": { "format": "iso-time", "formatMaximum": "12:00:00Z" },
+          "expected": "FFFFFFTTFTFTTFTFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatExclusiveMinimum \"12:00:00Z\" on iso-time",
+          "schema": {
+            "format": "iso-time",
+            "formatExclusiveMinimum": "12:00:00Z"
+          },
+          "expected": "FFFFFFFFTFTFFTFFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatExclusiveMaximum \"12:00:00Z\" on iso-time",
+          "schema": {
+            "format": "iso-time",
+            "formatExclusiveMaximum": "12:00:00Z"
+          },
+          "expected": "FFFFFFFTFFFFTFFFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatMinimum \"2020-06-15T12:00:00\" on iso-date-time",
+          "schema": {
+            "format": "iso-date-time",
+            "formatMinimum": "2020-06-15T12:00:00"
+          },
+          "expected": "FFFFFFFFFFFFFFFTFTTFTTFTTFFTT"
+        },
+        {
+          "name": "formatMaximum \"2020-06-15T12:00:00\" on iso-date-time",
+          "schema": {
+            "format": "iso-date-time",
+            "formatMaximum": "2020-06-15T12:00:00"
+          },
+          "expected": "FFFFFFFFFFFFFFFTTFTTTTTFTFFTT"
+        },
+        {
+          "name": "formatExclusiveMinimum \"2020-06-15T12:00:00\" on iso-date-time",
+          "schema": {
+            "format": "iso-date-time",
+            "formatExclusiveMinimum": "2020-06-15T12:00:00"
+          },
+          "expected": "FFFFFFFFFFFFFFFFFTFFFFFTFFFTT"
+        },
+        {
+          "name": "formatExclusiveMaximum \"2020-06-15T12:00:00\" on iso-date-time",
+          "schema": {
+            "format": "iso-date-time",
+            "formatExclusiveMaximum": "2020-06-15T12:00:00"
+          },
+          "expected": "FFFFFFFFFFFFFFFFTFFTFFTFFFFTT"
+        },
+        {
+          "name": "formatMinimum \"2020-06-15T12:00:00Z\" on iso-date-time",
+          "schema": {
+            "format": "iso-date-time",
+            "formatMinimum": "2020-06-15T12:00:00Z"
+          },
+          "expected": "FFFFFFFFFFFFFFFTFTTFTTFTTFFTT"
+        },
+        {
+          "name": "formatMaximum \"2020-06-15T12:00:00Z\" on iso-date-time",
+          "schema": {
+            "format": "iso-date-time",
+            "formatMaximum": "2020-06-15T12:00:00Z"
+          },
+          "expected": "FFFFFFFFFFFFFFFTTFTTTTTFTFFTT"
+        },
+        {
+          "name": "formatExclusiveMinimum \"2020-06-15T12:00:00Z\" on iso-date-time",
+          "schema": {
+            "format": "iso-date-time",
+            "formatExclusiveMinimum": "2020-06-15T12:00:00Z"
+          },
+          "expected": "FFFFFFFFFFFFFFFFFTFFFFFTFFFTT"
+        },
+        {
+          "name": "formatExclusiveMaximum \"2020-06-15T12:00:00Z\" on iso-date-time",
+          "schema": {
+            "format": "iso-date-time",
+            "formatExclusiveMaximum": "2020-06-15T12:00:00Z"
+          },
+          "expected": "FFFFFFFFFFFFFFFFTFFTFFTFFFFTT"
+        },
+        {
+          "name": "formatMinimum \"2020-06-15\" on unknown-format",
+          "schema": {
+            "format": "unknown-format",
+            "formatMinimum": "2020-06-15"
+          },
+          "expected": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+        },
+        {
+          "name": "formatMaximum \"2020-06-15\" on unknown-format",
+          "schema": {
+            "format": "unknown-format",
+            "formatMaximum": "2020-06-15"
+          },
+          "expected": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+        },
+        {
+          "name": "formatExclusiveMinimum \"2020-06-15\" on unknown-format",
+          "schema": {
+            "format": "unknown-format",
+            "formatExclusiveMinimum": "2020-06-15"
+          },
+          "expected": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+        },
+        {
+          "name": "formatExclusiveMaximum \"2020-06-15\" on unknown-format",
+          "schema": {
+            "format": "unknown-format",
+            "formatExclusiveMaximum": "2020-06-15"
+          },
+          "expected": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+        },
+        {
+          "name": "formatMinimum \"b\" on password",
+          "schema": { "format": "password", "formatMinimum": "b" },
+          "expected": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+        },
+        {
+          "name": "formatMaximum \"b\" on password",
+          "schema": { "format": "password", "formatMaximum": "b" },
+          "expected": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+        },
+        {
+          "name": "formatExclusiveMinimum \"b\" on password",
+          "schema": { "format": "password", "formatExclusiveMinimum": "b" },
+          "expected": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+        },
+        {
+          "name": "formatExclusiveMaximum \"b\" on password",
+          "schema": { "format": "password", "formatExclusiveMaximum": "b" },
+          "expected": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+        },
+        {
+          "name": "formatMinimum and formatMaximum on date",
+          "schema": {
+            "format": "date",
+            "formatMinimum": "2020-01-01",
+            "formatMaximum": "2020-12-31"
+          },
+          "expected": "TTTFFFFFFFFFFFFFFFFFFFFFFFFTT"
+        },
+        {
+          "name": "formatMinimum on a typed date",
+          "schema": {
+            "type": "string",
+            "format": "date",
+            "formatMinimum": "2020-06-15"
+          },
+          "expected": "FTTFTFFFFFFFFFFFFFFFFFFFFFFFF"
+        }
+      ]
     }
   ]
 }

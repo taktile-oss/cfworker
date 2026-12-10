@@ -249,6 +249,20 @@ describe('Validator options', () => {
       expect(valid({ format: 'int32' }, 'a', options)).to.equal(true);
     });
 
+    it("evaluates the limit keywords of ajv-formats under 'ajv' only", () => {
+      const schema: Schema = { format: 'date', formatMinimum: '2020-06-15' };
+      expect(valid(schema, '2020-01-01')).to.equal(true);
+      expect(valid(schema, '2020-01-01', options)).to.equal(false);
+      expect(valid(schema, '2020-06-15', options)).to.equal(true);
+      expect(
+        valid(
+          { format: 'date', formatExclusiveMinimum: '2020-06-15' },
+          '2020-06-15',
+          options
+        )
+      ).to.equal(false);
+    });
+
     it('is passed on by StrictValidator', () => {
       const schema: Schema = { type: 'string', format: 'time' };
       expect(
