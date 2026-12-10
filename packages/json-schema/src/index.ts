@@ -1,5 +1,6 @@
 export * from './deep-compare-strict.js';
 export * from './dereference.js';
+export * from './format-ajv.js';
 export * from './format.js';
 export * from './pointer.js';
 export * from './strict.js';

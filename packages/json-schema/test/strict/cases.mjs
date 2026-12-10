@@ -1605,6 +1605,102 @@ const malformedUris = {
   }
 };
 
+// References that lead back to themselves through schemas that hold nothing
+// but a `$ref`, and references that only look like it.
+const refCycles = {
+  '$ref cycle between two definitions': {
+    type: 'object',
+    properties: { a: { $ref: '#/$defs/a' } },
+    $defs: { a: { $ref: '#/$defs/b' }, b: { $ref: '#/$defs/a' } }
+  },
+  '$ref cycle between three definitions': {
+    type: 'object',
+    properties: { a: { $ref: '#/$defs/a' } },
+    $defs: {
+      a: { $ref: '#/$defs/b' },
+      b: { $ref: '#/$defs/c' },
+      c: { $ref: '#/$defs/a' }
+    }
+  },
+  '$ref cycle at the root': {
+    $ref: '#/$defs/a',
+    $defs: { a: { $ref: '#/$defs/b' }, b: { $ref: '#/$defs/a' } }
+  },
+  '$ref of a definition to itself': {
+    type: 'object',
+    properties: { a: { $ref: '#/$defs/a' } },
+    $defs: { a: { $ref: '#/$defs/a' } }
+  },
+  '$ref of a definition with a description to itself': {
+    type: 'object',
+    properties: { a: { $ref: '#/$defs/a' } },
+    $defs: { a: { description: 'a', $ref: '#/$defs/a' } }
+  },
+  '$ref of a property to itself': {
+    type: 'object',
+    properties: { a: { $ref: '#/properties/a' } }
+  },
+  '$ref cycle between two properties': {
+    type: 'object',
+    properties: {
+      a: { $ref: '#/properties/b' },
+      b: { $ref: '#/properties/a' }
+    }
+  },
+  '$ref of items to itself': {
+    type: 'array',
+    items: { $ref: '#/items' }
+  },
+  '$ref of a definition to its own $id': {
+    type: 'object',
+    properties: { a: { $ref: 'http://example.com/a' } },
+    $defs: { a: { $id: 'http://example.com/a', $ref: 'http://example.com/a' } }
+  },
+  '$ref cycle through an unknown keyword': {
+    type: 'object',
+    properties: { a: { $ref: '#/x-part' } },
+    'x-part': { $ref: '#/x-part' }
+  },
+  '$ref cycle that nothing refers to': {
+    type: 'object',
+    $defs: { a: { $ref: '#/$defs/b' }, b: { $ref: '#/$defs/a' } }
+  },
+  '$ref cycle through a typed definition': {
+    type: 'object',
+    properties: { a: { $ref: '#/$defs/a' } },
+    $defs: { a: { type: 'object', $ref: '#/$defs/a' } }
+  },
+  '$ref cycle through allOf': {
+    type: 'object',
+    properties: { a: { $ref: '#/$defs/a' } },
+    $defs: { a: { allOf: [{ $ref: '#/$defs/a' }] } }
+  },
+  '$ref cycle through the root': {
+    type: 'object',
+    properties: { a: { $ref: '#/$defs/a' } },
+    $defs: { a: { $ref: '#' } }
+  },
+  '$ref of an anchored definition to itself': {
+    type: 'object',
+    properties: { a: { $ref: '#a' } },
+    $defs: { a: { $anchor: 'a', $ref: '#a' } }
+  },
+  '$ref chain that ends': {
+    type: 'object',
+    properties: { a: { $ref: '#/$defs/a' } },
+    $defs: {
+      a: { $ref: '#/$defs/b' },
+      b: { $ref: '#/$defs/c' },
+      c: { type: 'number' }
+    }
+  },
+  'recursive $ref through properties': {
+    type: 'object',
+    properties: { a: { $ref: '#/$defs/a' } },
+    $defs: { a: { type: 'object', properties: { a: { $ref: '#/$defs/a' } } } }
+  }
+};
+
 export const cases = {
   ...annotations,
   ...keywords,
@@ -1619,6 +1715,7 @@ export const cases = {
   ...metaSchema,
   ...loneSurrogates,
   ...malformedUris,
+  ...refCycles,
   'order form': orderForm,
   'order form with a mistyped extra keyword': { ...orderForm, hidden: 'true' },
   'order form with a missing definition': {

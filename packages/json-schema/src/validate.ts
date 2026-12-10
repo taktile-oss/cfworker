@@ -1,5 +1,6 @@
 import { deepCompareStrict } from './deep-compare-strict.js';
 import { dereference } from './dereference.js';
+import { ajvFormats } from './format-ajv.js';
 import { format } from './format.js';
 import { decodeURIComponentTotal, encodePointer } from './pointer.js';
 import {
@@ -57,6 +58,19 @@ function isMultipleOf(instance: number, divisor: number): boolean {
 }
 
 /**
+ * Ajv's `multipleOf`: the quotient, computed in floating point, is an
+ * integer whose decimal form has no exponent. So 0.3 is not a multiple of
+ * 0.1, and no number is a multiple once the quotient reaches 1e21.
+ */
+function isAjvMultipleOf(instance: number, divisor: number): boolean {
+  if (divisor === 0) {
+    return false;
+  }
+  const quotient = instance / divisor;
+  return quotient === parseInt(quotient as unknown as string);
+}
+
+/**
  * Base URIs of the schema resources on the current evaluation path,
  * outermost first. Draft 2020-12 `$dynamicRef` reads it.
  * https://json-schema.org/draft/2020-12/json-schema-core#section-7.1
@@ -65,6 +79,40 @@ const dynamicScope: string[] = [];
 
 /** Whether `nullable: true` lets a typed schema accept `null`. */
 let nullableKeyword = false;
+
+/** Whether `format` is checked with the formats of ajv-formats. */
+let ajvFormatKeyword = false;
+
+/** Whether `multipleOf` divides in floating point, as Ajv does. */
+let ajvMultipleOf = false;
+
+/** Whether an inherited property counts as present, as in Ajv. */
+let inheritedProperties = false;
+
+/**
+ * Ajv's test for a present property: the value is not `undefined`, so a
+ * member of `Object.prototype`, such as `constructor`, is always present.
+ */
+function hasProperty(instance: object, key: string): boolean {
+  return inheritedProperties
+    ? (instance as Record<string, unknown>)[key] !== undefined
+    : hasOwnProperty(instance, key);
+}
+
+/**
+ * Whether a property that a keyword requires is missing. Ajv's generated
+ * code never reports the property with the empty name as missing, unless
+ * `required` is long enough to be checked in a loop.
+ */
+function isMissing(instance: object, key: string, count = 0): boolean {
+  return (
+    !hasProperty(instance, key) &&
+    !(inheritedProperties && key === '' && count < AJV_LOOP_REQUIRED)
+  );
+}
+
+/** Ajv's default for its `loopRequired` option. */
+const AJV_LOOP_REQUIRED = 200;
 
 /**
  * State of Ajv's `$dynamicRef` resolution, `null` when the specification's
@@ -226,7 +274,13 @@ export function validateWithOptions(
 ): ValidationResult {
   const previousNullable = nullableKeyword;
   const previousDynamic = ajvDynamic;
+  const previousFormat = ajvFormatKeyword;
+  const previousMultipleOf = ajvMultipleOf;
+  const previousInherited = inheritedProperties;
   nullableKeyword = options.nullable === true;
+  ajvFormatKeyword = options.formats === 'ajv';
+  ajvMultipleOf = options.multipleOf === 'ajv';
+  inheritedProperties = options.inheritedProperties === true;
   ajvDynamic =
     options.dynamicRef === 'ajv' && draft === '2020-12'
       ? { anchors: Object.create(null), root: schema, composite: false }
@@ -244,6 +298,9 @@ export function validateWithOptions(
   } finally {
     nullableKeyword = previousNullable;
     ajvDynamic = previousDynamic;
+    ajvFormatKeyword = previousFormat;
+    ajvMultipleOf = previousMultipleOf;
+    inheritedProperties = previousInherited;
   }
 }
 
@@ -985,7 +1042,7 @@ function validateSchema(
   if (instanceType === 'object') {
     if ($required !== undefined) {
       for (const key of $required) {
-        if (!hasOwnProperty(instance, key)) {
+        if (isMissing(instance, key, $required.length)) {
           errors.push({
             instanceLocation,
             keyword: 'required',
@@ -1047,10 +1104,10 @@ function validateSchema(
     if ($dependentRequired !== undefined) {
       const keywordLocation = `${schemaLocation}/dependantRequired`;
       for (const key in $dependentRequired) {
-        if (hasOwnProperty(instance, key)) {
+        if (hasProperty(instance, key)) {
           const required = $dependentRequired[key] as string[];
           for (const dependantKey of required) {
-            if (!hasOwnProperty(instance, dependantKey)) {
+            if (isMissing(instance, dependantKey)) {
               errors.push({
                 instanceLocation,
                 keyword: 'dependentRequired',
@@ -1066,7 +1123,7 @@ function validateSchema(
     if ($dependentSchemas !== undefined) {
       for (const [key, dependentSchema] of Object.entries($dependentSchemas)) {
         const keywordLocation = `${schemaLocation}/dependentSchemas`;
-        if (hasOwnProperty(instance, key)) {
+        if (hasProperty(instance, key)) {
           const result = validate(
             instance,
             dependentSchema,
@@ -1096,11 +1153,15 @@ function validateSchema(
     if ($dependencies !== undefined) {
       const keywordLocation = `${schemaLocation}/dependencies`;
       for (const key in $dependencies) {
-        if (hasOwnProperty(instance, key)) {
+        // Ajv leaves this key out of `dependencies`.
+        if (inheritedProperties && key === '__proto__') {
+          continue;
+        }
+        if (hasProperty(instance, key)) {
           const propsOrSchema = $dependencies[key] as Schema | string[];
           if (Array.isArray(propsOrSchema)) {
             for (const dependantKey of propsOrSchema) {
-              if (!hasOwnProperty(instance, dependantKey)) {
+              if (isMissing(instance, dependantKey)) {
                 errors.push({
                   instanceLocation,
                   keyword: 'dependencies',
@@ -1612,8 +1673,23 @@ function validateSchema(
         });
       }
     }
+    if (ajvFormatKeyword && typeof $format === 'string') {
+      const ajvFormat = ajvFormats[$format];
+      if (ajvFormat?.type === 'number' && !ajvFormat.validate(instance)) {
+        errors.push({
+          instanceLocation,
+          keyword: 'format',
+          keywordLocation: `${schemaLocation}/format`,
+          error: `Number does not match format "${$format}".`
+        });
+      }
+    }
     if ($multipleOf !== undefined) {
-      if (!isMultipleOf(instance, $multipleOf)) {
+      if (
+        ajvMultipleOf
+          ? !isAjvMultipleOf(instance, $multipleOf)
+          : !isMultipleOf(instance, $multipleOf)
+      ) {
         errors.push({
           instanceLocation,
           keyword: 'multipleOf',
@@ -1653,8 +1729,10 @@ function validateSchema(
     }
     if (
       $format !== undefined &&
-      format[$format] &&
-      !format[$format](instance)
+      (ajvFormatKeyword
+        ? ajvFormats[$format]?.type === 'string' &&
+          !ajvFormats[$format].validate(instance)
+        : format[$format] && !format[$format](instance))
     ) {
       errors.push({
         instanceLocation,

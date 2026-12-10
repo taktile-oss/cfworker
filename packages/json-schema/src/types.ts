@@ -101,6 +101,38 @@ export interface ValidatorOptions {
    *   `else` is not evaluated: what has been entered depends on both.
    */
   dynamicRef?: '2020-12' | 'ajv';
+  /**
+   * Which strings and numbers a `format` accepts.
+   *
+   * - `'specification'` (default): the formats of this library, which follow
+   *   the specifications that JSON Schema names.
+   * - `'ajv'`: the formats of ajv-formats 3 in its default mode. It accepts,
+   *   among others, a time offset without a colon (`+0100`, `+01`), a UUID
+   *   with a `urn:uuid:` prefix, a host name with a trailing dot and a
+   *   regular expression that is only valid without the `u` flag. It also
+   *   checks `iso-time`, `iso-date-time` and `byte`, and the numbers of
+   *   `int32` and `int64`. The keywords `formatMinimum` and `formatMaximum`
+   *   of ajv-formats are not evaluated.
+   */
+  formats?: 'specification' | 'ajv';
+  /**
+   * How `multipleOf` divides.
+   *
+   * - `'exact'` (default): in decimal arithmetic, so 0.3 is a multiple of 0.1.
+   * - `'ajv'`: in floating point, as Ajv does without `multipleOfPrecision`.
+   *   0.3 is then not a multiple of 0.1, and a quotient that underflows to 0
+   *   or loses its fraction counts as a multiple.
+   */
+  multipleOf?: 'exact' | 'ajv';
+  /**
+   * Count an inherited property as present for `required`,
+   * `dependentRequired`, `dependentSchemas` and `dependencies`, as Ajv does
+   * without its `ownProperties` option: `{}` then has the property
+   * `constructor`. Like Ajv, these keywords then never report the property
+   * with the empty name as missing. `properties` still reads own properties
+   * only. Default `false`.
+   */
+  inheritedProperties?: boolean;
 }
 
 export interface OutputUnit {

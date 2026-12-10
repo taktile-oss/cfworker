@@ -3,6 +3,7 @@ import { StrictValidator } from '../src/strict.js';
 import { Schema, ValidatorOptions } from '../src/types.js';
 import { Validator } from '../src/validator.js';
 import fixtures from './ajv-compat/fixtures.json';
+import valueFixtures from './ajv-compat/value-fixtures.json';
 
 const instances = fixtures.instances as unknown[];
 const cases = fixtures.cases as {
@@ -170,6 +171,144 @@ describe('Validator options', () => {
       expect(
         new StrictValidator(anchoredInDefs).validate({ child: {} }).valid
       ).to.equal(false);
+    });
+  });
+
+  // The expected verdicts come from Ajv with ajv-formats: see
+  // ./ajv-compat/generate-fixtures.mjs.
+  describe(`formats, multipleOf and inheritedProperties against ajv ${valueFixtures.ajv} with ajv-formats ${valueFixtures.ajvFormats}`, () => {
+    const options: ValidatorOptions = {
+      formats: 'ajv',
+      multipleOf: 'ajv',
+      inheritedProperties: true
+    };
+    for (const group of valueFixtures.groups) {
+      const groupInstances = group.instances as unknown[];
+      for (const { name, schema, expected } of group.cases) {
+        it(`${group.name}: ${name}`, () => {
+          const validator = new Validator(
+            schema as Schema,
+            '2020-12',
+            true,
+            options
+          );
+          const actual = groupInstances
+            .map(instance => (validator.validate(instance).valid ? 'T' : 'F'))
+            .join('');
+          expect(actual).to.equal(expected);
+        });
+      }
+    }
+  });
+
+  describe('formats', () => {
+    const options: ValidatorOptions = { formats: 'ajv' };
+
+    it('follows the specifications by default', () => {
+      const dateTime: Schema = { format: 'date-time' };
+      expect(valid(dateTime, '2020-01-01T12:00:00+01:00')).to.equal(true);
+      expect(valid(dateTime, '2020-01-01T12:00:00+0100')).to.equal(false);
+      expect(
+        valid(dateTime, '2020-01-01T12:00:00+0100', {
+          formats: 'specification'
+        })
+      ).to.equal(false);
+      expect(
+        valid(
+          { format: 'uuid' },
+          'urn:uuid:123e4567-e89b-12d3-a456-426614174000'
+        )
+      ).to.equal(false);
+      expect(valid({ format: 'hostname' }, 'example.com.')).to.equal(false);
+      expect(valid({ format: 'regex' }, 'a/{id}')).to.equal(false);
+      expect(valid({ format: 'int32' }, 1.5)).to.equal(true);
+    });
+
+    it("accepts what ajv-formats accepts under 'ajv'", () => {
+      expect(
+        valid({ format: 'date-time' }, '2020-01-01T12:00:00+0100', options)
+      ).to.equal(true);
+      expect(valid({ format: 'time' }, '12:00:00+01', options)).to.equal(true);
+      expect(
+        valid(
+          { format: 'uuid' },
+          'urn:uuid:123e4567-e89b-12d3-a456-426614174000',
+          options
+        )
+      ).to.equal(true);
+      expect(valid({ format: 'hostname' }, 'example.com.', options)).to.equal(
+        true
+      );
+      expect(valid({ format: 'regex' }, 'a/{id}', options)).to.equal(true);
+    });
+
+    it("checks the number formats of ajv-formats under 'ajv'", () => {
+      expect(valid({ format: 'int32' }, 1.5, options)).to.equal(false);
+      expect(valid({ format: 'int32' }, 2 ** 31, options)).to.equal(false);
+      expect(valid({ format: 'int32' }, 1, options)).to.equal(true);
+      expect(valid({ format: 'int32' }, 'a', options)).to.equal(true);
+    });
+
+    it('is passed on by StrictValidator', () => {
+      const schema: Schema = { type: 'string', format: 'time' };
+      expect(
+        new StrictValidator(schema).validate('12:00:00+01').valid
+      ).to.equal(false);
+      expect(
+        new StrictValidator(schema, {}, true, options).validate('12:00:00+01')
+          .valid
+      ).to.equal(true);
+    });
+  });
+
+  describe('multipleOf', () => {
+    it('divides exactly by default', () => {
+      expect(valid({ multipleOf: 0.1 }, 0.3)).to.equal(true);
+      expect(valid({ multipleOf: 0.01 }, 19.99)).to.equal(true);
+      expect(valid({ multipleOf: 0.1 }, 0.3, { multipleOf: 'exact' })).to.equal(
+        true
+      );
+      expect(valid({ multipleOf: 3 }, 1e21)).to.equal(false);
+    });
+
+    it("divides in floating point under 'ajv'", () => {
+      const options: ValidatorOptions = { multipleOf: 'ajv' };
+      expect(valid({ multipleOf: 0.1 }, 0.3, options)).to.equal(false);
+      expect(valid({ multipleOf: 0.01 }, 19.99, options)).to.equal(false);
+      expect(valid({ multipleOf: 0.5 }, 1.5, options)).to.equal(true);
+      expect(valid({ multipleOf: 1 }, 1e21, options)).to.equal(false);
+      expect(valid({ multipleOf: 2 }, 5e-324, options)).to.equal(true);
+    });
+  });
+
+  describe('inheritedProperties', () => {
+    const options: ValidatorOptions = { inheritedProperties: true };
+    const schema: Schema = { required: ['constructor'] };
+
+    it('reads own properties by default', () => {
+      expect(valid(schema, {})).to.equal(false);
+      expect(valid(schema, {}, { inheritedProperties: false })).to.equal(false);
+      expect(valid(schema, { constructor: 1 })).to.equal(true);
+      expect(valid({ required: [''] }, {})).to.equal(false);
+      expect(valid({ dependentRequired: { toString: ['a'] } }, {})).to.equal(
+        true
+      );
+    });
+
+    it('counts an inherited property as present when on', () => {
+      expect(valid(schema, {}, options)).to.equal(true);
+      expect(valid({ required: ['a'] }, {}, options)).to.equal(false);
+      expect(valid({ required: [''] }, {}, options)).to.equal(true);
+      expect(
+        valid({ dependentRequired: { toString: ['a'] } }, {}, options)
+      ).to.equal(false);
+    });
+
+    it('still reads own properties for the properties keyword', () => {
+      const named: Schema = JSON.parse(
+        '{"properties":{"constructor":{"type":"string"}}}'
+      );
+      expect(valid(named, {}, options)).to.equal(true);
     });
   });
 });

@@ -10448,6 +10448,333 @@
       "expectedMetaSchema": { "valid": true }
     },
     {
+      "name": "$ref cycle between two definitions",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/$defs/a" } },
+        "$defs": { "a": { "$ref": "#/$defs/b" }, "b": { "$ref": "#/$defs/a" } }
+      },
+      "expected": [
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" }
+      ],
+      "expectedNonStrict": [
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "$ref cycle between three definitions",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/$defs/a" } },
+        "$defs": {
+          "a": { "$ref": "#/$defs/b" },
+          "b": { "$ref": "#/$defs/c" },
+          "c": { "$ref": "#/$defs/a" }
+        }
+      },
+      "expected": [
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" }
+      ],
+      "expectedNonStrict": [
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "$ref cycle at the root",
+      "schema": {
+        "$ref": "#/$defs/a",
+        "$defs": { "a": { "$ref": "#/$defs/b" }, "b": { "$ref": "#/$defs/a" } }
+      },
+      "expected": [
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" }
+      ],
+      "expectedNonStrict": [
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "$ref of a definition to itself",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/$defs/a" } },
+        "$defs": { "a": { "$ref": "#/$defs/a" } }
+      },
+      "expected": [
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" }
+      ],
+      "expectedNonStrict": [
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "$ref of a definition with a description to itself",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/$defs/a" } },
+        "$defs": { "a": { "description": "a", "$ref": "#/$defs/a" } }
+      },
+      "expected": [
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" }
+      ],
+      "expectedNonStrict": [
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "$ref of a property to itself",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/properties/a" } }
+      },
+      "expected": [
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" }
+      ],
+      "expectedNonStrict": [
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "$ref cycle between two properties",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "a": { "$ref": "#/properties/b" },
+          "b": { "$ref": "#/properties/a" }
+        }
+      },
+      "expected": [
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" }
+      ],
+      "expectedNonStrict": [
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "$ref of items to itself",
+      "schema": { "type": "array", "items": { "$ref": "#/items" } },
+      "expected": [
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" }
+      ],
+      "expectedNonStrict": [
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "$ref of a definition to its own $id",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "http://example.com/a" } },
+        "$defs": {
+          "a": { "$id": "http://example.com/a", "$ref": "http://example.com/a" }
+        }
+      },
+      "expected": [
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" }
+      ],
+      "expectedNonStrict": [
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "$ref cycle through an unknown keyword",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/x-part" } },
+        "x-part": { "$ref": "#/x-part" }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"x-part\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"x-part\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"x-part\""
+        }
+      ],
+      "expectedNonStrict": [
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" },
+        { "valid": false, "message": "Maximum call stack size exceeded" }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "$ref cycle that nothing refers to",
+      "schema": {
+        "type": "object",
+        "$defs": { "a": { "$ref": "#/$defs/b" }, "b": { "$ref": "#/$defs/a" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }],
+      "expectedNonStrict": [
+        { "valid": true },
+        { "valid": true },
+        { "valid": true }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "$ref cycle through a typed definition",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/$defs/a" } },
+        "$defs": { "a": { "type": "object", "$ref": "#/$defs/a" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }],
+      "expectedNonStrict": [
+        { "valid": true },
+        { "valid": true },
+        { "valid": true }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "$ref cycle through allOf",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/$defs/a" } },
+        "$defs": { "a": { "allOf": [{ "$ref": "#/$defs/a" }] } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }],
+      "expectedNonStrict": [
+        { "valid": true },
+        { "valid": true },
+        { "valid": true }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "$ref cycle through the root",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/$defs/a" } },
+        "$defs": { "a": { "$ref": "#" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }],
+      "expectedNonStrict": [
+        { "valid": true },
+        { "valid": true },
+        { "valid": true }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "$ref of an anchored definition to itself",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#a" } },
+        "$defs": { "a": { "$anchor": "a", "$ref": "#a" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"$anchor\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"$anchor\""
+        },
+        {
+          "valid": false,
+          "message": "strict mode: unknown keyword: \"$anchor\""
+        }
+      ],
+      "expectedNonStrict": [
+        { "valid": true },
+        { "valid": true },
+        { "valid": true }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "$ref chain that ends",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/$defs/a" } },
+        "$defs": {
+          "a": { "$ref": "#/$defs/b" },
+          "b": { "$ref": "#/$defs/c" },
+          "c": { "type": "number" }
+        }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }],
+      "expectedNonStrict": [
+        { "valid": true },
+        { "valid": true },
+        { "valid": true }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "recursive $ref through properties",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/$defs/a" } },
+        "$defs": {
+          "a": {
+            "type": "object",
+            "properties": { "a": { "$ref": "#/$defs/a" } }
+          }
+        }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }],
+      "expectedNonStrict": [
+        { "valid": true },
+        { "valid": true },
+        { "valid": true }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
       "name": "order form",
       "schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
