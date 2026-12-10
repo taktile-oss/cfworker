@@ -1,4 +1,4 @@
-import { encodePointer } from './pointer.js';
+import { encodePointer, encodeURIComponentTotal } from './pointer.js';
 import { Schema } from './types.js';
 
 const uriFragmentCharacter = /^[A-Za-z0-9._~!$&'()*+,;=:@/?-]$/;
@@ -33,7 +33,7 @@ function normalizeURIFragment(fragment: string): string {
     const codePoint = String.fromCodePoint(fragment.codePointAt(index)!);
     normalized += uriFragmentCharacter.test(codePoint)
       ? codePoint
-      : encodeURIComponent(codePoint);
+      : encodeURIComponentTotal(codePoint);
     index += codePoint.length;
   }
 
@@ -44,6 +44,14 @@ function resolveURI(reference: string, baseURI: URL): URL {
   const url = new URL(reference, baseURI.href);
   url.hash = url.hash ? normalizeURIFragment(url.hash.slice(1)) : '';
   return url;
+}
+
+function tryResolveURI(reference: string, baseURI: URL): URL | null {
+  try {
+    return resolveURI(reference, baseURI);
+  } catch {
+    return null;
+  }
 }
 
 export const schemaKeyword: Record<string, boolean> = {
@@ -132,8 +140,10 @@ export function dereference(
 ): Record<string, Schema | boolean> {
   if (schema && typeof schema === 'object' && !Array.isArray(schema)) {
     const id: string = schema.$id || schema['id'];
-    if (id && registerIdentifiers) {
-      const url = resolveURI(id, baseURI);
+    // An `$id` that is not a URI reference identifies nothing: the schema
+    // keeps the base URI of its parent.
+    const url = id && registerIdentifiers ? tryResolveURI(id, baseURI) : null;
+    if (url) {
       if (url.hash.length > 1) {
         lookup[url.href] = schema;
       } else {

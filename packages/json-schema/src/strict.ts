@@ -1,6 +1,6 @@
 import { dereference } from './dereference.js';
 import { metaSchema2020 } from './meta-schema-2020-12.js';
-import { encodePointer } from './pointer.js';
+import { decodeURIComponentTotal, encodePointer } from './pointer.js';
 import type { OutputUnit, Schema, ValidatorOptions } from './types.js';
 import { validate } from './validate.js';
 import { Validator } from './validator.js';
@@ -350,15 +350,23 @@ function isSchemaObject(value: unknown): value is SchemaObject {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function escapeFragment(key: string): string {
-  return encodeURIComponent(key.replace(/~/g, '~0').replace(/\//g, '~1'));
+const MALFORMED_URI = 'URI malformed';
+
+// Ajv builds the path of a subschema with `encodeURIComponent`, which throws
+// for a key with a lone surrogate, so Ajv does not compile such a schema.
+function escapeFragment(key: string, pointer: string): string {
+  try {
+    return encodeURIComponent(key.replace(/~/g, '~0').replace(/\//g, '~1'));
+  } catch {
+    throw new Failure('compile', MALFORMED_URI, pointer);
+  }
 }
 
 function child(location: Location, ...keys: string[]): Location {
   let { path, pointer } = location;
   for (const key of keys) {
-    path += `/${escapeFragment(key)}`;
     pointer += `/${encodePointer(key)}`;
+    path += `/${escapeFragment(key, pointer)}`;
   }
   return { ...location, path, pointer };
 }
@@ -485,7 +493,35 @@ function collectIds(
   }
 }
 
-function resolvePointer(target: unknown, pointer: string): unknown {
+const INCOMPLETE_PERCENT_ENCODING = /%(?![0-9A-Fa-f]{2})/;
+
+// Ajv decodes each part with `decodeURIComponent`. Bytes that are
+// percent-encoded correctly but are not UTF-8 make it throw.
+function decodePointerPart(part: string): string {
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(part);
+  } catch (error) {
+    if (INCOMPLETE_PERCENT_ENCODING.test(part)) {
+      throw error;
+    }
+    throw new Failure('compile', MALFORMED_URI, '#');
+  }
+  return decoded.replace(/~1/g, '/').replace(/~0/g, '~');
+}
+
+// For a pointer this library wrote, which may hold an encoded lone surrogate.
+function decodeOwnPointerPart(part: string): string {
+  return (decodeURIComponentTotal(part) ?? part)
+    .replace(/~1/g, '/')
+    .replace(/~0/g, '~');
+}
+
+function resolvePointer(
+  target: unknown,
+  pointer: string,
+  decode = decodePointerPart
+): unknown {
   if (pointer === '') {
     return target;
   }
@@ -494,9 +530,7 @@ function resolvePointer(target: unknown, pointer: string): unknown {
     if (typeof node !== 'object' || node === null) {
       return undefined;
     }
-    const key = decodeURIComponent(part)
-      .replace(/~1/g, '/')
-      .replace(/~0/g, '~');
+    const key = decode(part);
     node = Object.hasOwn(node, key) ? (node as SchemaObject)[key] : undefined;
   }
   return node;
@@ -515,7 +549,10 @@ function resolveRef(ref: string, context: WalkContext): unknown {
   if (fragment === '' || fragment.startsWith('/')) {
     try {
       return resolvePointer(resource, fragment);
-    } catch {
+    } catch (error) {
+      if (error instanceof Failure) {
+        throw error;
+      }
       return undefined;
     }
   }
@@ -1375,7 +1412,11 @@ function metaMessage(unit: OutputUnit, schema: unknown): string {
     case 'pattern':
       return `must match pattern "${value}"`;
     case 'uniqueItems': {
-      const items = resolvePointer(schema, unit.instanceLocation.slice(1));
+      const items = resolvePointer(
+        schema,
+        unit.instanceLocation.slice(1),
+        decodeOwnPointerPart
+      );
       const hashed = !unit.instanceLocation.endsWith('/type');
       return `must NOT have duplicate items (items ## ${duplicateItems(items, hashed)} are identical)`;
     }
@@ -1404,7 +1445,8 @@ function metaSchemaFailure(schema: unknown): Failure | null {
   if (!unit) {
     return new Failure('schema', 'schema is invalid', '#');
   }
-  const dataPath = decodeURIComponent(unit.instanceLocation.slice(1));
+  const location = unit.instanceLocation.slice(1);
+  const dataPath = decodeURIComponentTotal(location) ?? location;
   return new Failure(
     'schema',
     `schema is invalid: data${dataPath} ${metaMessage(unit, schema)}`,

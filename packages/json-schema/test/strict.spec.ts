@@ -151,6 +151,53 @@ describe('checkMetaSchema', () => {
   });
 });
 
+describe('a schema key with a lone surrogate', () => {
+  const key = '\ud800';
+
+  it('is a compile error where Ajv builds a schema path from it', () => {
+    const schema = {
+      type: 'object',
+      properties: { [key]: { type: 'string' } }
+    };
+    const expected = {
+      kind: 'compile',
+      message: 'URI malformed',
+      path: '#/properties/%ED%A0%80'
+    };
+
+    expect(checkSchema(schema)).to.deep.equal(expected);
+    expect(checkSchemaStrict(schema)).to.deep.equal(expected);
+    expect(() => new StrictValidator(schema as Schema)).to.throw(
+      StrictModeError,
+      'URI malformed'
+    );
+  });
+
+  it('does not make a check throw anything but its own error', () => {
+    const schemas = [
+      { type: 'object', $defs: { [key]: { type: 'string' } } },
+      { type: 'object', dependentRequired: { [key]: ['b'] } },
+      { type: 'object', dependentSchemas: { [key]: { required: ['b'] } } },
+      { type: 'object', patternProperties: { [key]: { type: 'string' } } },
+      { type: 'object', properties: { [key]: { type: 'nope' } } },
+      { type: 'object', properties: { a: { $ref: '#/$defs/%ED%A0%80' } } },
+      { [key]: 1 },
+      { enum: [key], const: key, required: [key] }
+    ];
+    for (const schema of schemas) {
+      expect(() => checkSchema(schema)).not.to.throw();
+      expect(() => checkSchemaStrict(schema)).not.to.throw();
+      expect(() => checkMetaSchema(schema)).not.to.throw();
+    }
+    expect(checkMetaSchema(schemas[4])).to.deep.equal({
+      kind: 'schema',
+      message:
+        'schema is invalid: data/properties/\ud800/type must be equal to one of the allowed values',
+      path: '#/properties/%ED%A0%80/type'
+    });
+  });
+});
+
 describe('checkSchemaStrict', () => {
   // The expected verdicts come from Ajv: see ./strict/generate-fixtures.mjs.
   describe(`fixtures of ajv ${fixtures.ajv}`, () => {
@@ -429,7 +476,9 @@ describe('StrictValidator', () => {
   it('takes strict mode options', () => {
     const schema: Schema = { type: ['string', 'number'], label: 'x' };
 
-    expect(() => new StrictValidator(schema)).to.throw(StrictModeError);
+    expect(() => new StrictValidator(schema as Schema)).to.throw(
+      StrictModeError
+    );
     const validator = new StrictValidator(schema, {
       allowUnionTypes: true,
       keywords: { label: 'string' }

@@ -1,5 +1,10 @@
 import { expect } from 'chai';
 import { dereference } from '../src/dereference.js';
+import {
+  decodeURIComponentTotal,
+  encodePointer,
+  encodeURIComponentTotal
+} from '../src/pointer.js';
 import { Schema } from '../src/types.js';
 import { validate } from '../src/validate.js';
 import { Validator } from '../src/validator.js';
@@ -331,6 +336,118 @@ describe('Validator', () => {
         false
       );
     });
+  });
+
+  // A lone surrogate is not well-formed Unicode, so `encodeURI` throws for
+  // it. JSON can still carry one in a key.
+  describe('a key with a lone surrogate', () => {
+    const high = '\ud800';
+    const low = '\udfff';
+
+    it('is validated like any other key', () => {
+      const closed = new Validator(
+        {
+          type: 'object',
+          properties: { a: { type: 'string' } },
+          additionalProperties: false
+        },
+        '2020-12'
+      );
+      expect(closed.validate({ [high]: 1 }).valid).to.equal(false);
+      expect(closed.validate({ a: 'x' }).valid).to.equal(true);
+
+      const strings = new Validator(
+        { type: 'object', additionalProperties: { type: 'string' } },
+        '2020-12',
+        false
+      );
+      expect(strings.validate({ [high]: 1 }).valid).to.equal(false);
+      expect(strings.validate({ [high]: 'x', [low]: 'y' }).valid).to.equal(
+        true
+      );
+
+      const pattern = new Validator(
+        { type: 'object', patternProperties: { '^a': { type: 'string' } } },
+        '2020-12'
+      );
+      expect(pattern.validate({ [`a${high}`]: 1 }).valid).to.equal(false);
+      expect(pattern.validate({ [`a${high}`]: 'x' }).valid).to.equal(true);
+
+      const named = new Validator(
+        { type: 'object', properties: { [high]: { type: 'string' } } },
+        '2020-12'
+      );
+      expect(named.validate({ [high]: 1 }).valid).to.equal(false);
+      expect(named.validate({ [high]: 'x' }).valid).to.equal(true);
+
+      const names = new Validator(
+        { type: 'object', propertyNames: { maxLength: 1 } },
+        '2020-12'
+      );
+      expect(names.validate({ [high]: 1 }).valid).to.equal(true);
+      expect(names.validate({ [`a${high}`]: 1 }).valid).to.equal(false);
+
+      const unevaluated = new Validator(
+        {
+          type: 'object',
+          properties: { a: true },
+          unevaluatedProperties: false
+        },
+        '2020-12'
+      );
+      expect(unevaluated.validate({ a: 1, [low]: 1 }).valid).to.equal(false);
+    });
+
+    it('gets its own instance location', () => {
+      const { errors } = new Validator(
+        { type: 'object', additionalProperties: { type: 'string' } },
+        '2020-12',
+        false
+      ).validate({ [high]: 1, [low]: 2, '\ufffd': 3 });
+      const locations = errors
+        .filter(({ keyword }) => keyword === 'type')
+        .map(({ instanceLocation }) => instanceLocation);
+
+      expect(locations).to.deep.equal([
+        '#/%ED%A0%80',
+        '#/%ED%BF%BF',
+        '#/%EF%BF%BD'
+      ]);
+    });
+
+    it('is encoded and decoded without loss', () => {
+      for (const key of [
+        high,
+        low,
+        `a${high}b`,
+        `${low}${high}`,
+        'a/b~c',
+        'ü'
+      ]) {
+        const encoded = encodeURIComponentTotal(key);
+        expect(decodeURIComponentTotal(encoded)).to.equal(key);
+        expect(() => encodePointer(key)).not.to.throw();
+      }
+      expect(encodeURIComponentTotal('\ud83d\ude00')).to.equal(
+        encodeURIComponent('\ud83d\ude00')
+      );
+      expect(decodeURIComponentTotal('%zz')).to.equal(undefined);
+    });
+  });
+
+  it('ignores an $id that is not a URI reference', () => {
+    const validator = new Validator(
+      {
+        $id: 'http://[',
+        type: 'object',
+        properties: { score: { $ref: '#/$defs/score' } },
+        $defs: { score: { type: 'number' } }
+      },
+      '2020-12'
+    );
+
+    expect(validator.validate({ score: 1 }).valid).to.equal(true);
+    expect(validator.validate({ score: 'x' }).valid).to.equal(false);
   });
 
   it('finds a schema by its retrieval URI when its $id differs', () => {
