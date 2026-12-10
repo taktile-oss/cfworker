@@ -764,6 +764,46 @@ function hasValueType(value: unknown, type: StrictKeywordType): boolean {
   }
 }
 
+// A reference to an anchor. Ajv compiles its target on its own, so a cycle
+// through it ends the validation and not the compilation.
+const PLAIN_NAME_REF = /#[^/]/;
+
+// The text of the error that Ajv's compilation ends with.
+const REF_CYCLE = 'Maximum call stack size exceeded';
+
+/**
+ * Whether a reference target leads back to itself through schemas that hold
+ * a `$ref` and no other rule. Such a reference makes no progress: no instance
+ * can be checked against it. Ajv resolves each of these schemas to the target
+ * of its `$ref`, so its compilation does not end.
+ */
+function refCycle(target: unknown, context: WalkContext): boolean {
+  const seen = new Set<unknown>();
+  const referring = context.resourceId;
+  let next = target;
+  try {
+    while (
+      isSchemaObject(next) &&
+      next !== context.root &&
+      typeof next['$ref'] === 'string' &&
+      !PLAIN_NAME_REF.test(next['$ref']) &&
+      !hasRules(next, context, true)
+    ) {
+      if (seen.has(next)) {
+        return true;
+      }
+      seen.add(next);
+      context.resourceId = context.scopes.get(next)?.resourceId ?? referring;
+      next = resolveRef(next['$ref'], context);
+    }
+  } catch {
+    // The walk reports a reference that does not resolve.
+  } finally {
+    context.resourceId = referring;
+  }
+  return false;
+}
+
 function checkRef(
   schema: SchemaObject,
   location: Location,
@@ -795,6 +835,9 @@ function checkRef(
       `can't resolve reference ${ref} from id ${context.resourceId || '#'}`,
       `${location.pointer}/$ref`
     );
+  }
+  if (refCycle(target, context)) {
+    throw new Failure('compile', REF_CYCLE, refPath);
   }
   const pointer =
     context.pointers.get(target) ??
