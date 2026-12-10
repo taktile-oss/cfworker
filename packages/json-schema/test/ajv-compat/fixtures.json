@@ -1301,6 +1301,104 @@
         false,
         false
       ]
+    },
+    {
+      "name": "$recursiveRef \"#\" without an anchor",
+      "schema": {
+        "type": "object",
+        "properties": { "child": { "$recursiveRef": "#" } }
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "$recursiveRef to a $dynamicAnchor",
+      "schema": {
+        "type": "object",
+        "properties": { "child": { "$ref": "#/$defs/node" } },
+        "$defs": {
+          "node": {
+            "$dynamicAnchor": "node",
+            "type": "object",
+            "properties": { "child": { "$recursiveRef": "#node" } },
+            "required": ["child"]
+          }
+        }
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "$recursiveRef with a name after \"#\"",
+      "schema": {
+        "type": "object",
+        "properties": { "child": { "$recursiveRef": "#/missing" } }
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
     }
   ]
 }

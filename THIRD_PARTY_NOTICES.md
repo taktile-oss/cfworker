@@ -39,6 +39,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 https://github.com/ajv-validator/ajv
 
 Used in:
+- packages/json-schema/src/ajv-error.ts (the order of the keywords and the text of the errors)
 - packages/json-schema/src/format.ts
 - packages/json-schema/src/format-ajv.ts (from ajv-formats, https://github.com/ajv-validator/ajv-formats, same author and license)
 - packages/json-schema/src/strict.ts

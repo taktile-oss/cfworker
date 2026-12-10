@@ -266,6 +266,27 @@ export const cases = {
   '$ref "#/" at the root': {
     type: 'object',
     properties: { a: { $ref: '#/' } }
+  },
+  // $recursiveRef, which Ajv reads as a $dynamicRef
+  '$recursiveRef "#" without an anchor': {
+    type: 'object',
+    properties: { child: { $recursiveRef: '#' } }
+  },
+  '$recursiveRef to a $dynamicAnchor': {
+    type: 'object',
+    properties: { child: { $ref: '#/$defs/node' } },
+    $defs: {
+      node: {
+        $dynamicAnchor: 'node',
+        type: 'object',
+        properties: { child: { $recursiveRef: '#node' } },
+        required: ['child']
+      }
+    }
+  },
+  '$recursiveRef with a name after "#"': {
+    type: 'object',
+    properties: { child: { $recursiveRef: '#/missing' } }
   }
 };
 
