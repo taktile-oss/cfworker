@@ -10156,6 +10156,298 @@
       "expectedMetaSchema": { "valid": true }
     },
     {
+      "name": "malformed root $id",
+      "schema": {
+        "$id": "http://[",
+        "type": "object",
+        "properties": { "a": { "type": "number" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }],
+      "expectedNonStrict": [
+        { "valid": true },
+        { "valid": true },
+        { "valid": true }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "malformed $id of a definition",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/$defs/n" } },
+        "$defs": { "n": { "$id": "http://[", "type": "number" } }
+      },
+      "expected": [
+        { "valid": false, "message": "URI host is malformed." },
+        { "valid": false, "message": "URI host is malformed." },
+        { "valid": false, "message": "URI host is malformed." }
+      ],
+      "expectedNonStrict": [
+        { "valid": false, "message": "URI host is malformed." },
+        { "valid": false, "message": "URI host is malformed." },
+        { "valid": false, "message": "URI host is malformed." }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "malformed $id of a definition that nothing references",
+      "schema": {
+        "type": "object",
+        "$defs": { "n": { "$id": "http://[", "type": "number" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }],
+      "expectedNonStrict": [
+        { "valid": true },
+        { "valid": true },
+        { "valid": true }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "$ref to a malformed URI",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "http://[" } }
+      },
+      "expected": [
+        { "valid": false, "message": "URI host is malformed." },
+        { "valid": false, "message": "URI host is malformed." },
+        { "valid": false, "message": "URI host is malformed." }
+      ],
+      "expectedNonStrict": [
+        { "valid": false, "message": "URI host is malformed." },
+        { "valid": false, "message": "URI host is malformed." },
+        { "valid": false, "message": "URI host is malformed." }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "$ref to a malformed URI that is also an $id",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "http://[" } },
+        "$defs": { "n": { "$id": "http://[", "type": "number" } }
+      },
+      "expected": [
+        { "valid": false, "message": "URI host is malformed." },
+        { "valid": false, "message": "URI host is malformed." },
+        { "valid": false, "message": "URI host is malformed." }
+      ],
+      "expectedNonStrict": [
+        { "valid": false, "message": "URI host is malformed." },
+        { "valid": false, "message": "URI host is malformed." },
+        { "valid": false, "message": "URI host is malformed." }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "$ref to a malformed URI in a definition that nothing references",
+      "schema": { "type": "object", "$defs": { "n": { "$ref": "http://[" } } },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }],
+      "expectedNonStrict": [
+        { "valid": true },
+        { "valid": true },
+        { "valid": true }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "$ref inside a definition with a malformed $id",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/$defs/s" } },
+        "$defs": {
+          "s": {
+            "$id": "http://[",
+            "type": "object",
+            "properties": { "b": { "$ref": "#/$defs/n" } },
+            "$defs": { "n": { "type": "number" } }
+          }
+        }
+      },
+      "expected": [
+        { "valid": false, "message": "URI host is malformed." },
+        { "valid": false, "message": "URI host is malformed." },
+        { "valid": false, "message": "URI host is malformed." }
+      ],
+      "expectedNonStrict": [
+        { "valid": false, "message": "URI host is malformed." },
+        { "valid": false, "message": "URI host is malformed." },
+        { "valid": false, "message": "URI host is malformed." }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "$ref with a space in the host",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "http://exa mple.com/x" } }
+      },
+      "expected": [
+        { "valid": false, "message": "URI host is malformed." },
+        { "valid": false, "message": "URI host is malformed." },
+        { "valid": false, "message": "URI host is malformed." }
+      ],
+      "expectedNonStrict": [
+        { "valid": false, "message": "URI host is malformed." },
+        { "valid": false, "message": "URI host is malformed." },
+        { "valid": false, "message": "URI host is malformed." }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "$id with a space in the host",
+      "schema": {
+        "type": "object",
+        "$defs": { "n": { "$id": "http://exa mple.com/x", "type": "number" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }],
+      "expectedNonStrict": [
+        { "valid": true },
+        { "valid": true },
+        { "valid": true }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "$ref with an incomplete percent-encoding in its fragment",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/%zz" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "URI contains malformed percent-encoding."
+        },
+        {
+          "valid": false,
+          "message": "URI contains malformed percent-encoding."
+        },
+        {
+          "valid": false,
+          "message": "URI contains malformed percent-encoding."
+        }
+      ],
+      "expectedNonStrict": [
+        {
+          "valid": false,
+          "message": "URI contains malformed percent-encoding."
+        },
+        {
+          "valid": false,
+          "message": "URI contains malformed percent-encoding."
+        },
+        {
+          "valid": false,
+          "message": "URI contains malformed percent-encoding."
+        }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "$ref with an incomplete percent-encoding in its path",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "http://example.com/%zz" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "URI contains malformed percent-encoding."
+        },
+        {
+          "valid": false,
+          "message": "URI contains malformed percent-encoding."
+        },
+        {
+          "valid": false,
+          "message": "URI contains malformed percent-encoding."
+        }
+      ],
+      "expectedNonStrict": [
+        {
+          "valid": false,
+          "message": "URI contains malformed percent-encoding."
+        },
+        {
+          "valid": false,
+          "message": "URI contains malformed percent-encoding."
+        },
+        {
+          "valid": false,
+          "message": "URI contains malformed percent-encoding."
+        }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "$id with an incomplete percent-encoding",
+      "schema": {
+        "type": "object",
+        "$defs": { "n": { "$id": "http://example.com/%zz", "type": "number" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }],
+      "expectedNonStrict": [
+        { "valid": true },
+        { "valid": true },
+        { "valid": true }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "$id with a port that is not a number",
+      "schema": {
+        "type": "object",
+        "$defs": {
+          "n": { "$id": "http://example.com:port/x", "type": "number" }
+        }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }],
+      "expectedNonStrict": [
+        { "valid": true },
+        { "valid": true },
+        { "valid": true }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "$ref to a relative path with spaces",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "other schema.json" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "can't resolve reference other schema.json from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference other schema.json from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference other schema.json from id #"
+        }
+      ],
+      "expectedNonStrict": [
+        {
+          "valid": false,
+          "message": "can't resolve reference other schema.json from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference other schema.json from id #"
+        },
+        {
+          "valid": false,
+          "message": "can't resolve reference other schema.json from id #"
+        }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
       "name": "order form",
       "schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",

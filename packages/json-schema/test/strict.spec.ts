@@ -198,6 +198,40 @@ describe('a schema key with a lone surrogate', () => {
   });
 });
 
+describe('a reference that is not a URI reference', () => {
+  it('is a compile error where Ajv resolves it', () => {
+    const malformedRef = {
+      type: 'object',
+      properties: { score: { $ref: 'http://[' } },
+      $defs: { s: { $id: 'http://[', type: 'number' } }
+    };
+    const malformedTargetId = {
+      type: 'object',
+      properties: { score: { $ref: '#/$defs/s' } },
+      $defs: { s: { $id: 'http://[', type: 'number' } }
+    };
+    for (const schema of [malformedRef, malformedTargetId]) {
+      const expected = {
+        kind: 'compile',
+        message: 'URI host is malformed.',
+        path: '#/properties/score/$ref'
+      };
+      expect(checkSchema(schema)).to.deep.equal(expected);
+      expect(checkSchemaStrict(schema)).to.deep.equal(expected);
+      expect(checkMetaSchema(schema)).to.equal(null);
+    }
+  });
+
+  it('is accepted where nothing refers to it', () => {
+    const schema = {
+      type: 'object',
+      $defs: { s: { $id: 'http://[', type: 'number' } }
+    };
+    expect(checkSchema(schema)).to.equal(null);
+    expect(checkSchemaStrict(schema)).to.equal(null);
+  });
+});
+
 describe('checkSchemaStrict', () => {
   // The expected verdicts come from Ajv: see ./strict/generate-fixtures.mjs.
   describe(`fixtures of ajv ${fixtures.ajv}`, () => {

@@ -1018,6 +1018,289 @@
         false,
         false
       ]
+    },
+    {
+      "name": "$ref to a schema inside an enum",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/$defs/e/enum/0" } },
+        "$defs": { "e": { "enum": [{ "type": "string", "minLength": 2 }] } }
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "$ref to a schema inside examples",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/examples/0" } },
+        "examples": [{ "type": "string" }]
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "$ref to a schema inside a const, which holds a $ref",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/$defs/c/const" } },
+        "$defs": {
+          "c": {
+            "const": {
+              "type": "object",
+              "properties": { "a": { "$ref": "#/$defs/n" } }
+            }
+          },
+          "n": { "type": "number" }
+        }
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "$ref to a schema inside an unknown keyword",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/x-parts/name" } },
+        "x-parts": { "name": { "type": "string" } }
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "$ref to an array",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/required" } },
+        "required": ["a"]
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "$ref to a number",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/minProperties" } },
+        "minProperties": 0
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "$ref to a string",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/title" } },
+        "title": "a title"
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "$ref to a boolean inside an enum",
+      "schema": {
+        "type": "object",
+        "properties": { "a": { "$ref": "#/$defs/e/enum/0" } },
+        "$defs": { "e": { "enum": [false] } }
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "$ref \"#/\" at the root",
+      "schema": { "type": "object", "properties": { "a": { "$ref": "#/" } } },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
     }
   ]
 }

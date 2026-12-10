@@ -215,6 +215,57 @@ export const cases = {
     type: 'object',
     nullable: true,
     properties: { child: { $dynamicRef: '#node' } }
+  },
+
+  // $ref with a JSON pointer to a place that no keyword gives a schema
+  '$ref to a schema inside an enum': {
+    type: 'object',
+    properties: { a: { $ref: '#/$defs/e/enum/0' } },
+    $defs: { e: { enum: [{ type: 'string', minLength: 2 }] } }
+  },
+  '$ref to a schema inside examples': {
+    type: 'object',
+    properties: { a: { $ref: '#/examples/0' } },
+    examples: [{ type: 'string' }]
+  },
+  '$ref to a schema inside a const, which holds a $ref': {
+    type: 'object',
+    properties: { a: { $ref: '#/$defs/c/const' } },
+    $defs: {
+      c: {
+        const: { type: 'object', properties: { a: { $ref: '#/$defs/n' } } }
+      },
+      n: { type: 'number' }
+    }
+  },
+  '$ref to a schema inside an unknown keyword': {
+    type: 'object',
+    properties: { a: { $ref: '#/x-parts/name' } },
+    'x-parts': { name: { type: 'string' } }
+  },
+  '$ref to an array': {
+    type: 'object',
+    properties: { a: { $ref: '#/required' } },
+    required: ['a']
+  },
+  '$ref to a number': {
+    type: 'object',
+    properties: { a: { $ref: '#/minProperties' } },
+    minProperties: 0
+  },
+  '$ref to a string': {
+    type: 'object',
+    properties: { a: { $ref: '#/title' } },
+    title: 'a title'
+  },
+  '$ref to a boolean inside an enum': {
+    type: 'object',
+    properties: { a: { $ref: '#/$defs/e/enum/0' } },
+    $defs: { e: { enum: [false] } }
+  },
+  '$ref "#/" at the root': {
+    type: 'object',
+    properties: { a: { $ref: '#/' } }
   }
 };
 

@@ -1534,6 +1534,77 @@ const loneSurrogates = {
   }
 };
 
+// URI references that a URI parser refuses.
+const malformedUris = {
+  'malformed root $id': {
+    $id: 'http://[',
+    type: 'object',
+    properties: { a: { type: 'number' } }
+  },
+  'malformed $id of a definition': {
+    type: 'object',
+    properties: { a: { $ref: '#/$defs/n' } },
+    $defs: { n: { $id: 'http://[', type: 'number' } }
+  },
+  'malformed $id of a definition that nothing references': {
+    type: 'object',
+    $defs: { n: { $id: 'http://[', type: 'number' } }
+  },
+  '$ref to a malformed URI': {
+    type: 'object',
+    properties: { a: { $ref: 'http://[' } }
+  },
+  '$ref to a malformed URI that is also an $id': {
+    type: 'object',
+    properties: { a: { $ref: 'http://[' } },
+    $defs: { n: { $id: 'http://[', type: 'number' } }
+  },
+  '$ref to a malformed URI in a definition that nothing references': {
+    type: 'object',
+    $defs: { n: { $ref: 'http://[' } }
+  },
+  '$ref inside a definition with a malformed $id': {
+    type: 'object',
+    properties: { a: { $ref: '#/$defs/s' } },
+    $defs: {
+      s: {
+        $id: 'http://[',
+        type: 'object',
+        properties: { b: { $ref: '#/$defs/n' } },
+        $defs: { n: { type: 'number' } }
+      }
+    }
+  },
+  '$ref with a space in the host': {
+    type: 'object',
+    properties: { a: { $ref: 'http://exa mple.com/x' } }
+  },
+  '$id with a space in the host': {
+    type: 'object',
+    $defs: { n: { $id: 'http://exa mple.com/x', type: 'number' } }
+  },
+  '$ref with an incomplete percent-encoding in its fragment': {
+    type: 'object',
+    properties: { a: { $ref: '#/%zz' } }
+  },
+  '$ref with an incomplete percent-encoding in its path': {
+    type: 'object',
+    properties: { a: { $ref: 'http://example.com/%zz' } }
+  },
+  '$id with an incomplete percent-encoding': {
+    type: 'object',
+    $defs: { n: { $id: 'http://example.com/%zz', type: 'number' } }
+  },
+  '$id with a port that is not a number': {
+    type: 'object',
+    $defs: { n: { $id: 'http://example.com:port/x', type: 'number' } }
+  },
+  '$ref to a relative path with spaces': {
+    type: 'object',
+    properties: { a: { $ref: 'other schema.json' } }
+  }
+};
+
 export const cases = {
   ...annotations,
   ...keywords,
@@ -1547,6 +1618,7 @@ export const cases = {
   ...beside,
   ...metaSchema,
   ...loneSurrogates,
+  ...malformedUris,
   'order form': orderForm,
   'order form with a mistyped extra keyword': { ...orderForm, hidden: 'true' },
   'order form with a missing definition': {

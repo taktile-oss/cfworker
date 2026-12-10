@@ -450,6 +450,20 @@ describe('Validator', () => {
     expect(validator.validate({ score: 'x' }).valid).to.equal(false);
   });
 
+  it('does not throw from the constructor for a $ref that is not a URI reference', () => {
+    const schema: Schema = {
+      type: 'object',
+      properties: { score: { $ref: 'http://[' } },
+      $defs: { s: { $id: 'http://[', type: 'number' } }
+    };
+    const validator = new Validator(schema, '2020-12');
+
+    expect(validator.validate({}).valid).to.equal(true);
+    expect(() => validator.validate({ score: 1 })).to.throw(
+      'Unresolved $ref "http://["'
+    );
+  });
+
   it('finds a schema by its retrieval URI when its $id differs', () => {
     const lookup = dereference(
       {

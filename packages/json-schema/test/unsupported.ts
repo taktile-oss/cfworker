@@ -411,12 +411,6 @@ export const unsupportedTests: Record<
       'leading zero in an embedded IPv4 address is invalid': true
     }
   },
-  'draft2019-09/optional/refOfUnknownKeyword': {
-    'reference internals of known non-applicator': {
-      match: true,
-      mismatch: true
-    }
-  },
   'draft2019-09/vocabulary': {
     'schema that uses custom metaschema with with no validation vocabulary': {
       'no validation: invalid number, but it still validates': true
@@ -464,12 +458,6 @@ export const unsupportedTests: Record<
   'draft2020-12/optional/format/uri': {
     'validation of URIs': {
       'leading zero in an embedded IPv4 address is invalid': true
-    }
-  },
-  'draft2020-12/optional/refOfUnknownKeyword': {
-    'reference internals of known non-applicator': {
-      match: true,
-      mismatch: true
     }
   },
   'draft2020-12/vocabulary': {
