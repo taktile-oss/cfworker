@@ -1,3 +1,4 @@
+import { AjvError, firstAjvError } from './ajv-error.js';
 import { dereference } from './dereference.js';
 import { metaSchema2020 } from './meta-schema-2020-12.js';
 import { decodeURIComponentTotal, encodePointer } from './pointer.js';
@@ -57,6 +58,11 @@ export interface StrictError {
    * a URI fragment JSON pointer such as `#/properties/name`.
    */
   path: string;
+  /**
+   * For a schema that is not valid against the meta-schema: the error that
+   * Ajv's `validateSchema` reports first, `ajv.errors[0]`.
+   */
+  metaSchemaError?: AjvError;
 }
 
 /** Thrown for a schema that strict mode rejects. */
@@ -64,11 +70,15 @@ export class StrictModeError extends Error implements StrictError {
   override readonly name = 'StrictModeError';
   readonly kind: StrictErrorKind;
   readonly path: string;
+  readonly metaSchemaError?: AjvError;
 
-  constructor({ kind, message, path }: StrictError) {
+  constructor({ kind, message, path, metaSchemaError }: StrictError) {
     super(message);
     this.kind = kind;
     this.path = path;
+    if (metaSchemaError) {
+      this.metaSchemaError = metaSchemaError;
+    }
   }
 }
 
@@ -342,8 +352,16 @@ class Failure {
   constructor(
     readonly kind: StrictErrorKind,
     readonly message: string,
-    readonly path: string
+    readonly path: string,
+    readonly metaSchemaError?: AjvError
   ) {}
+
+  toError(): StrictError {
+    const { kind, message, path, metaSchemaError } = this;
+    return metaSchemaError
+      ? { kind, message, path, metaSchemaError }
+      : { kind, message, path };
+  }
 }
 
 function isSchemaObject(value: unknown): value is SchemaObject {
@@ -1498,8 +1516,9 @@ function metaMessage(unit: OutputUnit, schema: unknown): string {
 
 function metaSchemaFailure(schema: unknown): Failure | null {
   const lookup = getMetaLookup();
+  const instance = withoutUndefined(schema);
   const { valid, errors } = validate(
-    withoutUndefined(schema),
+    instance,
     lookup[META_SCHEMA_ID]!,
     '2020-12',
     lookup,
@@ -1519,7 +1538,8 @@ function metaSchemaFailure(schema: unknown): Failure | null {
   return new Failure(
     'schema',
     `schema is invalid: data${dataPath} ${metaMessage(unit, schema)}`,
-    unit.instanceLocation
+    unit.instanceLocation,
+    firstAjvError(instance, lookup[META_SCHEMA_ID]!, lookup) ?? undefined
   );
 }
 
@@ -1605,8 +1625,7 @@ function run(
     return null;
   } catch (error) {
     if (error instanceof Failure) {
-      const { kind, message, path } = error;
-      return { kind, message, path };
+      return error.toError();
     }
     throw error;
   }
@@ -1679,8 +1698,7 @@ export function checkMetaSchema(schema: unknown): StrictError | null {
     return null;
   } catch (error) {
     if (error instanceof Failure) {
-      const { kind, message, path } = error;
-      return { kind, message, path };
+      return error.toError();
     }
     throw error;
   }

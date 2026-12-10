@@ -138,7 +138,7 @@ describe('checkMetaSchema', () => {
         type: 'nope',
         $defs: { a: { $id: 'urn:same' }, b: { $id: 'urn:same' } }
       })
-    ).to.deep.equal({
+    ).to.deep.include({
       kind: 'schema',
       message:
         'schema is invalid: data/type must be equal to one of the allowed values',
@@ -189,7 +189,7 @@ describe('a schema key with a lone surrogate', () => {
       expect(() => checkSchemaStrict(schema)).not.to.throw();
       expect(() => checkMetaSchema(schema)).not.to.throw();
     }
-    expect(checkMetaSchema(schemas[4])).to.deep.equal({
+    expect(checkMetaSchema(schemas[4])).to.deep.include({
       kind: 'schema',
       message:
         'schema is invalid: data/properties/\ud800/type must be equal to one of the allowed values',

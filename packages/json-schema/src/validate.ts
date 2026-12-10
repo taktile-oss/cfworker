@@ -93,7 +93,7 @@ let inheritedProperties = false;
  * Ajv's test for a present property: the value is not `undefined`, so a
  * member of `Object.prototype`, such as `constructor`, is always present.
  */
-function hasProperty(instance: object, key: string): boolean {
+export function hasProperty(instance: object, key: string): boolean {
   return inheritedProperties
     ? (instance as Record<string, unknown>)[key] !== undefined
     : hasOwnProperty(instance, key);
@@ -104,11 +104,34 @@ function hasProperty(instance: object, key: string): boolean {
  * code never reports the property with the empty name as missing, unless
  * `required` is long enough to be checked in a loop.
  */
-function isMissing(instance: object, key: string, count = 0): boolean {
+export function isMissing(instance: object, key: string, count = 0): boolean {
   return (
     !hasProperty(instance, key) &&
     !(inheritedProperties && key === '' && count < AJV_LOOP_REQUIRED)
   );
+}
+
+/**
+ * Whether a number is a multiple of a divisor, as the `multipleOf` option of
+ * the running validation divides.
+ */
+export function isMultiple(instance: number, divisor: number): boolean {
+  return ajvMultipleOf
+    ? isAjvMultipleOf(instance, divisor)
+    : isMultipleOf(instance, divisor);
+}
+
+/** The options of the running validation that change how a keyword reads. */
+export function runningOptions(): {
+  nullable: boolean;
+  ajvFormats: boolean;
+  inheritedProperties: boolean;
+} {
+  return {
+    nullable: nullableKeyword,
+    ajvFormats: ajvFormatKeyword,
+    inheritedProperties
+  };
 }
 
 /** Ajv's default for its `loopRequired` option. */
@@ -206,16 +229,12 @@ function ajvEntersSchema(
 }
 
 /**
- * Like {@link validate}, with the options of a `Validator`. Options are read
- * for the draft they belong to and ignored for the others.
- */
-/**
  * Resolves a reference with a JSON pointer to a place that `dereference` did
  * not register, because no keyword gives a schema there: an item of `enum`,
  * the value of `const` or of an unknown keyword. A value that is not a schema,
  * such as an array or a number, validates everything.
  */
-function resolveByPointer(
+export function resolveByPointer(
   uri: string,
   lookup: Record<string, Schema | boolean>
 ): Schema | boolean | undefined {
@@ -264,14 +283,16 @@ function resolveByPointer(
   return schema;
 }
 
-export function validateWithOptions(
-  instance: any,
+/**
+ * Runs a function with the options of a `Validator` in force, and restores
+ * the options of the validation that was running before.
+ */
+export function runWithOptions<T>(
   schema: Schema | boolean,
   draft: SchemaDraft,
-  lookup: Record<string, Schema | boolean>,
-  shortCircuit: boolean,
-  options: ValidatorOptions
-): ValidationResult {
+  options: ValidatorOptions,
+  run: () => T
+): T {
   const previousNullable = nullableKeyword;
   const previousDynamic = ajvDynamic;
   const previousFormat = ajvFormatKeyword;
@@ -286,15 +307,7 @@ export function validateWithOptions(
       ? { anchors: Object.create(null), root: schema, composite: false }
       : null;
   try {
-    // Ajv's resolution depends on where the evaluation stops, so every
-    // keyword stops at its first error.
-    return validate(
-      instance,
-      schema,
-      draft,
-      lookup,
-      shortCircuit || ajvDynamic !== null
-    );
+    return run();
   } finally {
     nullableKeyword = previousNullable;
     ajvDynamic = previousDynamic;
@@ -302,6 +315,31 @@ export function validateWithOptions(
     ajvMultipleOf = previousMultipleOf;
     inheritedProperties = previousInherited;
   }
+}
+
+/**
+ * Like {@link validate}, with the options of a `Validator`. Options are read
+ * for the draft they belong to and ignored for the others.
+ */
+export function validateWithOptions(
+  instance: any,
+  schema: Schema | boolean,
+  draft: SchemaDraft,
+  lookup: Record<string, Schema | boolean>,
+  shortCircuit: boolean,
+  options: ValidatorOptions
+): ValidationResult {
+  // Ajv's resolution depends on where the evaluation stops, so every
+  // keyword stops at its first error.
+  return runWithOptions(schema, draft, options, () =>
+    validate(
+      instance,
+      schema,
+      draft,
+      lookup,
+      shortCircuit || ajvDynamic !== null
+    )
+  );
 }
 
 const validateComposite: typeof validate = (...args) => {
@@ -481,7 +519,7 @@ function validateSchema(
     recursiveAnchor = schema;
   }
 
-  if ($recursiveRef === '#') {
+  if ($recursiveRef === '#' && ajvDynamic === null) {
     const refSchema =
       recursiveAnchor === null
         ? (lookup[__absolute_recursive_ref__!] as Schema)
@@ -542,51 +580,63 @@ function validateSchema(
     }
   }
 
+  if (ajvDynamic !== null) {
+    // Ajv calls a validation function here: the one of the anchor, or the
+    // one this schema is part of. It reads `$recursiveRef` the same way.
+    const scope = ajvDynamic;
+    for (const keyword of ['$dynamicRef', '$recursiveRef'] as const) {
+      const reference = schema[keyword];
+      if (
+        typeof reference !== 'string' ||
+        reference[0] !== '#' ||
+        errors.length > 0
+      ) {
+        continue;
+      }
+      const previousRoot = scope.root;
+      const previousComposite = scope.composite;
+      const anchored = scope.anchors[reference.slice(1)];
+      if (anchored !== undefined) {
+        scope.root = anchored;
+      }
+      scope.composite = false;
+      const keywordLocation = `${schemaLocation}/${keyword}`;
+      let result: ValidationResult;
+      try {
+        result = validate(
+          instance,
+          scope.root,
+          draft,
+          lookup,
+          shortCircuit,
+          recursiveAnchor,
+          instanceLocation,
+          keywordLocation,
+          evaluated
+        );
+      } finally {
+        scope.root = previousRoot;
+        scope.composite = previousComposite;
+      }
+      if (!result.valid) {
+        errors.push(
+          {
+            instanceLocation,
+            keyword,
+            keywordLocation,
+            error: 'A subschema had errors.'
+          },
+          ...result.errors
+        );
+      }
+    }
+  }
+
   if (
     $dynamicRef !== undefined &&
-    ajvDynamic !== null &&
-    $dynamicRef[0] === '#'
+    draft === '2020-12' &&
+    (ajvDynamic === null || $dynamicRef[0] !== '#')
   ) {
-    // Ajv calls a validation function here: the one of the anchor, or the
-    // one this schema is part of.
-    const scope = ajvDynamic;
-    const previousRoot = scope.root;
-    const previousComposite = scope.composite;
-    const anchored = scope.anchors[$dynamicRef.slice(1)];
-    if (anchored !== undefined) {
-      scope.root = anchored;
-    }
-    scope.composite = false;
-    const keywordLocation = `${schemaLocation}/$dynamicRef`;
-    let result: ValidationResult;
-    try {
-      result = validate(
-        instance,
-        scope.root,
-        draft,
-        lookup,
-        shortCircuit,
-        recursiveAnchor,
-        instanceLocation,
-        keywordLocation,
-        evaluated
-      );
-    } finally {
-      scope.root = previousRoot;
-      scope.composite = previousComposite;
-    }
-    if (!result.valid) {
-      errors.push(
-        {
-          instanceLocation,
-          keyword: '$dynamicRef',
-          keywordLocation,
-          error: 'A subschema had errors.'
-        },
-        ...result.errors
-      );
-    }
-  } else if ($dynamicRef !== undefined && draft === '2020-12') {
     const uri = __absolute_dynamic_ref__ || $dynamicRef;
     let refSchema = lookup[uri];
     if (refSchema === undefined) {

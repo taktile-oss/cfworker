@@ -1,5 +1,6 @@
 import worker from '../../../test-worker.js';
 import './ajv-compat.spec.js';
+import './ajv-error.spec.js';
 import './differential.spec.js';
 import './index.spec.js';
 import './no-eval.spec.js';

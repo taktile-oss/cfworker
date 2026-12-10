@@ -1,3 +1,4 @@
+export * from './ajv-error.js';
 export * from './deep-compare-strict.js';
 export * from './dereference.js';
 export * from './format-ajv.js';
