@@ -517,6 +517,20 @@ function decodeOwnPointerPart(part: string): string {
     .replace(/~0/g, '~');
 }
 
+// Ajv resolves a `$ref`, and the `$id` of its target, with a URI parser that
+// throws for a reference it cannot parse.
+function malformedUri(reference: string): string | null {
+  if (INCOMPLETE_PERCENT_ENCODING.test(reference)) {
+    return 'URI contains malformed percent-encoding.';
+  }
+  try {
+    new URL(reference, RELATIVE_ROOT);
+    return null;
+  } catch {
+    return 'URI host is malformed.';
+  }
+}
+
 function resolvePointer(
   target: unknown,
   pointer: string,
@@ -762,7 +776,19 @@ function checkRef(
   if ((ref === '#' || ref === '#/') && context.resourceId === context.rootId) {
     return;
   }
+  const refPath = `${location.pointer}/$ref`;
+  const malformedRef = malformedUri(ref);
+  if (malformedRef) {
+    throw new Failure('compile', malformedRef, refPath);
+  }
   const target = resolveRef(ref, context);
+  if (isSchemaObject(target) && target !== context.root) {
+    const malformedId =
+      typeof target['$id'] === 'string' && malformedUri(target['$id']);
+    if (malformedId) {
+      throw new Failure('compile', malformedId, refPath);
+    }
+  }
   if (target === undefined) {
     throw new Failure(
       'ref',
