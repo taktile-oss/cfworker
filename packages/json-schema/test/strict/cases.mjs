@@ -1499,6 +1499,41 @@ const metaSchema = {
   }
 };
 
+// A lone surrogate is a string that is not well-formed Unicode: `encodeURI`
+// and `encodeURIComponent` throw for it.
+const loneSurrogates = {
+  'lone surrogate as a property name': {
+    type: 'object',
+    properties: { '\ud800': { type: 'string' } }
+  },
+  'lone surrogate as a definition name': {
+    type: 'object',
+    $defs: { '\ud800': { type: 'string' } }
+  },
+  'lone surrogate as a dependentRequired key': {
+    type: 'object',
+    dependentRequired: { '\ud800': ['b'] }
+  },
+  'lone surrogate as a dependentSchemas key': {
+    type: 'object',
+    dependentSchemas: { '\ud800': { required: ['b'] } }
+  },
+  'lone surrogate in required': {
+    type: 'object',
+    required: ['\ud800']
+  },
+  'lone surrogate in an enum': { enum: ['\ud800'] },
+  'lone surrogate in a keyword of the wrong type': {
+    type: 'object',
+    properties: { '\udfff': { type: 'string', minLength: '1' } }
+  },
+  '$ref to a definition named by a lone surrogate': {
+    type: 'object',
+    $defs: { '\ud800': { type: 'string' } },
+    properties: { a: { $ref: '#/$defs/%ED%A0%80' } }
+  }
+};
+
 export const cases = {
   ...annotations,
   ...keywords,
@@ -1511,6 +1546,7 @@ export const cases = {
   ...order,
   ...beside,
   ...metaSchema,
+  ...loneSurrogates,
   'order form': orderForm,
   'order form with a mistyped extra keyword': { ...orderForm, hidden: 'true' },
   'order form with a missing definition': {

@@ -10002,6 +10002,160 @@
       }
     },
     {
+      "name": "lone surrogate as a property name",
+      "schema": {
+        "type": "object",
+        "properties": { "\ud800": { "type": "string" } }
+      },
+      "expected": [
+        { "valid": false, "message": "URI malformed" },
+        { "valid": false, "message": "URI malformed" },
+        { "valid": false, "message": "URI malformed" }
+      ],
+      "expectedNonStrict": [
+        { "valid": false, "message": "URI malformed" },
+        { "valid": false, "message": "URI malformed" },
+        { "valid": false, "message": "URI malformed" }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "lone surrogate as a definition name",
+      "schema": {
+        "type": "object",
+        "$defs": { "\ud800": { "type": "string" } }
+      },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }],
+      "expectedNonStrict": [
+        { "valid": true },
+        { "valid": true },
+        { "valid": true }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "lone surrogate as a dependentRequired key",
+      "schema": { "type": "object", "dependentRequired": { "\ud800": ["b"] } },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }],
+      "expectedNonStrict": [
+        { "valid": true },
+        { "valid": true },
+        { "valid": true }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "lone surrogate as a dependentSchemas key",
+      "schema": {
+        "type": "object",
+        "dependentSchemas": { "\ud800": { "required": ["b"] } }
+      },
+      "expected": [
+        { "valid": false, "message": "URI malformed" },
+        { "valid": false, "message": "URI malformed" },
+        { "valid": false, "message": "URI malformed" }
+      ],
+      "expectedNonStrict": [
+        { "valid": false, "message": "URI malformed" },
+        { "valid": false, "message": "URI malformed" },
+        { "valid": false, "message": "URI malformed" }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "lone surrogate in required",
+      "schema": { "type": "object", "required": ["\ud800"] },
+      "expected": [
+        {
+          "valid": false,
+          "message": "strict mode: required property \"\ud800\" is not defined at \"#\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"\ud800\" is not defined at \"#\" (strictRequired)"
+        },
+        {
+          "valid": false,
+          "message": "strict mode: required property \"\ud800\" is not defined at \"#\" (strictRequired)"
+        }
+      ],
+      "expectedNonStrict": [
+        { "valid": true },
+        { "valid": true },
+        { "valid": true }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "lone surrogate in an enum",
+      "schema": { "enum": ["\ud800"] },
+      "expected": [{ "valid": true }, { "valid": true }, { "valid": true }],
+      "expectedNonStrict": [
+        { "valid": true },
+        { "valid": true },
+        { "valid": true }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
+      "name": "lone surrogate in a keyword of the wrong type",
+      "schema": {
+        "type": "object",
+        "properties": { "\udfff": { "type": "string", "minLength": "1" } }
+      },
+      "expected": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/properties/\udfff/minLength must be integer"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/properties/\udfff/minLength must be integer"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/properties/\udfff/minLength must be integer"
+        }
+      ],
+      "expectedNonStrict": [
+        {
+          "valid": false,
+          "message": "schema is invalid: data/properties/\udfff/minLength must be integer"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/properties/\udfff/minLength must be integer"
+        },
+        {
+          "valid": false,
+          "message": "schema is invalid: data/properties/\udfff/minLength must be integer"
+        }
+      ],
+      "expectedMetaSchema": {
+        "valid": false,
+        "message": "schema is invalid: data/properties/\udfff/minLength must be integer"
+      }
+    },
+    {
+      "name": "$ref to a definition named by a lone surrogate",
+      "schema": {
+        "type": "object",
+        "$defs": { "\ud800": { "type": "string" } },
+        "properties": { "a": { "$ref": "#/$defs/%ED%A0%80" } }
+      },
+      "expected": [
+        { "valid": false, "message": "URI malformed" },
+        { "valid": false, "message": "URI malformed" },
+        { "valid": false, "message": "URI malformed" }
+      ],
+      "expectedNonStrict": [
+        { "valid": false, "message": "URI malformed" },
+        { "valid": false, "message": "URI malformed" },
+        { "valid": false, "message": "URI malformed" }
+      ],
+      "expectedMetaSchema": { "valid": true }
+    },
+    {
       "name": "order form",
       "schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
