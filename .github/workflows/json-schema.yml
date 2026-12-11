@@ -1,0 +1,41 @@
+name: json-schema
+
+# The integration branch of this fork. `build.yml` covers pull requests to
+# `main`, which follows cfworker/cfworker.
+on:
+  pull_request:
+    branches:
+      - json-schema-integration
+  push:
+    branches:
+      - json-schema-integration
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # ajv-formats orders a time without an offset in the local time zone.
+      TZ: UTC
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Use Node.js 26.x
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26.x
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck --workspace=@cfworker/json-schema
+      - run: npm run build --workspace=@cfworker/json-schema
+      - run: npm test --workspace=@cfworker/json-schema
+      - name: Check that the fixtures are what Ajv gives
+        working-directory: packages/json-schema
+        run: |
+          node test/strict/generate-fixtures.mjs
+          node test/ajv-compat/generate-fixtures.mjs
+          git diff --exit-code -- test
