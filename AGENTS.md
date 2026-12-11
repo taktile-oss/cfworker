@@ -32,7 +32,8 @@ differential tests. Agents maintain it. Everything else about the repository is 
 
 Run from `packages/json-schema`: `npm test`, `npm run typecheck`. Run from the root: `npm run lint`.
 The tests run in the Workers runtime and print little when they pass; the exit code is the result.
-CI does not run on this fork, so these local runs are the only check. Say so in the pull request.
+The `json-schema` workflow runs the same checks for every pull request and push to `json-schema-integration`,
+and fails when the fixtures differ from what Ajv gives. Merge only when it has passed.
 
 ## This repository is public
 
