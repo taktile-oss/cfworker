@@ -23,19 +23,4 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Use Node.js 26.x
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 26.x
-          cache: npm
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run typecheck --workspace=@cfworker/json-schema
-      - run: npm run build --workspace=@cfworker/json-schema
-      - run: npm test --workspace=@cfworker/json-schema
-      - name: Check that the fixtures are what Ajv gives
-        working-directory: packages/json-schema
-        run: |
-          node test/strict/generate-fixtures.mjs
-          node test/ajv-compat/generate-fixtures.mjs
-          git diff --exit-code -- test
+      - uses: ./.github/actions/json-schema-checks

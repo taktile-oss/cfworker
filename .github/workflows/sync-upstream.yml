@@ -1,0 +1,59 @@
+name: sync-upstream
+
+# Keeps `main` equal to cfworker/cfworker `main`, then merges it into the
+# integration branch if the json-schema checks pass on the merge.
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'taktile-oss/cfworker'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # ajv-formats orders a time without an offset in the local time zone.
+      TZ: UTC
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout the integration branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: json-schema-integration
+          fetch-depth: 0
+      - name: Fast-forward main from cfworker/cfworker
+        run: |
+          # Fails if `main` has commits that upstream lacks; `main` takes no commits of its own.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/merge-upstream" -f branch=main --jq .message
+      - name: Merge main into the integration branch
+        id: merge
+        run: |
+          git fetch origin main
+          if git merge-base --is-ancestor origin/main HEAD; then
+            echo "The integration branch already has main."
+            echo "merged=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git merge --no-ff -m "Merge cfworker/cfworker main into json-schema-integration" origin/main; then
+            echo "::error::main conflicts with json-schema-integration. Merge it by hand, see AGENTS.md."
+            exit 1
+          fi
+          echo "merged=true" >> "$GITHUB_OUTPUT"
+      - if: steps.merge.outputs.merged == 'true'
+        uses: ./.github/actions/json-schema-checks
+      - name: Push the merge
+        if: steps.merge.outputs.merged == 'true'
+        run: |
+          # The workflow token cannot push a change to a workflow file. If upstream
+          # changed one, this push is refused: merge by hand, see AGENTS.md.
+          git push origin HEAD:json-schema-integration
