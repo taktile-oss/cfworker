@@ -1,0 +1,28 @@
+name: json-schema checks
+description: Lint, typecheck, build and test @cfworker/json-schema, and check the fixtures against Ajv.
+
+runs:
+  using: composite
+  steps:
+    - name: Use Node.js 26.x
+      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version: 26.x
+        cache: npm
+    - run: npm ci
+      shell: bash
+    - run: npm run lint
+      shell: bash
+    - run: npm run typecheck --workspace=@cfworker/json-schema
+      shell: bash
+    - run: npm run build --workspace=@cfworker/json-schema
+      shell: bash
+    - run: npm test --workspace=@cfworker/json-schema
+      shell: bash
+    - name: Check that the fixtures are what Ajv gives
+      shell: bash
+      working-directory: packages/json-schema
+      run: |
+        node test/strict/generate-fixtures.mjs
+        node test/ajv-compat/generate-fixtures.mjs
+        git diff --exit-code -- test

@@ -42,6 +42,11 @@ links, no customer or usage data, no internal paths.
 
 ## Syncing with upstream
 
-Fast-forward `main` from cfworker/cfworker, then merge `main` into `json-schema-integration` with a merge
-commit. Resolve conflicts in favour of upstream where it has since implemented the same thing, and remove the
-fork's version.
+The `sync-upstream` workflow runs each day. It fast-forwards `main` from cfworker/cfworker, merges `main`
+into `json-schema-integration` with a merge commit, runs the json-schema checks on the merge and pushes it
+when they pass. A sync merge gets no tag and moves no downstream pin.
+
+The workflow fails, and a person or agent merges by hand, when the merge conflicts, when the checks fail, or
+when upstream changed a workflow file (the workflow token may not push that). Resolve conflicts in favour of
+upstream where it has since implemented the same thing, and remove the fork's version. After each sync,
+check whether upstream now covers something the fork carries, even when nothing conflicted.
