@@ -2684,6 +2684,436 @@
       ]
     },
     {
+      "name": "{\"$ref\":\"#/$defs/x\",\"anyOf\":[{\"unevaluatedProperties\":false}],\"$defs\":{\"x\":{\"properties\":{\"a\":true}}}}",
+      "schema": {
+        "$ref": "#/$defs/x",
+        "anyOf": [{ "unevaluatedProperties": false }],
+        "$defs": { "x": { "properties": { "a": true } } }
+      },
+      "errors": [
+        {
+          "instancePath": "",
+          "schemaPath": "#/anyOf/0/unevaluatedProperties",
+          "keyword": "unevaluatedProperties",
+          "message": "must NOT have unevaluated properties",
+          "instances": [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+        }
+      ]
+    },
+    {
+      "name": "{\"allOf\":[{\"properties\":{\"a\":true}}],\"anyOf\":[{\"unevaluatedProperties\":false}]}",
+      "schema": {
+        "allOf": [{ "properties": { "a": true } }],
+        "anyOf": [{ "unevaluatedProperties": false }]
+      },
+      "errors": [
+        {
+          "instancePath": "",
+          "schemaPath": "#/anyOf/0/unevaluatedProperties",
+          "keyword": "unevaluatedProperties",
+          "message": "must NOT have unevaluated properties",
+          "instances": [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+        }
+      ]
+    },
+    {
+      "name": "{\"properties\":{\"a\":true},\"anyOf\":[{\"unevaluatedProperties\":false}]}",
+      "schema": {
+        "properties": { "a": true },
+        "anyOf": [{ "unevaluatedProperties": false }]
+      },
+      "errors": [
+        {
+          "instancePath": "",
+          "schemaPath": "#/anyOf/0/unevaluatedProperties",
+          "keyword": "unevaluatedProperties",
+          "message": "must NOT have unevaluated properties",
+          "instances": [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+        }
+      ]
+    },
+    {
+      "name": "{\"$ref\":\"#/$defs/x\",\"allOf\":[{\"unevaluatedProperties\":false}],\"$defs\":{\"x\":{\"properties\":{\"a\":true}}}}",
+      "schema": {
+        "$ref": "#/$defs/x",
+        "allOf": [{ "unevaluatedProperties": false }],
+        "$defs": { "x": { "properties": { "a": true } } }
+      },
+      "errors": [
+        {
+          "instancePath": "",
+          "schemaPath": "#/allOf/0/unevaluatedProperties",
+          "keyword": "unevaluatedProperties",
+          "message": "must NOT have unevaluated properties",
+          "instances": [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+        }
+      ]
+    },
+    {
+      "name": "{\"allOf\":[{\"unevaluatedProperties\":false}]}",
+      "schema": { "allOf": [{ "unevaluatedProperties": false }] },
+      "errors": [
+        {
+          "instancePath": "",
+          "schemaPath": "#/allOf/0/unevaluatedProperties",
+          "keyword": "unevaluatedProperties",
+          "message": "must NOT have unevaluated properties",
+          "instances": [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+        }
+      ]
+    },
+    {
+      "name": "{\"properties\":{\"a\":true},\"allOf\":[{\"unevaluatedProperties\":false}]}",
+      "schema": {
+        "properties": { "a": true },
+        "allOf": [{ "unevaluatedProperties": false }]
+      },
+      "errors": [
+        {
+          "instancePath": "",
+          "schemaPath": "#/allOf/0/unevaluatedProperties",
+          "keyword": "unevaluatedProperties",
+          "message": "must NOT have unevaluated properties",
+          "instances": [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+        }
+      ]
+    },
+    {
+      "name": "{\"$ref\":\"#/$defs/x\",\"oneOf\":[{\"unevaluatedProperties\":false}],\"$defs\":{\"x\":{\"properties\":{\"a\":true}}}}",
+      "schema": {
+        "$ref": "#/$defs/x",
+        "oneOf": [{ "unevaluatedProperties": false }],
+        "$defs": { "x": { "properties": { "a": true } } }
+      },
+      "errors": [
+        {
+          "instancePath": "",
+          "schemaPath": "#/oneOf/0/unevaluatedProperties",
+          "keyword": "unevaluatedProperties",
+          "message": "must NOT have unevaluated properties",
+          "instances": [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+        }
+      ]
+    },
+    {
+      "name": "{\"allOf\":[{\"properties\":{\"a\":true}}],\"oneOf\":[{\"unevaluatedProperties\":false}]}",
+      "schema": {
+        "allOf": [{ "properties": { "a": true } }],
+        "oneOf": [{ "unevaluatedProperties": false }]
+      },
+      "errors": [
+        {
+          "instancePath": "",
+          "schemaPath": "#/oneOf/0/unevaluatedProperties",
+          "keyword": "unevaluatedProperties",
+          "message": "must NOT have unevaluated properties",
+          "instances": [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+        }
+      ]
+    },
+    {
+      "name": "{\"properties\":{\"a\":true},\"oneOf\":[{\"unevaluatedProperties\":false}]}",
+      "schema": {
+        "properties": { "a": true },
+        "oneOf": [{ "unevaluatedProperties": false }]
+      },
+      "errors": [
+        {
+          "instancePath": "",
+          "schemaPath": "#/oneOf/0/unevaluatedProperties",
+          "keyword": "unevaluatedProperties",
+          "message": "must NOT have unevaluated properties",
+          "instances": [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+        }
+      ]
+    },
+    {
+      "name": "{\"$ref\":\"#/$defs/x\",\"if\":true,\"then\":{\"unevaluatedProperties\":false},\"$defs\":{\"x\":{\"properties\":{\"a\":true}}}}",
+      "schema": {
+        "$ref": "#/$defs/x",
+        "if": true,
+        "then": { "unevaluatedProperties": false },
+        "$defs": { "x": { "properties": { "a": true } } }
+      },
+      "errors": [
+        {
+          "instancePath": "",
+          "schemaPath": "#/then/unevaluatedProperties",
+          "keyword": "unevaluatedProperties",
+          "message": "must NOT have unevaluated properties",
+          "instances": [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+        }
+      ]
+    },
+    {
+      "name": "{\"allOf\":[{\"properties\":{\"a\":true}}],\"if\":true,\"then\":{\"unevaluatedProperties\":false}}",
+      "schema": {
+        "allOf": [{ "properties": { "a": true } }],
+        "if": true,
+        "then": { "unevaluatedProperties": false }
+      },
+      "errors": [
+        {
+          "instancePath": "",
+          "schemaPath": "#/then/unevaluatedProperties",
+          "keyword": "unevaluatedProperties",
+          "message": "must NOT have unevaluated properties",
+          "instances": [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+        }
+      ]
+    },
+    {
+      "name": "{\"properties\":{\"a\":true},\"if\":true,\"then\":{\"unevaluatedProperties\":false}}",
+      "schema": {
+        "properties": { "a": true },
+        "if": true,
+        "then": { "unevaluatedProperties": false }
+      },
+      "errors": [
+        {
+          "instancePath": "",
+          "schemaPath": "#/then/unevaluatedProperties",
+          "keyword": "unevaluatedProperties",
+          "message": "must NOT have unevaluated properties",
+          "instances": [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+        }
+      ]
+    },
+    {
+      "name": "{\"$ref\":\"#/$defs/x\",\"if\":false,\"else\":{\"unevaluatedProperties\":false},\"$defs\":{\"x\":{\"properties\":{\"a\":true}}}}",
+      "schema": {
+        "$ref": "#/$defs/x",
+        "if": false,
+        "else": { "unevaluatedProperties": false },
+        "$defs": { "x": { "properties": { "a": true } } }
+      },
+      "errors": [
+        {
+          "instancePath": "",
+          "schemaPath": "#/else/unevaluatedProperties",
+          "keyword": "unevaluatedProperties",
+          "message": "must NOT have unevaluated properties",
+          "instances": [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+        }
+      ]
+    },
+    {
+      "name": "{\"allOf\":[{\"properties\":{\"a\":true}}],\"if\":false,\"else\":{\"unevaluatedProperties\":false}}",
+      "schema": {
+        "allOf": [{ "properties": { "a": true } }],
+        "if": false,
+        "else": { "unevaluatedProperties": false }
+      },
+      "errors": [
+        {
+          "instancePath": "",
+          "schemaPath": "#/else/unevaluatedProperties",
+          "keyword": "unevaluatedProperties",
+          "message": "must NOT have unevaluated properties",
+          "instances": [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+        }
+      ]
+    },
+    {
+      "name": "{\"properties\":{\"a\":true},\"if\":false,\"else\":{\"unevaluatedProperties\":false}}",
+      "schema": {
+        "properties": { "a": true },
+        "if": false,
+        "else": { "unevaluatedProperties": false }
+      },
+      "errors": [
+        {
+          "instancePath": "",
+          "schemaPath": "#/else/unevaluatedProperties",
+          "keyword": "unevaluatedProperties",
+          "message": "must NOT have unevaluated properties",
+          "instances": [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+        }
+      ]
+    },
+    {
+      "name": "{\"$ref\":\"#/$defs/x\",\"dependentSchemas\":{\"a\":{\"unevaluatedProperties\":false}},\"$defs\":{\"x\":{\"properties\":{\"a\":true}}}}",
+      "schema": {
+        "$ref": "#/$defs/x",
+        "dependentSchemas": { "a": { "unevaluatedProperties": false } },
+        "$defs": { "x": { "properties": { "a": true } } }
+      },
+      "errors": [
+        {
+          "instancePath": "",
+          "schemaPath": "#/dependentSchemas/a/unevaluatedProperties",
+          "keyword": "unevaluatedProperties",
+          "message": "must NOT have unevaluated properties",
+          "instances": [22, 23, 25, 26, 27, 28, 29, 30, 31]
+        }
+      ]
+    },
+    {
+      "name": "{\"allOf\":[{\"properties\":{\"a\":true}}],\"dependentSchemas\":{\"a\":{\"unevaluatedProperties\":false}}}",
+      "schema": {
+        "allOf": [{ "properties": { "a": true } }],
+        "dependentSchemas": { "a": { "unevaluatedProperties": false } }
+      },
+      "errors": [
+        {
+          "instancePath": "",
+          "schemaPath": "#/dependentSchemas/a/unevaluatedProperties",
+          "keyword": "unevaluatedProperties",
+          "message": "must NOT have unevaluated properties",
+          "instances": [22, 23, 25, 26, 27, 28, 29, 30, 31]
+        }
+      ]
+    },
+    {
+      "name": "{\"properties\":{\"a\":true},\"dependentSchemas\":{\"a\":{\"unevaluatedProperties\":false}}}",
+      "schema": {
+        "properties": { "a": true },
+        "dependentSchemas": { "a": { "unevaluatedProperties": false } }
+      },
+      "errors": [
+        {
+          "instancePath": "",
+          "schemaPath": "#/dependentSchemas/a/unevaluatedProperties",
+          "keyword": "unevaluatedProperties",
+          "message": "must NOT have unevaluated properties",
+          "instances": [22, 23, 25, 26, 27, 28, 29, 30, 31]
+        }
+      ]
+    },
+    {
+      "name": "{\"if\":{\"properties\":{\"a\":true}},\"then\":{\"unevaluatedProperties\":false}}",
+      "schema": {
+        "if": { "properties": { "a": true } },
+        "then": { "unevaluatedProperties": false }
+      },
+      "errors": [
+        {
+          "instancePath": "",
+          "schemaPath": "#/then/unevaluatedProperties",
+          "keyword": "unevaluatedProperties",
+          "message": "must NOT have unevaluated properties",
+          "instances": [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+        }
+      ]
+    },
+    {
+      "name": "{\"$ref\":\"#/$defs/x\",\"anyOf\":[{\"unevaluatedItems\":false}],\"$defs\":{\"x\":{\"prefixItems\":[true]}}}",
+      "schema": {
+        "$ref": "#/$defs/x",
+        "anyOf": [{ "unevaluatedItems": false }],
+        "$defs": { "x": { "prefixItems": [true] } }
+      },
+      "errors": [
+        {
+          "instancePath": "",
+          "schemaPath": "#/anyOf/0/unevaluatedItems",
+          "keyword": "unevaluatedItems",
+          "message": "must NOT have more than 0 items",
+          "instances": [13, 14, 15, 16, 17, 18, 19, 20]
+        }
+      ]
+    },
+    {
+      "name": "{\"if\":{\"prefixItems\":[true]},\"then\":{\"unevaluatedItems\":false}}",
+      "schema": {
+        "if": { "prefixItems": [true] },
+        "then": { "unevaluatedItems": false }
+      },
+      "errors": [
+        {
+          "instancePath": "",
+          "schemaPath": "#/then/unevaluatedItems",
+          "keyword": "unevaluatedItems",
+          "message": "must NOT have more than 0 items",
+          "instances": [13, 14, 15, 16, 17, 18, 19, 20]
+        }
+      ]
+    },
+    {
+      "name": "{\"prefixItems\":[true],\"if\":true,\"then\":{\"unevaluatedItems\":false}}",
+      "schema": {
+        "prefixItems": [true],
+        "if": true,
+        "then": { "unevaluatedItems": false }
+      },
+      "errors": [
+        {
+          "instancePath": "",
+          "schemaPath": "#/then/unevaluatedItems",
+          "keyword": "unevaluatedItems",
+          "message": "must NOT have more than 0 items",
+          "instances": [13, 14, 15, 16, 17, 18, 19, 20]
+        }
+      ]
+    },
+    {
+      "name": "{\"if\":true,\"then\":{\"properties\":{\"a\":true}},\"unevaluatedProperties\":false}",
+      "schema": {
+        "if": true,
+        "then": { "properties": { "a": true } },
+        "unevaluatedProperties": false
+      },
+      "errors": [
+        {
+          "instancePath": "",
+          "schemaPath": "#/unevaluatedProperties",
+          "keyword": "unevaluatedProperties",
+          "message": "must NOT have unevaluated properties",
+          "instances": [24, 25, 26, 27, 32, 33]
+        }
+      ]
+    },
+    {
+      "name": "{\"if\":false,\"else\":{\"properties\":{\"a\":true}},\"unevaluatedProperties\":false}",
+      "schema": {
+        "if": false,
+        "else": { "properties": { "a": true } },
+        "unevaluatedProperties": false
+      },
+      "errors": [
+        {
+          "instancePath": "",
+          "schemaPath": "#/unevaluatedProperties",
+          "keyword": "unevaluatedProperties",
+          "message": "must NOT have unevaluated properties",
+          "instances": [24, 25, 26, 27, 32, 33]
+        }
+      ]
+    },
+    {
+      "name": "{\"dependentSchemas\":{\"a\":{\"properties\":{\"a\":true}}},\"unevaluatedProperties\":false}",
+      "schema": {
+        "dependentSchemas": { "a": { "properties": { "a": true } } },
+        "unevaluatedProperties": false
+      },
+      "errors": [
+        {
+          "instancePath": "",
+          "schemaPath": "#/unevaluatedProperties",
+          "keyword": "unevaluatedProperties",
+          "message": "must NOT have unevaluated properties",
+          "instances": [24, 25, 26, 27, 32, 33]
+        }
+      ]
+    },
+    {
+      "name": "{\"if\":true,\"then\":{\"prefixItems\":[true]},\"unevaluatedItems\":false}",
+      "schema": {
+        "if": true,
+        "then": { "prefixItems": [true] },
+        "unevaluatedItems": false
+      },
+      "errors": [
+        {
+          "instancePath": "",
+          "schemaPath": "#/unevaluatedItems",
+          "keyword": "unevaluatedItems",
+          "message": "must NOT have more than 1 items",
+          "instances": [14, 15, 16, 17, 20]
+        }
+      ]
+    },
+    {
       "name": "{\"type\":\"object\",\"properties\":{\"a\":{\"type\":\"string\",\"format\":\"date\",\"formatMinimum\":\"2020-01-01\"},\"b\":{\"type\":\"array\",\"items\":{\"type\":\"integer\",\"minimum\":0},\"minItems\":1}},\"required\":[\"a\"],\"additionalProperties\":false}",
       "schema": {
         "type": "object",
