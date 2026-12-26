@@ -271,6 +271,43 @@ const schemas = [
   },
   { additionalProperties: { contains: number } },
   { patternProperties: { '.': { not: number } } },
+  // unevaluated keywords in a subschema, beside a keyword with annotations
+  ...[
+    { anyOf: [{ unevaluatedProperties: false }] },
+    { allOf: [{ unevaluatedProperties: false }] },
+    { oneOf: [{ unevaluatedProperties: false }] },
+    { if: true, then: { unevaluatedProperties: false } },
+    { if: false, else: { unevaluatedProperties: false } },
+    { dependentSchemas: { a: { unevaluatedProperties: false } } }
+  ].flatMap(schema => [
+    { $ref: '#/$defs/x', ...schema, $defs: { x: { properties: { a: true } } } },
+    { allOf: [{ properties: { a: true } }], ...schema },
+    { properties: { a: true }, ...schema }
+  ]),
+  { if: { properties: { a: true } }, then: { unevaluatedProperties: false } },
+  {
+    $ref: '#/$defs/x',
+    anyOf: [{ unevaluatedItems: false }],
+    $defs: { x: { prefixItems: [true] } }
+  },
+  { if: { prefixItems: [true] }, then: { unevaluatedItems: false } },
+  { prefixItems: [true], if: true, then: { unevaluatedItems: false } },
+  // annotations of a subschema, read by the keyword beside it
+  {
+    if: true,
+    then: { properties: { a: true } },
+    unevaluatedProperties: false
+  },
+  {
+    if: false,
+    else: { properties: { a: true } },
+    unevaluatedProperties: false
+  },
+  {
+    dependentSchemas: { a: { properties: { a: true } } },
+    unevaluatedProperties: false
+  },
+  { if: true, then: { prefixItems: [true] }, unevaluatedItems: false },
   {
     type: 'object',
     properties: {

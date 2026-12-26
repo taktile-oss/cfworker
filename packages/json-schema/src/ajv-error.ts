@@ -411,7 +411,7 @@ function typeless(
     const before = run.errors.length;
     let matched = false;
     for (let index = 0; index < schema.anyOf.length; index++) {
-      const branch: Evaluated = Object.create(evaluated);
+      const branch: Evaluated = Object.create(null);
       if (
         evaluate(
           run,
@@ -436,7 +436,7 @@ function typeless(
     let matches = 0;
     // Ajv does not evaluate the subschemas after a second match.
     for (let index = 0; index < schema.oneOf.length && matches < 2; index++) {
-      const branch: Evaluated = Object.create(evaluated);
+      const branch: Evaluated = Object.create(null);
       if (
         evaluate(
           run,
@@ -463,7 +463,7 @@ function typeless(
 
   if (Array.isArray(schema.allOf)) {
     for (let index = 0; index < schema.allOf.length; index++) {
-      const branch: Evaluated = Object.create(evaluated);
+      const branch: Evaluated = Object.create(null);
       if (
         !evaluate(
           run,
@@ -502,11 +502,14 @@ function typeless(
       Object.assign(evaluated, condition);
     }
     const clause = matched ? 'then' : 'else';
-    if (
-      schema[clause] !== undefined &&
-      !evaluate(run, schema[clause], data, inPlace(context, clause), evaluated)
-    ) {
-      return failAfter(run, context, 'if', `must match "${clause}" schema`);
+    if (schema[clause] !== undefined) {
+      const branch: Evaluated = Object.create(null);
+      if (
+        !evaluate(run, schema[clause], data, inPlace(context, clause), branch)
+      ) {
+        return failAfter(run, context, 'if', `must match "${clause}" schema`);
+      }
+      Object.assign(evaluated, branch);
     }
   }
   return true;
@@ -1062,18 +1065,22 @@ function objectKeywords(
 
   if (isObject(dependentSchemas)) {
     for (const key of Object.keys(dependentSchemas)) {
+      if (!hasProperty(data, key)) {
+        continue;
+      }
+      const dependent: Evaluated = Object.create(null);
       if (
-        hasProperty(data, key) &&
         !evaluate(
           run,
           dependentSchemas[key]!,
           data,
           inPlace(context, `dependentSchemas/${fragment(key)}`),
-          evaluated
+          dependent
         )
       ) {
         return false;
       }
+      Object.assign(evaluated, dependent);
     }
   }
 

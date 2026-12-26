@@ -1,8 +1,8 @@
 # AGENTS.md — taktile-oss/cfworker
 
 This fork carries changes to `@cfworker/json-schema` (`packages/json-schema`) that a downstream application
-needs before upstream has them: draft 2020-12 `$dynamicRef`, an opt-in strict mode that follows Ajv's, and
-differential tests. Agents maintain it. Everything else about the repository is in `README.md`.
+needs before upstream has them: an opt-in strict mode that follows Ajv's, `Validator` options that follow Ajv,
+and differential tests. Agents maintain it. Everything else about the repository is in `README.md`.
 
 ## Branches
 

@@ -1,5 +1,6 @@
 import { AjvError, ajvError } from './ajv-error.js';
 import { dereference } from './dereference.js';
+import { SchemaLookup } from './schema-lookup.js';
 import {
   Schema,
   SchemaDraft,
@@ -9,7 +10,7 @@ import {
 import { validateWithOptions } from './validate.js';
 
 export class Validator {
-  private readonly lookup: ReturnType<typeof dereference>;
+  private readonly lookup: SchemaLookup;
 
   constructor(
     private readonly schema: Schema | boolean,
