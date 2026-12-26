@@ -1,4 +1,9 @@
 import { encodePointer, encodeURIComponentTotal } from './pointer.js';
+import {
+  hasDynamicRef,
+  retrievalAliases,
+  SchemaLookup
+} from './schema-lookup.js';
 import { Schema } from './types.js';
 
 const uriFragmentCharacter = /^[A-Za-z0-9._~!$&'()*+,;=:@/?-]$/;
@@ -141,9 +146,75 @@ export function dereference(
   lookup: Record<string, Schema | boolean> = Object.create(null),
   baseURI: URL = initialBaseURI,
   basePointer = '',
-  registerIdentifiers = true,
-  embedded = false
+  registerIdentifiers = true
 ): Record<string, Schema | boolean> {
+  // Only collect the keys of the document being retrieved. Embedded
+  // resources contribute pointers here but have their own identifiers.
+  const retrievalURI =
+    basePointer === '' && baseURI !== initialBaseURI
+      ? baseURI.href.split('#')[0]
+      : undefined;
+  const keys: string[] | undefined =
+    retrievalURI !== undefined && lookup[retrievalURI] === undefined
+      ? []
+      : undefined;
+  const canonicalURI = indexSchema(
+    schema,
+    lookup,
+    baseURI,
+    basePointer,
+    registerIdentifiers,
+    keys
+  );
+
+  // A nested resource may have claimed the retrieval URI during the walk.
+  if (
+    keys &&
+    retrievalURI !== undefined &&
+    canonicalURI !== undefined &&
+    canonicalURI !== retrievalURI &&
+    lookup[retrievalURI] === undefined
+  ) {
+    registerAliases(lookup, keys, canonicalURI, retrievalURI);
+  }
+  return lookup;
+}
+
+function registerAliases(
+  lookup: SchemaLookup,
+  keys: string[],
+  canonicalURI: string,
+  retrievalURI: string
+) {
+  let aliases = lookup[retrievalAliases];
+  if (!aliases) {
+    aliases = new Map();
+    // Alias ownership is local to this lookup, even when lookups are spread.
+    Object.defineProperty(lookup, retrievalAliases, { value: aliases });
+  }
+  const added = new Map<string, Schema | boolean>();
+  const prefix = canonicalURI + '#';
+  for (const key of keys) {
+    if (key !== canonicalURI && !key.startsWith(prefix)) continue;
+    const alias = retrievalURI + key.slice(canonicalURI.length);
+    const target = lookup[key];
+    if (target !== undefined && lookup[alias] === undefined) {
+      lookup[alias] = target;
+      added.set(alias, target);
+    }
+  }
+  aliases.set(retrievalURI, added);
+}
+
+function indexSchema(
+  schema: Schema | boolean,
+  lookup: SchemaLookup,
+  baseURI: URL,
+  basePointer: string,
+  registerIdentifiers: boolean,
+  keys?: string[]
+): string | undefined {
+  let canonicalURI: string | undefined;
   if (schema && typeof schema === 'object' && !Array.isArray(schema)) {
     const id: string = schema.$id || schema['id'];
     // An `$id` that is not a URI reference identifies nothing: the schema
@@ -152,23 +223,15 @@ export function dereference(
     if (url) {
       if (url.hash.length > 1) {
         lookup[url.href] = schema;
+        keys?.push(url.href);
       } else {
         url.hash = ''; // normalize hash https://url.spec.whatwg.org/#dom-url-hash
         if (basePointer === '') {
-          // A document retrieved from one URI may identify itself with
-          // another. Keep it reachable by its retrieval URI too.
-          if (
-            !embedded &&
-            baseURI !== initialBaseURI &&
-            baseURI.href !== url.href &&
-            lookup[baseURI.href] === undefined
-          ) {
-            lookup[baseURI.href] = schema;
-          }
           baseURI = url;
+          canonicalURI = url.href;
         } else {
           // An embedded schema resource: index it under its own base URI.
-          dereference(schema, lookup, baseURI, '', true, true);
+          indexSchema(schema, lookup, baseURI, '', true);
           // Then only add its JSON pointer URIs below the enclosing resource.
           // Its anchors and ids were resolved against its own base above;
           // resolving them again against the enclosing base would point the
@@ -178,30 +241,37 @@ export function dereference(
       }
     }
   } else if (schema !== true && schema !== false) {
-    return lookup;
+    return;
   }
 
   // compute the schema's URI and add it to the mapping.
   const schemaURI = baseURI.href + (basePointer ? '#' + basePointer : '');
+  // A canonical ID replaces a retrieval alias, but never another canonical ID.
+  const aliases = basePointer === '' && lookup[retrievalAliases];
+  if (aliases) {
+    const added = aliases.get(schemaURI);
+    if (added) {
+      for (const [key, target] of added) {
+        if (lookup[key] === target) delete lookup[key];
+      }
+      aliases.delete(schemaURI);
+    }
+  }
   if (lookup[schemaURI] !== undefined && lookup[schemaURI] !== schema) {
     throw new Error(`Duplicate schema URI "${schemaURI}".`);
   }
   lookup[schemaURI] = schema;
+  keys?.push(schemaURI);
 
-  // exit early if this is a boolean schema.
   if (schema === true || schema === false) {
-    return lookup;
+    return;
   }
 
-  // set the schema's absolute URI and the base URI of its schema resource.
+  // set the schema's absolute URI.
   if (schema.__absolute_uri__ === undefined) {
     Object.defineProperty(schema, '__absolute_uri__', {
       enumerable: false,
       value: schemaURI
-    });
-    Object.defineProperty(schema, '__base_uri__', {
-      enumerable: false,
-      value: baseURI.href
     });
   }
 
@@ -221,21 +291,22 @@ export function dereference(
     });
   }
 
-  // if a $dynamicRef is found, resolve it's absolute URI.
-  if (
-    typeof schema.$dynamicRef === 'string' &&
-    schema.__absolute_dynamic_ref__ === undefined
-  ) {
-    Object.defineProperty(schema, '__absolute_dynamic_ref__', {
-      enumerable: false,
-      value: absoluteReference(schema.$dynamicRef, baseURI)
-    });
+  if (typeof schema.$dynamicRef === 'string') {
+    // A previously indexed schema can be registered in a fresh lookup.
+    lookup[hasDynamicRef] = true;
+    if (schema.__absolute_dynamic_ref__ === undefined) {
+      Object.defineProperty(schema, '__absolute_dynamic_ref__', {
+        enumerable: false,
+        value: absoluteReference(schema.$dynamicRef, baseURI)
+      });
+    }
   }
 
   // if an $anchor is found, compute it's URI and add it to the mapping.
   if (schema.$anchor && registerIdentifiers) {
     const url = resolveURI('#' + schema.$anchor, baseURI);
     lookup[url.href] = schema;
+    keys?.push(url.href);
   }
 
   // a $dynamicAnchor is also a plain anchor: $ref and a $dynamicRef that
@@ -243,6 +314,7 @@ export function dereference(
   if (typeof schema.$dynamicAnchor === 'string' && registerIdentifiers) {
     const url = resolveURI('#' + schema.$dynamicAnchor, baseURI);
     lookup[url.href] = schema;
+    keys?.push(url.href);
   }
 
   // process subschemas.
@@ -256,40 +328,40 @@ export function dereference(
       if (schemaArrayKeyword[key]) {
         const length = subSchema.length;
         for (let i = 0; i < length; i++) {
-          dereference(
+          indexSchema(
             subSchema[i],
             lookup,
             baseURI,
             `${keyBase}/${i}`,
             registerIdentifiers,
-            embedded
+            keys
           );
         }
       }
     } else if (schemaMapKeyword[key]) {
       for (let subKey in subSchema) {
-        dereference(
+        indexSchema(
           subSchema[subKey],
           lookup,
           baseURI,
           `${keyBase}/${encodePointer(subKey)}`,
           registerIdentifiers,
-          embedded
+          keys
         );
       }
     } else {
-      dereference(
+      indexSchema(
         subSchema,
         lookup,
         baseURI,
         keyBase,
         registerIdentifiers,
-        embedded
+        keys
       );
     }
   }
 
-  return lookup;
+  return canonicalURI;
 }
 
 // schema identification examples

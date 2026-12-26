@@ -2,3 +2,5 @@ dist
 packages/json-schema/test/json-schema-test-suite.ts
 packages/json-schema/test/differential/fixtures.json
 packages/json-schema/test/differential/disagreements.json
+# Preserve the upstream JSON Schema meta-schemas byte for byte.
+packages/json-schema/test/meta-schemas/

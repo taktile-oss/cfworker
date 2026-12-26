@@ -399,18 +399,6 @@ export const unsupportedTests: Record<
       'contains "--" in the 3rd and 4th position': true
     }
   },
-  'draft2019-09/optional/format/uri-reference': {
-    'validation of URI References': {
-      'a double quote in a path': true,
-      'a leading zero in the IPv4 part of an IPv6 literal': true,
-      'a colon in the first segment of a relative-path reference': true
-    }
-  },
-  'draft2019-09/optional/format/uri': {
-    'validation of URIs': {
-      'leading zero in an embedded IPv4 address is invalid': true
-    }
-  },
   'draft2019-09/vocabulary': {
     'schema that uses custom metaschema with with no validation vocabulary': {
       'no validation: invalid number, but it still validates': true
@@ -448,29 +436,16 @@ export const unsupportedTests: Record<
       'contains "--" in the 3rd and 4th position': true
     }
   },
-  'draft2020-12/optional/format/uri-reference': {
-    'validation of URI References': {
-      'a double quote in a path': true,
-      'a leading zero in the IPv4 part of an IPv6 literal': true,
-      'a colon in the first segment of a relative-path reference': true
-    }
-  },
-  'draft2020-12/optional/format/uri': {
-    'validation of URIs': {
-      'leading zero in an embedded IPv4 address is invalid': true
-    }
-  },
   'draft2020-12/vocabulary': {
     'schema that uses custom metaschema with with no validation vocabulary': {
       'no validation: invalid number, but it still validates': true
     }
   },
-  'draft4/optional/format/uri': {
-    'validation of URIs': {
-      'leading zero in an embedded IPv4 address is invalid': true
-    }
-  },
   'draft4/ref': {
+    // Draft 4 ignores id beside $ref. We intentionally let it set the base URI
+    // to keep dereferencing consistent across drafts and avoid breaking schemas
+    // that rely on a root id to resolve a relative $ref.
+    // https://github.com/cfworker/cfworker/pull/371#issuecomment-7807779928
     '$ref prevents a sibling id from changing the base uri': {
       '$ref resolves to /definitions/base_foo, data does not validate': true,
       '$ref resolves to /definitions/base_foo, data validates': true
@@ -503,19 +478,9 @@ export const unsupportedTests: Record<
       'contains "--" in the 3rd and 4th position': true
     }
   },
-  'draft7/optional/format/uri-reference': {
-    'validation of URI References': {
-      'a double quote in a path': true,
-      'a leading zero in the IPv4 part of an IPv6 literal': true,
-      'a colon in the first segment of a relative-path reference': true
-    }
-  },
-  'draft7/optional/format/uri': {
-    'validation of URIs': {
-      'leading zero in an embedded IPv4 address is invalid': true
-    }
-  },
   'draft7/ref': {
+    // Draft 7 ignores $id beside $ref. We intentionally let it set the base
+    // URI for the same reasons as in draft4/ref above.
     '$ref prevents a sibling $id from changing the base uri': {
       '$ref resolves to /definitions/base_foo, data does not validate': true,
       '$ref resolves to /definitions/base_foo, data validates': true
