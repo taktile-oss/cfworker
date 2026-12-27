@@ -121,8 +121,8 @@ there. This file records only which parts are still here.
 | Step | State on 2026-12-27 |
 | --- | --- |
 | 1 | `$dynamicRef` is merged upstream. Two pull requests are open upstream. Nothing else is left to send. |
-| 2 | Done for the five `Validator` options, on the output schemas the downstream application stores for one node type. Only `format` is in use there. |
-| 3 to 7 | Started in the downstream application for its built-in schemas. Not started for customer schemas. |
+| 2 | Started in the downstream application. The numbers are in its own tracker. |
+| 3 to 7 | Started in the downstream application for its built-in schemas. Not started for the schemas that its users write. |
 | 8 and 9 | Not started. |
 
 ## Ajv and the JSON Schema test suite
