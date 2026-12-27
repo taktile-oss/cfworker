@@ -1,9 +1,14 @@
 # Upstreaming plan
 
-This fork exists so that a downstream application does not wait for cfworker/cfworker. The aim is to offer
-upstream every change that follows the JSON Schema specification. The changes that exist only to match Ajv are
-not part of the specification, so they stay on the fork unless upstream asks for them. The fork gets smaller,
-and it stays.
+The aim is that this fork goes to zero. At the end the downstream application installs a released
+`@cfworker/json-schema` from the registry, and this repository is archived.
+
+The fork carries two kinds of change:
+
+- **Changes that follow the JSON Schema specification.** They go to cfworker/cfworker.
+- **The Ajv interface.** The downstream application replaced Ajv with this library, and on the day of the switch
+  every verdict and every error message had to stay the same. So the fork copies Ajv in several places. That
+  was a bridge. The downstream application leaves it one part at a time, and each part is then deleted here.
 
 This file holds the plan and the record of what was sent. `AGENTS.md` says how to make a change on the fork.
 
@@ -28,33 +33,83 @@ pull requests, issues and comments.
   `fix(json-schema): ...`.
 - The description says what the specification requires, what the library did, and what changed. It ends with a
   line that says AI assistance was used.
-- An Ajv-only feature gets an upstream issue first that asks whether the maintainer wants it. Send no pull
-  request before the answer.
 
-## What the fork carries
+## Track 1: changes that go upstream
 
 State on 2026-12-27.
 
-| Change | Fork pull requests | Plan | State |
-| --- | --- | --- | --- |
-| `$dynamicRef` and `$dynamicAnchor` of draft 2020-12 | [1](https://github.com/taktile-oss/cfworker/pull/1) | Offer upstream. | Done. Merged as https://github.com/cfworker/cfworker/pull/378 and released in 4.2.0. [14](https://github.com/taktile-oss/cfworker/pull/14) removed the fork's copy. |
-| No throw for a key with a lone surrogate or for a malformed `$id` | [7](https://github.com/taktile-oss/cfworker/pull/7) | Offer upstream as a small fix. Split off the part that belongs to strict mode first. | Not sent. Next to prepare. |
-| Every `$ref` that a schema check accepts resolves without a throw | [8](https://github.com/taktile-oss/cfworker/pull/8) | Not assessed yet: decide which part is a fix on its own. | Not sent. |
-| An error for a `$ref` cycle that holds only references | part of [9](https://github.com/taktile-oss/cfworker/pull/9) | Not assessed yet. | Not sent. |
-| Strict mode: `StrictValidator`, `checkSchemaStrict` | [2](https://github.com/taktile-oss/cfworker/pull/2) | Ask first. It is opt-in, and it is large and follows Ajv's rules and messages. | Not asked. |
-| `checkSchema` and `checkMetaSchema` | [4](https://github.com/taktile-oss/cfworker/pull/4), [6](https://github.com/taktile-oss/cfworker/pull/6) | They build on strict mode, so they go upstream with it or stay here. | Not sent. |
-| `Validator` options that follow Ajv: `nullable`, `dynamicRef: 'ajv'`, `formats: 'ajv'` with the limit keywords, `multipleOf: 'ajv'`, `inheritedProperties` | [5](https://github.com/taktile-oss/cfworker/pull/5), [9](https://github.com/taktile-oss/cfworker/pull/9), [10](https://github.com/taktile-oss/cfworker/pull/10) | Keep on the fork. They copy Ajv where Ajv differs from the specification. | Not offered. |
-| `ajvError`: the error that Ajv reports first | [11](https://github.com/taktile-oss/cfworker/pull/11) | Keep on the fork. | Not offered. |
-| Differential tests against Ajv and Python jsonschema, and the no-eval test | [3](https://github.com/taktile-oss/cfworker/pull/3) | Keep on the fork. They add Ajv and a Python validator as development dependencies. | Not offered. |
-| The `json-schema` and `sync-upstream` workflows | [12](https://github.com/taktile-oss/cfworker/pull/12), [13](https://github.com/taktile-oss/cfworker/pull/13) | Fork only. | Not applicable. |
+| Change | Fork pull requests | State |
+| --- | --- | --- |
+| `$dynamicRef` and `$dynamicAnchor` of draft 2020-12 | [1](https://github.com/taktile-oss/cfworker/pull/1) | Done. Merged as https://github.com/cfworker/cfworker/pull/378 and released in 4.2.0. [14](https://github.com/taktile-oss/cfworker/pull/14) removed the fork's copy. |
+| No throw for a key with a lone surrogate or for a malformed `$id`, with the helper `decodeURIComponentTotal` | [7](https://github.com/taktile-oss/cfworker/pull/7) | Not sent. Next to prepare. Split off the part that belongs to strict mode first. |
+| Every `$ref` that a schema check accepts resolves without a throw | [8](https://github.com/taktile-oss/cfworker/pull/8) | Not sent. Not assessed yet: decide which part is a fix on its own. |
+| An error for a `$ref` cycle that holds only references | part of [9](https://github.com/taktile-oss/cfworker/pull/9) | Not sent. Not assessed yet. |
 
-## Next steps
+When upstream declines one of these, the downstream application handles the case in its own code, and the
+change is deleted here.
 
-1. Prepare the lone-surrogate and malformed-`$id` fix as an upstream pull request.
-2. Open an upstream issue that asks whether the maintainer wants an opt-in strict mode. The answer decides
-   whether strict mode, `checkSchema` and `checkMetaSchema` are offered.
-3. Assess the two rows marked "Not assessed yet".
-4. After each sync with upstream, check whether upstream now covers a row, and update the table.
+## Track 2: leaving the Ajv interface
+
+Each row is one part of the interface. The downstream application stops using it, and then it is deleted
+here together with its tests and fixtures.
+
+| Part | What it copies from Ajv | How the downstream application leaves it |
+| --- | --- | --- |
+| `inheritedProperties` option | `required` and the dependency keywords count an inherited property, such as `constructor`, as present. | Turn the option off. The specification counts own properties only. |
+| `multipleOf: 'ajv'` option | Division in floating point, so 0.3 is not a multiple of 0.1. | Turn the option off. The default divides in decimal arithmetic. |
+| `dynamicRef: 'ajv'` option | Ajv 8's own resolution of `$dynamicRef`. | Turn the option off. The default follows the specification. |
+| `formats: 'ajv'` option, with `formatMinimum`, `formatMaximum` and the two exclusive forms | The formats of ajv-formats 3, and its limit keywords. | Turn the option off. A schema that uses a limit keyword or an Ajv-only format is rewritten first. |
+| `nullable` option | The OpenAPI 3.0 keyword `nullable`. | Rewrite `nullable: true` as a `type` that includes `"null"`, when a schema is saved or loaded. Then turn the option off. |
+| `ajvError`, `firstAjvError` and `metaSchemaError` | The text and the path of the error that Ajv reports first. | Build the messages in the downstream application from the standard output of `validate` (`keyword`, `keywordLocation`, `instanceLocation`). The application then owns its texts. |
+| `checkSchema` and `checkMetaSchema`, with the bundled draft 2020-12 meta-schema | What Ajv accepts as a schema without strict mode. `checkMetaSchema` is the meta-schema check alone. | Validate the schema against the draft 2020-12 meta-schema with a plain `Validator`. The application bundles the meta-schema. A further check that it wants becomes its own check. |
+| Strict mode: `StrictValidator`, `checkSchemaStrict`, `assertSchemaStrict`, `strictKeywords`, `strictFormats` | Ajv's strict mode: unknown keywords, unknown formats, union types and its other rules. | Keep only the rules the application wants, as its own checks that walk the schema. It has such checks already. Validate with a plain `Validator`. |
+| Differential tests against Ajv and Python jsonschema ([3](https://github.com/taktile-oss/cfworker/pull/3)) | Not applicable. They prove that the parts above match Ajv. | Each part's tests go when the part goes. The official test suite, which upstream runs, covers the specification. The application keeps its own no-eval test. |
+| The `json-schema` and `sync-upstream` workflows | Not applicable. | They go when the fork is archived. |
+
+Fork pull requests that added these parts: [2](https://github.com/taktile-oss/cfworker/pull/2),
+[4](https://github.com/taktile-oss/cfworker/pull/4), [5](https://github.com/taktile-oss/cfworker/pull/5),
+[6](https://github.com/taktile-oss/cfworker/pull/6), [9](https://github.com/taktile-oss/cfworker/pull/9),
+[10](https://github.com/taktile-oss/cfworker/pull/10) and [11](https://github.com/taktile-oss/cfworker/pull/11).
+
+### Rules for removing a part
+
+- **Measure first.** The downstream application runs its stored schemas with the part on and with it off, and
+  counts the verdicts and messages that differ. The numbers stay in the downstream application's own tracker,
+  because this repository is public.
+- **One part for each downstream release.** A regression then points at one change.
+- **A person decides** before a removal changes a verdict or a text that a user of the application sees.
+- **Delete here last.** A part is deleted only when the commit that the downstream application pins no longer
+  uses it. The deletion is a normal change on this fork, with a tag.
+- **Nothing new.** The Ajv interface gets no new part. A new need is met in the downstream application or
+  offered upstream.
+
+## Steps, in order
+
+1. **Send the Track 1 fixes upstream.** They do not depend on anything else.
+2. **Measure every Track 2 part** on the downstream application's schemas. The result can change the order
+   below.
+3. **Turn off the options that few schemas can reach:** `inheritedProperties`, then `multipleOf: 'ajv'`, then
+   `dynamicRef: 'ajv'`.
+4. **Turn off `formats: 'ajv'`,** after the schemas that use a limit keyword or an Ajv-only format are
+   rewritten.
+5. **Turn off `nullable`,** after the rewrite to `type` is in place.
+6. **Move the error messages** into the downstream application. `ajvError`, `firstAjvError` and
+   `metaSchemaError` go.
+7. **Move the schema checks** into the downstream application. `checkSchema`, `checkMetaSchema` and strict
+   mode go, and the last differential tests with them.
+8. **Install the released upstream package** in the downstream application, in place of a build of this fork.
+   This needs every Track 1 change to be released upstream or handled downstream.
+9. **Archive this repository.**
+
+Steps 3 to 7 change what the downstream application accepts or shows, so each one is planned and tracked
+there. This file records only which parts are still here.
+
+## Progress
+
+| Step | State on 2026-12-27 |
+| --- | --- |
+| 1 | `$dynamicRef` is merged upstream. Three changes are not sent. |
+| 2 to 9 | Not started. |
 
 ## Ajv and the JSON Schema test suite
 
@@ -99,5 +154,7 @@ Next for these two projects: answer reviews on the two open pull requests. Nothi
 
 - When a pull request, issue or comment goes upstream, add it to the right table.
 - When upstream merges a change, the next sync merge removes the fork's copy. Then update the row.
-- When upstream declines a change, write "Declined" and the reason in the row. The change stays on the fork.
+- When upstream declines a change, write "Declined" and the reason in the row, and how the downstream
+  application handles the case.
+- When a Track 2 part is deleted, remove its row and update "Progress".
 - Set "Last reviewed" each time the file is checked against upstream.
