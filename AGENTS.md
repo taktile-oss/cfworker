@@ -11,6 +11,7 @@ and differential tests. Agents maintain it. Everything else about the repository
 - `main` follows cfworker/cfworker `main`. Do not commit to it.
 - Do each change on a branch off `json-schema-integration`, then merge it in with a merge commit.
 - Never push to cfworker/cfworker or open an upstream pull request or issue unless a person asks for it.
+  The plan for upstream pull requests, and the record of what was sent, is in `UPSTREAMING.md`.
   `gh pr create` on a fork targets the upstream repository by default: always pass `--repo taktile-oss/cfworker`.
 
 ## Making a change
@@ -49,4 +50,5 @@ when they pass. A sync merge gets no tag and moves no downstream pin.
 The workflow fails, and a person or agent merges by hand, when the merge conflicts, when the checks fail, or
 when upstream changed a workflow file (the workflow token may not push that). Resolve conflicts in favour of
 upstream where it has since implemented the same thing, and remove the fork's version. After each sync,
-check whether upstream now covers something the fork carries, even when nothing conflicted.
+check whether upstream now covers something the fork carries, even when nothing conflicted, and update
+`UPSTREAMING.md`.
