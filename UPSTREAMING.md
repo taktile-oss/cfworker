@@ -41,9 +41,20 @@ State on 2026-12-27.
 | Change | Fork pull requests | State |
 | --- | --- | --- |
 | `$dynamicRef` and `$dynamicAnchor` of draft 2020-12 | [1](https://github.com/taktile-oss/cfworker/pull/1) | Done. Merged as https://github.com/cfworker/cfworker/pull/378 and released in 4.2.0. [14](https://github.com/taktile-oss/cfworker/pull/14) removed the fork's copy. |
-| No throw for a key with a lone surrogate or for a malformed `$id`, with the helper `decodeURIComponentTotal` | [7](https://github.com/taktile-oss/cfworker/pull/7) | Not sent. Next to prepare. Split off the part that belongs to strict mode first. |
-| Every `$ref` that a schema check accepts resolves without a throw | [8](https://github.com/taktile-oss/cfworker/pull/8) | Not sent. Not assessed yet: decide which part is a fix on its own. |
-| An error for a `$ref` cycle that holds only references | part of [9](https://github.com/taktile-oss/cfworker/pull/9) | Not sent. Not assessed yet. |
+| No throw for a property name with a lone surrogate | part of [7](https://github.com/taktile-oss/cfworker/pull/7) | Sent on 2026-12-27 as https://github.com/cfworker/cfworker/pull/385. Open. |
+| A `$ref` with a JSON Pointer into `examples`, `enum`, `const` or `default` resolves | part of [8](https://github.com/taktile-oss/cfworker/pull/8) | Sent on 2026-12-27 as https://github.com/cfworker/cfworker/pull/386. Open. The specification leaves this case undefined, so upstream may decline it. |
+
+Three more changes were assessed on 2026-12-27 against upstream `main` (4.2.0). They are not defects of upstream, so
+they are not sent. They exist here only to match Ajv, and they leave with the schema checks of Track 2:
+
+| Change | Fork pull requests | What upstream does | How the downstream application handles it |
+| --- | --- | --- | --- |
+| A malformed `$id` is ignored | part of [7](https://github.com/taktile-oss/cfworker/pull/7) | The constructor throws `TypeError: Invalid URL`. The schema is not valid, so an early throw is allowed. | Catch the error where it builds the validator, and report the schema as not valid. |
+| A malformed `$ref` does not throw | part of [8](https://github.com/taktile-oss/cfworker/pull/8) | The same. | The same. |
+| An error for a `$ref` cycle that holds only references | part of [9](https://github.com/taktile-oss/cfworker/pull/9) | `validate` throws `RangeError`. The specification leaves such a schema undefined. | Catch the `RangeError`, or find the cycle in its own schema check. |
+
+Found on the way and not sent: upstream writes the keyword location of `dependentRequired` as
+`#/dependantRequired`.
 
 When upstream declines one of these, the downstream application handles the case in its own code, and the
 change is deleted here.
@@ -64,6 +75,7 @@ here together with its tests and fixtures.
 | `checkSchema` and `checkMetaSchema`, with the bundled draft 2020-12 meta-schema | What Ajv accepts as a schema without strict mode. `checkMetaSchema` is the meta-schema check alone. | Validate the schema against the draft 2020-12 meta-schema with a plain `Validator`. The application bundles the meta-schema. A further check that it wants becomes its own check. |
 | Strict mode: `StrictValidator`, `checkSchemaStrict`, `assertSchemaStrict`, `strictKeywords`, `strictFormats` | Ajv's strict mode: unknown keywords, unknown formats, union types and its other rules. | Keep only the rules the application wants, as its own checks that walk the schema. It has such checks already. Validate with a plain `Validator`. |
 | Differential tests against Ajv and Python jsonschema ([3](https://github.com/taktile-oss/cfworker/pull/3)) | Not applicable. They prove that the parts above match Ajv. | Each part's tests go when the part goes. The official test suite, which upstream runs, covers the specification. The application keeps its own no-eval test. |
+| The export `decodeURIComponentTotal` | Not applicable. It decodes a pointer token that holds a lone surrogate. Upstream pull request 385 does not export it. | Keep a copy of the function in the application. |
 | The `json-schema` and `sync-upstream` workflows | Not applicable. | They go when the fork is archived. |
 
 Fork pull requests that added these parts: [2](https://github.com/taktile-oss/cfworker/pull/2),
@@ -108,8 +120,10 @@ there. This file records only which parts are still here.
 
 | Step | State on 2026-12-27 |
 | --- | --- |
-| 1 | `$dynamicRef` is merged upstream. Three changes are not sent. |
-| 2 to 9 | Not started. |
+| 1 | `$dynamicRef` is merged upstream. Two pull requests are open upstream. Nothing else is left to send. |
+| 2 | Done for the five `Validator` options, on the output schemas the downstream application stores for one node type. Only `format` is in use there. |
+| 3 to 7 | Started in the downstream application for its built-in schemas. Not started for customer schemas. |
+| 8 and 9 | Not started. |
 
 ## Ajv and the JSON Schema test suite
 
