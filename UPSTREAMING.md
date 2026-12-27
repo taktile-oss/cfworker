@@ -53,8 +53,11 @@ they are not sent. They exist here only to match Ajv, and they leave with the sc
 | A malformed `$ref` does not throw | part of [8](https://github.com/taktile-oss/cfworker/pull/8) | The same. | The same. |
 | An error for a `$ref` cycle that holds only references | part of [9](https://github.com/taktile-oss/cfworker/pull/9) | `validate` throws `RangeError`. The specification leaves such a schema undefined. | Catch the `RangeError`, or find the cycle in its own schema check. |
 
-Found on the way and not sent: upstream writes the keyword location of `dependentRequired` as
-`#/dependantRequired`.
+Found on the way and not sent:
+
+- Upstream writes the keyword location of `dependentRequired` as `#/dependantRequired`.
+- The error text of `maxProperties` says "does not have at least".
+- The error text of `exclusiveMinimum` says "is less than" for a value equal to the limit.
 
 When upstream declines one of these, the downstream application handles the case in its own code, and the
 change is deleted here.
@@ -71,9 +74,9 @@ here together with its tests and fixtures.
 | `dynamicRef: 'ajv'` option | Ajv 8's own resolution of `$dynamicRef`. | Turn the option off. The default follows the specification. |
 | `formats: 'ajv'` option, with `formatMinimum`, `formatMaximum` and the two exclusive forms | The formats of ajv-formats 3, and its limit keywords. | Turn the option off. A schema that uses a limit keyword or an Ajv-only format is rewritten first. |
 | `nullable` option | The OpenAPI 3.0 keyword `nullable`. | Rewrite `nullable: true` as a `type` that includes `"null"`, when a schema is saved or loaded. Then turn the option off. |
-| `ajvError`, `firstAjvError` and `metaSchemaError` | The text and the path of the error that Ajv reports first. | Build the messages in the downstream application from the standard output of `validate` (`keyword`, `keywordLocation`, `instanceLocation`). The application then owns its texts. |
-| `checkSchema` and `checkMetaSchema`, with the bundled draft 2020-12 meta-schema | What Ajv accepts as a schema without strict mode. `checkMetaSchema` is the meta-schema check alone. | Validate the schema against the draft 2020-12 meta-schema with a plain `Validator`. The application bundles the meta-schema. A further check that it wants becomes its own check. |
-| Strict mode: `StrictValidator`, `checkSchemaStrict`, `assertSchemaStrict`, `strictKeywords`, `strictFormats` | Ajv's strict mode: unknown keywords, unknown formats, union types and its other rules. | Keep only the rules the application wants, as its own checks that walk the schema. It has such checks already. Validate with a plain `Validator`. |
+| `ajvError`, `firstAjvError` and `metaSchemaError` | The text and the path of the error that Ajv reports first. | Report the problem from the standard output of `validate`: the `error` text and the `instanceLocation` of the first unit that does not only wrap another unit. |
+| `checkSchema` and `checkMetaSchema`, with the bundled draft 2020-12 meta-schema | What Ajv accepts as a schema without strict mode. `checkMetaSchema` is the meta-schema check alone. | Validate the schema against the draft 2020-12 meta-schema with a plain `Validator`. The application bundles the meta-schema, and removes its `format` keywords first, because this library asserts them. A reference that does not resolve, or a `pattern` that is not a regular expression, shows as an error thrown by `validate`. |
+| Strict mode: `StrictValidator`, `checkSchemaStrict`, `assertSchemaStrict`, `strictKeywords`, `strictFormats` | Ajv's strict mode: unknown keywords, unknown formats, union types and its other rules. | Move the rules into the application unchanged, with the recorded fixtures as its tests. They are rules of the application, not of JSON Schema. Which of them it keeps is then its own decision. Validate with a plain `Validator`. |
 | Differential tests against Ajv and Python jsonschema ([3](https://github.com/taktile-oss/cfworker/pull/3)) | Not applicable. They prove that the parts above match Ajv. | Each part's tests go when the part goes. The official test suite, which upstream runs, covers the specification. The application keeps its own no-eval test. |
 | The export `decodeURIComponentTotal` | Not applicable. It decodes a pointer token that holds a lone surrogate. Upstream pull request 385 does not export it. | Keep a copy of the function in the application. |
 | The `json-schema` and `sync-upstream` workflows | Not applicable. | They go when the fork is archived. |
@@ -114,7 +117,8 @@ Fork pull requests that added these parts: [2](https://github.com/taktile-oss/cf
 9. **Archive this repository.**
 
 Steps 3 to 7 change what the downstream application accepts or shows, so each one is planned and tracked
-there. This file records only which parts are still here.
+there. This file records only which parts are still here. Steps 6 and 7 do not depend on steps 3 to 5, and
+can go first.
 
 ## Progress
 
@@ -122,7 +126,8 @@ there. This file records only which parts are still here.
 | --- | --- |
 | 1 | `$dynamicRef` is merged upstream. Two pull requests are open upstream. Nothing else is left to send. |
 | 2 | Started in the downstream application. The numbers are in its own tracker. |
-| 3 to 7 | Started in the downstream application for its built-in schemas. Not started for the schemas that its users write. |
+| 3 to 5 | Started in the downstream application for its built-in schemas. For the schemas that its users write, they wait for the measurement of step 2. |
+| 6 and 7 | Planned and queued in the downstream application. No part is deleted here yet. |
 | 8 and 9 | Not started. |
 
 ## Ajv and the JSON Schema test suite
