@@ -53,11 +53,13 @@ they are not sent. They exist here only to match Ajv, and they leave with the sc
 | A malformed `$ref` does not throw | part of [8](https://github.com/taktile-oss/cfworker/pull/8) | The same. | The same. |
 | An error for a `$ref` cycle that holds only references | part of [9](https://github.com/taktile-oss/cfworker/pull/9) | `validate` throws `RangeError`. The specification leaves such a schema undefined. | Catch the `RangeError`, or find the cycle in its own schema check. |
 
-Found on the way and not sent:
+Found on the way, and sent on 2026-12-28 as https://github.com/cfworker/cfworker/pull/389. Open. The fork does
+not change them:
 
 - Upstream writes the keyword location of `dependentRequired` as `#/dependantRequired`.
 - The error text of `maxProperties` says "does not have at least".
 - The error text of `exclusiveMinimum` says "is less than" for a value equal to the limit.
+- The draft 4 error texts of `minimum` and `maximum` have two spaces before the limit.
 
 When upstream declines one of these, the downstream application handles the case in its own code, and the
 change is deleted here.
