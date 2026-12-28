@@ -74,9 +74,9 @@ here together with its tests and fixtures.
 | `dynamicRef: 'ajv'` option | Ajv 8's own resolution of `$dynamicRef`. | Turn the option off. The default follows the specification. |
 | `formats: 'ajv'` option, with `formatMinimum`, `formatMaximum` and the two exclusive forms | The formats of ajv-formats 3, and its limit keywords. | Turn the option off. A schema that uses a limit keyword or an Ajv-only format is rewritten first. |
 | `nullable` option | The OpenAPI 3.0 keyword `nullable`. | Rewrite `nullable: true` as a `type` that includes `"null"`, when a schema is saved or loaded. Then turn the option off. |
-| `ajvError`, `firstAjvError` and `metaSchemaError` | The text and the path of the error that Ajv reports first. | Report the problem from the standard output of `validate`: the `error` text and the `instanceLocation` of the first unit that does not only wrap another unit. |
-| `checkSchema` and `checkMetaSchema`, with the bundled draft 2020-12 meta-schema | What Ajv accepts as a schema without strict mode. `checkMetaSchema` is the meta-schema check alone. | Validate the schema against the draft 2020-12 meta-schema with a plain `Validator`. The application bundles the meta-schema, and removes its `format` keywords first, because this library asserts them. A reference that does not resolve, or a `pattern` that is not a regular expression, shows as an error thrown by `validate`. |
-| Strict mode: `StrictValidator`, `checkSchemaStrict`, `assertSchemaStrict`, `strictKeywords`, `strictFormats` | Ajv's strict mode: unknown keywords, unknown formats, union types and its other rules. | Move the rules into the application unchanged, with the recorded fixtures as its tests. They are rules of the application, not of JSON Schema. Which of them it keeps is then its own decision. Validate with a plain `Validator`. |
+| `ajvError`, `firstAjvError` and `metaSchemaError` | The text and the path of the error that Ajv reports first. | The application writes its own messages. It finds the problem in the standard output of `validate` (`keyword`, `keywordLocation`, `instanceLocation`, taking the first unit that does not only wrap another unit) and reads the limit from the schema. It shows no text of this library or of Ajv, so the texts can be written for its users and translated. |
+| `checkSchema` and `checkMetaSchema`, with the bundled draft 2020-12 meta-schema | What Ajv accepts as a schema without strict mode. `checkMetaSchema` is the meta-schema check alone. | Validate the schema against the draft 2020-12 meta-schema with a plain `Validator`. The application bundles the meta-schema, and removes its `format` keywords first, because this library asserts them. A reference that does not resolve, or a `pattern` that is not a regular expression, shows as an error thrown by `validate`. Both functions are also in `cfworker-strict`. |
+| Strict mode: `StrictValidator`, `checkSchemaStrict`, `assertSchemaStrict`, `strictKeywords`, `strictFormats` | Ajv's strict mode: unknown keywords, unknown formats, union types and its other rules. | The checks move unchanged to a package of their own, `cfworker-strict`, in this organization. It uses only the public exports of the upstream library, and it keeps the fixtures recorded from Ajv, so the application refuses the same schemas as before. It needs neither the fix for lone surrogates nor `$dynamicRef` in the library: it passes its tests with the 4.1.8 release. Validate with a plain `Validator`. |
 | Differential tests against Ajv and Python jsonschema ([3](https://github.com/taktile-oss/cfworker/pull/3)) | Not applicable. They prove that the parts above match Ajv. | Each part's tests go when the part goes. The official test suite, which upstream runs, covers the specification. The application keeps its own no-eval test. |
 | The export `decodeURIComponentTotal` | Not applicable. It decodes a pointer token that holds a lone surrogate. Upstream pull request 385 does not export it. | Keep a copy of the function in the application. |
 | The `json-schema` and `sync-upstream` workflows | Not applicable. | They go when the fork is archived. |
@@ -110,8 +110,9 @@ Fork pull requests that added these parts: [2](https://github.com/taktile-oss/cf
 5. **Turn off `nullable`,** after the rewrite to `type` is in place.
 6. **Move the error messages** into the downstream application. `ajvError`, `firstAjvError` and
    `metaSchemaError` go.
-7. **Move the schema checks** into the downstream application. `checkSchema`, `checkMetaSchema` and strict
-   mode go, and the last differential tests with them.
+7. **Move the schema checks** out of this library, to the `cfworker-strict` package. The downstream
+   application takes strict mode from there. `checkSchema`, `checkMetaSchema` and strict mode go here, and
+   the last differential tests with them.
 8. **Install the released upstream package** in the downstream application, in place of a build of this fork.
    This needs every Track 1 change to be released upstream or handled downstream.
 9. **Archive this repository.**
@@ -127,7 +128,7 @@ can go first.
 | 1 | `$dynamicRef` is merged upstream. Two pull requests are open upstream. Nothing else is left to send. |
 | 2 | Started in the downstream application. The numbers are in its own tracker. |
 | 3 to 5 | Started in the downstream application for its built-in schemas. For the schemas that its users write, they wait for the measurement of step 2. |
-| 6 and 7 | Planned and queued in the downstream application. No part is deleted here yet. |
+| 6 and 7 | Step 6 is queued in the downstream application. For step 7, the `cfworker-strict` package is written and not published yet. No part is deleted here yet. |
 | 8 and 9 | Not started. |
 
 ## Ajv and the JSON Schema test suite
