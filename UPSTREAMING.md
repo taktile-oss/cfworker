@@ -36,13 +36,13 @@ pull requests, issues and comments.
 
 ## Track 1: changes that go upstream
 
-State on 2026-12-27.
+State on 2026-12-28.
 
 | Change | Fork pull requests | State |
 | --- | --- | --- |
 | `$dynamicRef` and `$dynamicAnchor` of draft 2020-12 | [1](https://github.com/taktile-oss/cfworker/pull/1) | Done. Merged as https://github.com/cfworker/cfworker/pull/378 and released in 4.2.0. [14](https://github.com/taktile-oss/cfworker/pull/14) removed the fork's copy. |
-| No throw for a property name with a lone surrogate | part of [7](https://github.com/taktile-oss/cfworker/pull/7) | Sent on 2026-12-27 as https://github.com/cfworker/cfworker/pull/385. Open. |
-| A `$ref` with a JSON Pointer into `examples`, `enum`, `const` or `default` resolves | part of [8](https://github.com/taktile-oss/cfworker/pull/8) | Sent on 2026-12-27 as https://github.com/cfworker/cfworker/pull/386. Open. The specification leaves this case undefined, so upstream may decline it. |
+| No throw for a property name with a lone surrogate | part of [7](https://github.com/taktile-oss/cfworker/pull/7) | Merged on 2026-12-28 as https://github.com/cfworker/cfworker/pull/385. Not released yet: the newest release is 4.2.0. The fork's copy stays until the release. |
+| A `$ref` with a JSON Pointer into `examples`, `enum`, `const` or `default` resolves | part of [8](https://github.com/taktile-oss/cfworker/pull/8) | Sent on 2026-12-27 as https://github.com/cfworker/cfworker/pull/386. Open. On 2026-12-28 the maintainer answered that he leans toward leaving this case unsupported: the specification leaves it undefined, he measured a small slowdown on existing paths, and he found correctness problems in the change. He asked for a real use of it. Not answered yet. |
 
 Three more changes were assessed on 2026-12-27 against upstream `main` (4.2.0). They are not defects of upstream, so
 they are not sent. They exist here only to match Ajv, and they leave with the schema checks of Track 2:
@@ -76,7 +76,7 @@ here together with its tests and fixtures.
 | `nullable` option | The OpenAPI 3.0 keyword `nullable`. | Rewrite `nullable: true` as a `type` that includes `"null"`, when a schema is saved or loaded. Then turn the option off. |
 | `ajvError`, `firstAjvError` and `metaSchemaError` | The text and the path of the error that Ajv reports first. | The application writes its own messages. It finds the problem in the standard output of `validate` (`keyword`, `keywordLocation`, `instanceLocation`, taking the first unit that does not only wrap another unit) and reads the limit from the schema. It shows no text of this library or of Ajv, so the texts can be written for its users and translated. |
 | `checkSchema` and `checkMetaSchema`, with the bundled draft 2020-12 meta-schema | What Ajv accepts as a schema without strict mode. `checkMetaSchema` is the meta-schema check alone. | Validate the schema against the draft 2020-12 meta-schema with a plain `Validator`. The application bundles the meta-schema, and removes its `format` keywords first, because this library asserts them. A reference that does not resolve, or a `pattern` that is not a regular expression, shows as an error thrown by `validate`. Both functions are also in `cfworker-strict`. |
-| Strict mode: `StrictValidator`, `checkSchemaStrict`, `assertSchemaStrict`, `strictKeywords`, `strictFormats` | Ajv's strict mode: unknown keywords, unknown formats, union types and its other rules. | The checks move unchanged to a package of their own, `cfworker-strict`, in this organization. It uses only the public exports of the upstream library, and it keeps the fixtures recorded from Ajv, so the application refuses the same schemas as before. It needs neither the fix for lone surrogates nor `$dynamicRef` in the library: it passes its tests with the 4.1.8 release. Validate with a plain `Validator`. |
+| Strict mode: `StrictValidator`, `checkSchemaStrict`, `assertSchemaStrict`, `strictKeywords`, `strictFormats` | Ajv's strict mode: unknown keywords, unknown formats, union types and its other rules. | The checks move unchanged to a package of their own, [`cfworker-strict`](https://github.com/taktile-oss/cfworker-strict). It uses only the public exports of the upstream library, and it keeps the fixtures recorded from Ajv, so the application refuses the same schemas as before. It needs neither the fix for lone surrogates nor `$dynamicRef` in the library: it passes its tests with the 4.1.8 release. Validate with a plain `Validator`. |
 | Differential tests against Ajv and Python jsonschema ([3](https://github.com/taktile-oss/cfworker/pull/3)) | Not applicable. They prove that the parts above match Ajv. | Each part's tests go when the part goes. The official test suite, which upstream runs, covers the specification. The application keeps its own no-eval test. |
 | The export `decodeURIComponentTotal` | Not applicable. It decodes a pointer token that holds a lone surrogate. Upstream pull request 385 does not export it. | Keep a copy of the function in the application. |
 | The `json-schema` and `sync-upstream` workflows | Not applicable. | They go when the fork is archived. |
@@ -128,7 +128,7 @@ can go first.
 | 1 | `$dynamicRef` is merged upstream. Two pull requests are open upstream. Nothing else is left to send. |
 | 2 | Started in the downstream application. The numbers are in its own tracker. |
 | 3 to 5 | Started in the downstream application for its built-in schemas. For the schemas that its users write, they wait for the measurement of step 2. |
-| 6 and 7 | Step 6 is queued in the downstream application. For step 7, the `cfworker-strict` package is written and not published yet. No part is deleted here yet. |
+| 6 and 7 | Step 6 is queued in the downstream application. For step 7, the package https://github.com/taktile-oss/cfworker-strict exists since 2026-12-28, and the downstream application does not use it yet. No part is deleted here yet. |
 | 8 and 9 | Not started. |
 
 ## Ajv and the JSON Schema test suite
