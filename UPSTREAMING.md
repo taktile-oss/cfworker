@@ -42,7 +42,7 @@ State on 2026-12-28.
 | --- | --- | --- |
 | `$dynamicRef` and `$dynamicAnchor` of draft 2020-12 | [1](https://github.com/taktile-oss/cfworker/pull/1) | Done. Merged as https://github.com/cfworker/cfworker/pull/378 and released in 4.2.0. [14](https://github.com/taktile-oss/cfworker/pull/14) removed the fork's copy. |
 | No throw for a property name with a lone surrogate | part of [7](https://github.com/taktile-oss/cfworker/pull/7) | Merged on 2026-12-28 as https://github.com/cfworker/cfworker/pull/385. Not released yet: the newest release is 4.2.0. The fork's copy stays until the release. |
-| A `$ref` with a JSON Pointer into `examples`, `enum`, `const` or `default` resolves | part of [8](https://github.com/taktile-oss/cfworker/pull/8) | Sent on 2026-12-27 as https://github.com/cfworker/cfworker/pull/386. Open. On 2026-12-28 the maintainer answered that he leans toward leaving this case unsupported: the specification leaves it undefined, he measured a small slowdown on existing paths, and he found correctness problems in the change. He asked for a real use of it. Not answered yet. |
+| A `$ref` with a JSON Pointer into `examples`, `enum`, `const` or `default` resolves | part of [8](https://github.com/taktile-oss/cfworker/pull/8) | Declined. Sent on 2026-12-27 as https://github.com/cfworker/cfworker/pull/386 and closed on 2026-12-28. The maintainer leans toward leaving the case unsupported: the specification leaves it undefined, also in the text of its coming stable version, he measured a small slowdown on existing paths, and he found correctness problems in the change. No real schema of the downstream application needs it. Handled downstream: `cfworker-strict` refuses such a reference when the schema is checked (https://github.com/taktile-oss/cfworker-strict/pull/2). The fork's copy is deleted when the downstream application no longer pins a commit with it. |
 
 Three more changes were assessed on 2026-12-27 against upstream `main` (4.2.0). They are not defects of upstream, so
 they are not sent. They exist here only to match Ajv, and they leave with the schema checks of Track 2:
@@ -53,11 +53,13 @@ they are not sent. They exist here only to match Ajv, and they leave with the sc
 | A malformed `$ref` does not throw | part of [8](https://github.com/taktile-oss/cfworker/pull/8) | The same. | The same. |
 | An error for a `$ref` cycle that holds only references | part of [9](https://github.com/taktile-oss/cfworker/pull/9) | `validate` throws `RangeError`. The specification leaves such a schema undefined. | Catch the `RangeError`, or find the cycle in its own schema check. |
 
-Found on the way and not sent:
+Found on the way, and sent on 2026-12-28 as https://github.com/cfworker/cfworker/pull/389. Open. The fork does
+not change them:
 
 - Upstream writes the keyword location of `dependentRequired` as `#/dependantRequired`.
 - The error text of `maxProperties` says "does not have at least".
 - The error text of `exclusiveMinimum` says "is less than" for a value equal to the limit.
+- The draft 4 error texts of `minimum` and `maximum` have two spaces before the limit.
 
 When upstream declines one of these, the downstream application handles the case in its own code, and the
 change is deleted here.
